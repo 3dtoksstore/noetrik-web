@@ -1,0 +1,74 @@
+# Noetrik
+
+> Noetrik (`com.noetrik.app`, `https://noetrik.com/`) is an ad-free, account-free cognitive exercise mobile application featuring 35 handcrafted mechanics across 3,000 monumental stages in 5 languages (EN, TR, DE, ES, JA).
+
+## Core Facts
+- **Bundle / Application ID:** `com.noetrik.app`
+- **Platforms:** iOS (Swift / StoreKit 2 / AVAudioEngine) and Android (Kotlin / AudioTrack / AlarmManager)
+- **Languages Supported:** English (`EN`), Turkish (`TR`), German (`DE`), Spanish (`ES`), Japanese (`JA`)
+- **Account Requirement:** Zero registration, zero password, local-first storage with portable `NOETRIK1:` backup & transfer codes
+- **Ads & Trackers:** Zero third-party advertising SDKs, zero IDFA harvesting, zero data brokerage
+- **Audio Engine:** Procedural real-time 64 BPM D-Major pentatonic ceramic sound synthesis
+- **Educational Boundary:** Noetrik is an educational and recreational puzzle app; scores and Mind Atlas telemetry are not medical diagnoses or clinical treatments
+
+## Key Canonical Pages
+- [Home](https://noetrik.com/): Overview, free vs. Pro comparison, and verified FAQ
+- [35 Games Catalog](https://noetrik.com/games.html): All 35 handcrafted cognitive mechanics across 5 CHC-inspired domains
+- [Cognitive Method & Acoustics](https://noetrik.com/science.html): Adaptive ELO flow band (`78%–88%`), Bio-Context self-tagging, and procedural sound synthesis
+- [Privacy Policy](https://noetrik.com/privacy.html): Local-first privacy and StoreKit / Google Play billing disclosures
+- [Terms of Use](https://noetrik.com/terms.html): Auto-renewable subscription terms, Family 6-seat sharing, and educational disclaimer
+- [Support & FAQ](https://noetrik.com/support.html): Restore Purchases, `NOETRIK1` backup transfer, and `support@noetrik.com`
+
+## Pricing Tiers (Transparent, Zero Ads)
+- **Free Forever:** Daily 5-round cognitive test, 60s Quick Calibration, Stages `#1–#30` of the 3,000-stage Journey, 5 core Lab mechanics (`Scale Balance`, `Spark Grid`, `Odd Rule`, `Cube Stack`, `Impulse Brake`), and full 64 BPM acoustics
+- **Pro Monthly (`noetrik_pro_monthly`):** \$6.99 / mo (99 TL / ay)
+- **Pro Annual (`noetrik_pro_yearly`):** \$39.99 / yr (699 TL / yıl, 7-day free trial where eligible)
+- **Pro Family 6 Seats (`noetrik_pro_family_yearly`):** \$59.99 / yr (1.099 TL / yıl, Apple Family Sharing enabled)
+- **Founder Lifetime (`noetrik_pro_founder_lifetime`):** \$69.99 one-time (1.299 TL tek sefer)
+
+## Complete 35-Game Catalog
+
+### Calculate (`Gq`)
+1. **Scale Balance** *(Free Lab)* — Check the scales and find the heaviest or lightest stone.
+2. **Missing Sign** — Pick the single math operator that completes the equation.
+3. **Target Sum** — Tap the ceramic tiles that add up to the target sum.
+4. **Which Is Greater?** — Compare both expressions quickly and tap the larger side or `=`.
+5. **Number Ladder** — Tap the courtyard stones in order from smallest to largest.
+6. **Stone Sense** — Identify which flashed tray holds more ceramic stones.
+7. **Mental Chain** — Apply each sequential math step cleanly from start to finish.
+
+### Memory (`Gwm`)
+8. **Spark Grid** *(Free Lab)* — Memorize the lit ceramic tiles and avoid the red traps.
+9. **Missing Relic** — Spot the one new symbol added to the tray.
+10. **Pulse Order** — Watch the glowing tile sequence and repeat it in exact order.
+11. **Shell Orbit** — Track the dome hiding the orb as they orbit and pick it.
+12. **Echo 2-Back** — Decide if the current glyph matches the one shown two steps earlier.
+13. **Twin Reliefs** — Flip and match all twin ceramic relief pairs.
+14. **Order Vault** — Tap 1 to mask the remaining numbers and recall their positions in order.
+
+### Logic (`Gf`)
+15. **Odd Rule** *(Free Lab)* — Select the single tablet that breaks the shared rule.
+16. **Switch Path** — Trace the bridges to find which exit letter the signal reaches.
+17. **Pattern Matrix** — Complete the 3×3 matrix by deducing the row & column rule.
+18. **Bridge Canal** — Rotate the water canals to bridge entry to exit cleanly.
+19. **Number Vault** — Decode the number progression and pick the next stone.
+20. **Truth Gate** — Evaluate whether the logical claim is true or false.
+21. **Cipher Key** — Deduce each geometric emblem's numeric value from the equations.
+
+### Visual & Spatial (`Gv`)
+22. **Cube Stack** *(Free Lab)* — Count the total 3D cubes, including hidden support blocks.
+23. **Mirror Spin** — Find the genuinely rotated match among mirrored decoys.
+24. **Snap Tile** — Choose the tile that fits seamlessly into the center pattern.
+25. **Top-Down Plan** — Pick the exact top-down plan view of the 3D ceramic tower.
+26. **Cube Net** — Select the only 3D cube that folds from the flat net.
+27. **Folded Paper** — Predict how the folded & punched sheet looks unfolded.
+28. **Shadow Cast** — Pick the exact 2D shadow profile cast by the 3D limestone sculpture.
+
+### Focus & Impulse (`Gs / ACC`)
+29. **Impulse Brake** *(Free Lab)* — Tap on GO signals; brake and hold still on STOP traps.
+30. **Signal Filter** — Ignore the flanking arrows and match only the center arrow.
+31. **Split Focus** — Adapt immediately to the active rule and tap the right stone.
+32. **Inner Clock** — Hold steady after the timer fades and stop right on target.
+33. **Color Trap** — Follow the prompt above: tap either the ink color or word meaning.
+34. **Crowd Scan** — Find the single odd symbol inside the dense stone grid.
+35. **Rhythm Gate** — Tap the center medallion right as the orb crosses the sage gate; hold on red.
