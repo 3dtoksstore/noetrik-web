@@ -28,19 +28,19 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Rebuild static blog, sitemap.xml, and llms.txt
+      - name: Rebuild static blog, prune removed posts, and update feeds
         run: python3 tools/build_blog.py
 
       - name: Commit updated site outputs if changed
         run: |
           git config user.name "noetrik-kokpit-bot"
           git config user.email "bot@noetrik.com"
-          if git diff --quiet; then
+          if [ -z "$(git status --porcelain -- blog sitemap.xml llms.txt llms-full.txt feed.xml)" ]; then
             echo "No generated changes to commit."
             exit 0
           fi
-          git add -A
-          git commit -m "[skip ci] Rebuild Noetrik blog from Kokpit data"
+          git add -A -- blog sitemap.xml llms.txt llms-full.txt feed.xml
+          git commit -m "Rebuild Noetrik blog from Kokpit data"
           git push
 
       - name: Wait for GitHub Pages and notify IndexNow (best effort)

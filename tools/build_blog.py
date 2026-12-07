@@ -13,6 +13,9 @@ import importlib.util
 import json
 import pathlib
 import re
+import shutil
+
+LOCALE_DIRS = {'tr', 'de', 'es', 'fr', 'it', 'pt', 'ja'}
 
 DOCS = pathlib.Path(__file__).resolve().parent.parent
 TOOLS = pathlib.Path(__file__).resolve().parent
@@ -1626,10 +1629,28 @@ def write_llms_txt(ui_by_lang: dict, articles_by_lang: dict, kokpit_posts: list)
     llms_path.write_text(text[:i_start] + replacement + text[i_end:], encoding='utf-8')
 
 
+def prune_removed_kokpit_dirs(blog_root: pathlib.Path, active_slugs: set[str]) -> list[str]:
+    """Delete static blog/<slug>/ directories no longer present in NOETRIK_POSTS (supports rollback)."""
+    pruned = []
+    if not blog_root.exists():
+        return pruned
+    for entry in sorted(blog_root.iterdir()):
+        if not entry.is_dir():
+            continue
+        if entry.name.startswith('.') or entry.name in LOCALE_DIRS:
+            continue
+        if entry.name not in active_slugs:
+            shutil.rmtree(entry)
+            pruned.append(entry.name)
+    return pruned
+
+
 def main() -> None:
     ui_by_lang, articles_by_lang, pulse_data, kokpit_posts = build_data()
     blog_root = DOCS / 'blog'
     count = 0
+
+    pruned = prune_removed_kokpit_dirs(blog_root, {kp['slug'] for kp in kokpit_posts})
 
     for code, _, _ in LANG_META:
         out_dir = blog_root if code == 'en' else blog_root / code
@@ -1665,6 +1686,8 @@ def main() -> None:
     write_llms_txt(ui_by_lang, articles_by_lang, kokpit_posts)
     write_llms_full_txt(articles_by_lang, pulse_data, kokpit_posts)
     write_rss_feed(articles_by_lang, pulse_data, kokpit_posts)
+    if pruned:
+        print(f'PRUNED={len(pruned)} removed Kokpit directories: {", ".join(pruned)}')
     print(f'GENERATED={count} blog HTML files + sitemap.xml + llms.txt + llms-full.txt + feed.xml')
 
 
