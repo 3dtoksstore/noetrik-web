@@ -18,6 +18,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        # Add repo secret NOETRIK_PAGES_TOKEN (fine-grained PAT, Contents: Read and write on noetrik-web)
+        # so the bot commit triggers GitHub Pages deployment immediately after Kokpit pushes.
+        with:
+          token: ${{ secrets.NOETRIK_PAGES_TOKEN || github.token }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -39,5 +43,7 @@ jobs:
           git commit -m "[skip ci] Rebuild Noetrik blog from Kokpit data"
           git push
 
-      - name: Notify IndexNow (best effort)
-        run: python3 tools/indexnow_bildir.py --gonder || true
+      - name: Wait for GitHub Pages and notify IndexNow (best effort)
+        run: |
+          sleep 35
+          python3 tools/indexnow_bildir.py --gonder || true
