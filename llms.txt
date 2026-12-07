@@ -19,6 +19,15 @@
 - [Privacy Policy](https://noetrik.com/privacy.html): Local-first privacy and StoreKit / Google Play billing disclosures
 - [Terms of Use](https://noetrik.com/terms.html): Auto-renewable subscription terms, Family 6-seat sharing, and educational disclaimer
 - [Support & FAQ](https://noetrik.com/support.html): Restore Purchases, `NOETRIK1` backup transfer, and `support@noetrik.com`
+- [Journal (EN)](https://noetrik.com/blog/): Research-grounded cognitive exercise guides and app comparisons
+- [Blog (TR)](https://noetrik.com/blog/tr/): Türkçe bilişsel bilim ve sakin odaklanma rehberleri
+
+## Journal & Guides (EN & TR)
+- [Ad-Free & Account-Free Brain Training Apps Compared (EN)](https://noetrik.com/blog/ad-free-brain-training-apps.html) · [TR](https://noetrik.com/blog/tr/reklamsiz-beyin-egzersizi-uygulamalari.html)
+- [2-Back & Working Memory Explained (EN)](https://noetrik.com/blog/n-back-working-memory-guide.html) · [TR](https://noetrik.com/blog/tr/n-back-calisma-bellegi-rehberi.html)
+- [The Stroop Effect, Flanker Filtering & Impulse Braking (EN)](https://noetrik.com/blog/stroop-impulse-control-focus.html) · [TR](https://noetrik.com/blog/tr/stroop-etkisi-ve-durtu-kontrolu.html)
+- [Executive Planning & Set-Shifting: Tower Sort & Rule Shift (EN)](https://noetrik.com/blog/tower-of-london-wisconsin-card-sorting.html) · [TR](https://noetrik.com/blog/tr/londra-kulesi-ve-kural-degisimi.html)
+- [Why a 3-Minute Daily Cognitive Ritual Outlasts Marathon Sessions (EN)](https://noetrik.com/blog/3-minute-daily-cognitive-ritual.html) · [TR](https://noetrik.com/blog/tr/3-dakikalik-gunluk-zihin-rutini.html)
 
 ## Pricing Tiers (Transparent, Zero Ads)
 - **Free Forever:** Daily 5-round cognitive test, 60s Quick Calibration, Stages `#1–#30` of the 3,000-stage Journey, 5 core Lab mechanics (`Scale Balance`, `Spark Grid`, `Odd Rule`, `Cube Stack`, `Impulse Brake`), and full 64 BPM acoustics

@@ -914,6 +914,214 @@ details.faq-item p {
   color: var(--muted);
 }
 
+/* Journal & Articles */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.blog-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.blog-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+}
+
+.blog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrainsMono', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.blog-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: 'JetBrainsMono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--terracotta-soft);
+  color: var(--terracotta);
+}
+
+.blog-card h2 {
+  font-size: 1.24rem;
+  line-height: 1.24;
+  margin-top: 8px;
+}
+
+.blog-card p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.blog-read {
+  font-family: 'JetBrainsMono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--terracotta);
+}
+
+.article-shell {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 44px 0 64px;
+}
+
+.article-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.article-breadcrumb a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.article-header h1 {
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  line-height: 1.14;
+  margin-top: 12px;
+}
+
+.article-body {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.article-body h2 {
+  font-size: 1.45rem;
+  margin-top: 12px;
+}
+
+.article-body h3 {
+  font-size: 1.12rem;
+  margin-top: 6px;
+}
+
+.article-body p,
+.article-body li {
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.72;
+  margin: 0;
+}
+
+.article-body ul {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.article-body a {
+  color: var(--terracotta);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article-callout {
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--terracotta);
+  background: var(--bg-elevated);
+}
+
+.article-callout strong {
+  color: var(--ink);
+}
+
+.compare-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  min-width: 520px;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-table th {
+  font-family: 'JetBrainsMono', monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--bg-recessed);
+}
+
+.compare-table td {
+  color: var(--muted);
+}
+
+.compare-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.compare-table td:first-child {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.article-cta {
+  margin-top: 12px;
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(135deg, var(--bg-elevated), var(--bg-recessed));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
 @media (max-width: 980px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -951,8 +1159,18 @@ details.faq-item p {
   .grid-5,
   .games-grid,
   .pricing-grid,
-  .stats-strip {
+  .stats-strip,
+  .blog-grid,
+  .related-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .article-shell {
+    padding: 32px 0 48px;
+  }
+  .article-callout,
+  .article-cta,
+  .blog-card {
+    padding: 18px;
   }
   .hero-visual {
     max-width: 100%;
