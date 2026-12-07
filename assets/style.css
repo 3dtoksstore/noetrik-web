@@ -219,6 +219,10 @@ code, .mono {
   display: none;
 }
 
+a.lang-option {
+  text-decoration: none;
+}
+
 .lang-option {
   appearance: none;
   width: 100%;
@@ -1007,6 +1011,12 @@ details.faq-item p {
   font-size: clamp(1.9rem, 4vw, 2.9rem);
   line-height: 1.14;
   margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.blog-card h2,
+.blog-card h3 {
+  overflow-wrap: anywhere;
 }
 
 .article-body {

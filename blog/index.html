@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-static-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,6 +8,12 @@
   <link rel="canonical" href="https://noetrik.com/blog/" />
   <link rel="alternate" hreflang="en" href="https://noetrik.com/blog/" />
   <link rel="alternate" hreflang="tr" href="https://noetrik.com/blog/tr/" />
+  <link rel="alternate" hreflang="de" href="https://noetrik.com/blog/de/" />
+  <link rel="alternate" hreflang="es" href="https://noetrik.com/blog/es/" />
+  <link rel="alternate" hreflang="fr" href="https://noetrik.com/blog/fr/" />
+  <link rel="alternate" hreflang="it" href="https://noetrik.com/blog/it/" />
+  <link rel="alternate" hreflang="pt" href="https://noetrik.com/blog/pt/" />
+  <link rel="alternate" hreflang="ja" href="https://noetrik.com/blog/ja/" />
   <link rel="alternate" hreflang="x-default" href="https://noetrik.com/blog/" />
   <meta property="og:title" content="Noetrik Journal — Cognitive Science, Working Memory &amp; Calm Focus" />
   <meta property="og:description" content="Evidence-informed guides on N-Back working memory, Stroop impulse control, Tower of London planning, ad-free brain games, and sustainable 3-minute rituals." />
@@ -74,7 +80,43 @@
       </nav>
 
       <div class="nav-actions">
-        <a class="pill-toggle" href="https://noetrik.com/blog/tr/" hreflang="tr" aria-label="Türkçe sürümü aç">TR</a>
+        <div class="lang-picker">
+          <button id="static-lang-toggle" class="pill-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Select language">EN <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div id="static-lang-menu" class="lang-menu" role="listbox" aria-label="Select language" hidden>
+            <a class="lang-option is-active" href="https://noetrik.com/blog/" hreflang="en" role="option" aria-selected="true">
+              <span class="lang-code">EN</span>
+              <span class="lang-native">English</span>
+            </a>
+            <a class="lang-option" href="https://noetrik.com/blog/tr/" hreflang="tr" role="option" aria-selected="false">
+              <span class="lang-code">TR</span>
+              <span class="lang-native">Türkçe</span>
+            </a>
+            <a class="lang-option" href="https://noetrik.com/blog/de/" hreflang="de" role="option" aria-selected="false">
+              <span class="lang-code">DE</span>
+              <span class="lang-native">Deutsch</span>
+            </a>
+            <a class="lang-option" href="https://noetrik.com/blog/es/" hreflang="es" role="option" aria-selected="false">
+              <span class="lang-code">ES</span>
+              <span class="lang-native">Español</span>
+            </a>
+            <a class="lang-option" href="https://noetrik.com/blog/fr/" hreflang="fr" role="option" aria-selected="false">
+              <span class="lang-code">FR</span>
+              <span class="lang-native">Français</span>
+            </a>
+            <a class="lang-option" href="https://noetrik.com/blog/it/" hreflang="it" role="option" aria-selected="false">
+              <span class="lang-code">IT</span>
+              <span class="lang-native">Italiano</span>
+            </a>
+            <a class="lang-option" href="https://noetrik.com/blog/pt/" hreflang="pt" role="option" aria-selected="false">
+              <span class="lang-code">PT</span>
+              <span class="lang-native">Português</span>
+            </a>
+            <a class="lang-option" href="https://noetrik.com/blog/ja/" hreflang="ja" role="option" aria-selected="false">
+              <span class="lang-code">JA</span>
+              <span class="lang-native">日本語</span>
+            </a>
+          </div>
+        </div>
         <button id="theme-toggle" class="pill-toggle icon-btn" type="button" aria-label="Toggle color theme"></button>
       </div>
     </div>
@@ -83,7 +125,7 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <span class="eyebrow">NOETRIK JOURNAL · SCIENCE & GUIDES</span>
+        <span class="eyebrow">NOETRIK JOURNAL · SCIENCE &amp; GUIDES</span>
         <h1 class="display-h1">Calm guides on memory, focus, and cognitive design.</h1>
         <p class="lead">Clear articles exploring the cognitive paradigms inside Noetrik’s 40 mechanics—written without medical hype or ad-driven filler.</p>
       </div>

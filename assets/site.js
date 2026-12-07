@@ -208,6 +208,11 @@
       langBtn.setAttribute('aria-label', meta.switchLabel + ' (' + meta.native + ')');
     }
 
+    const journalLinks = document.querySelectorAll('a[data-en="Journal"]');
+    for (const jLink of journalLinks) {
+      jLink.setAttribute('href', lang === 'en' ? 'blog/' : 'blog/' + lang + '/');
+    }
+
     if (langMenuEl) {
       langMenuEl.setAttribute('aria-label', meta.switchLabel);
       const opts = langMenuEl.querySelectorAll('[data-lang-option]');
@@ -217,6 +222,35 @@
         opt.setAttribute('aria-selected', active ? 'true' : 'false');
       }
     }
+  }
+
+  function initStaticLangPicker() {
+    const toggleBtn = document.getElementById('static-lang-toggle');
+    const menu = document.getElementById('static-lang-menu');
+    if (!toggleBtn || !menu) return;
+
+    function setStaticOpen(open) {
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menu.hidden = !open;
+    }
+
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setStaticOpen(menu.hidden);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!menu.hidden && !toggleBtn.contains(e.target) && !menu.contains(e.target)) {
+        setStaticOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        setStaticOpen(false);
+        toggleBtn.focus();
+      }
+    });
   }
 
   function initFilters() {
@@ -290,11 +324,20 @@
   }
 
   let currentTheme = resolveInitialTheme();
-  let currentLang = resolveInitialLang();
-  langMenuEl = buildLanguagePicker();
+  const staticLang = root.getAttribute('data-static-lang');
+  let currentLang = staticLang || resolveInitialLang();
   applyTheme(currentTheme);
-  applyLang(currentLang);
-  initFilters();
+
+  if (staticLang) {
+    try {
+      localStorage.setItem(LANG_KEY, staticLang);
+    } catch (_) {}
+    initStaticLangPicker();
+  } else {
+    langMenuEl = buildLanguagePicker();
+    applyLang(currentLang);
+    initFilters();
+  }
   initCopyButtons();
 
   const themeBtn = document.getElementById('theme-toggle');
