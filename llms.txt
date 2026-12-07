@@ -22,10 +22,10 @@
 
 ## Pricing Tiers (Transparent, Zero Ads)
 - **Free Forever:** Daily 5-round cognitive test, 60s Quick Calibration, Stages `#1–#30` of the 3,000-stage Journey, 5 core Lab mechanics (`Scale Balance`, `Spark Grid`, `Odd Rule`, `Cube Stack`, `Impulse Brake`), and full 64 BPM acoustics
-- **Pro Monthly (`noetrik_pro_monthly`):** \$6.99 / mo (99 TL / ay)
-- **Pro Annual (`noetrik_pro_yearly`):** \$39.99 / yr (699 TL / yıl, 7-day free trial where eligible)
-- **Pro Family 6 Seats (`noetrik_pro_family_yearly`):** \$59.99 / yr (1.099 TL / yıl, Apple Family Sharing enabled)
-- **Founder Lifetime (`noetrik_pro_founder_lifetime`):** \$69.99 one-time (1.299 TL tek sefer)
+- **Pro Monthly (`noetrik_pro_monthly`):** \$6.99 / mo
+- **Pro Annual (`noetrik_pro_yearly`):** \$39.99 / yr (7-day free trial where eligible)
+- **Pro Family 6 Seats (`noetrik_pro_family_yearly`):** \$59.99 / yr (Apple Family Sharing enabled)
+- **Founder Lifetime (`noetrik_pro_founder_lifetime`):** \$69.99 one-time
 
 ## Complete 40-Game Catalog
 
