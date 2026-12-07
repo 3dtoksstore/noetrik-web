@@ -1,0 +1,43 @@
+name: Rebuild Noetrik Blog from Kokpit Data
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - data/kokpit_posts.ts
+      - data/pulse.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Rebuild static blog, sitemap.xml, and llms.txt
+        run: python3 tools/build_blog.py
+
+      - name: Commit updated site outputs if changed
+        run: |
+          git config user.name "noetrik-kokpit-bot"
+          git config user.email "bot@noetrik.com"
+          if git diff --quiet; then
+            echo "No generated changes to commit."
+            exit 0
+          fi
+          git add -A
+          git commit -m "[skip ci] Rebuild Noetrik blog from Kokpit data"
+          git push
+
+      - name: Notify IndexNow (best effort)
+        run: python3 tools/indexnow_bildir.py --gonder || true

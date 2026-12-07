@@ -41,7 +41,17 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://noetrik.com/blog/pulse.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://noetrik.com/blog/tr/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://noetrik.com/blog/tr/gundem.html</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.85</priority>
   </url>
@@ -51,7 +61,17 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://noetrik.com/blog/de/pulse.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://noetrik.com/blog/es/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://noetrik.com/blog/es/pulso.html</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.85</priority>
   </url>
@@ -61,7 +81,17 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://noetrik.com/blog/fr/veille.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://noetrik.com/blog/it/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://noetrik.com/blog/it/ricerca.html</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.85</priority>
   </url>
@@ -71,7 +101,17 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://noetrik.com/blog/pt/pesquisa.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://noetrik.com/blog/ja/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://noetrik.com/blog/ja/pulse-ja.html</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.85</priority>
   </url>

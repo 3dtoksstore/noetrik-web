@@ -19,14 +19,14 @@
 - [Privacy Policy](https://noetrik.com/privacy.html): Local-first privacy and StoreKit / Google Play billing disclosures
 - [Terms of Use](https://noetrik.com/terms.html): Auto-renewable subscription terms, Family 6-seat sharing, and educational disclaimer
 - [Support & FAQ](https://noetrik.com/support.html): Restore Purchases, `NOETRIK1` backup transfer, and `support@noetrik.com`
-- [Journal (EN)](https://noetrik.com/blog/): English cognitive science guides and mechanic breakdowns
-- [Blog (TR)](https://noetrik.com/blog/tr/): Türkçe cognitive science guides and mechanic breakdowns
-- [Journal (DE)](https://noetrik.com/blog/de/): Deutsch cognitive science guides and mechanic breakdowns
-- [Blog (ES)](https://noetrik.com/blog/es/): Español cognitive science guides and mechanic breakdowns
-- [Journal (FR)](https://noetrik.com/blog/fr/): Français cognitive science guides and mechanic breakdowns
-- [Journal (IT)](https://noetrik.com/blog/it/): Italiano cognitive science guides and mechanic breakdowns
-- [Blog (PT)](https://noetrik.com/blog/pt/): Português cognitive science guides and mechanic breakdowns
-- [ジャーナル (JA)](https://noetrik.com/blog/ja/): 日本語 cognitive science guides and mechanic breakdowns
+- [Journal (EN)](https://noetrik.com/blog/) · [Research Pulse](https://noetrik.com/blog/pulse.html): English cognitive science guides and peer-reviewed summaries
+- [Blog (TR)](https://noetrik.com/blog/tr/) · [Research Pulse](https://noetrik.com/blog/tr/gundem.html): Türkçe cognitive science guides and peer-reviewed summaries
+- [Journal (DE)](https://noetrik.com/blog/de/) · [Research Pulse](https://noetrik.com/blog/de/pulse.html): Deutsch cognitive science guides and peer-reviewed summaries
+- [Blog (ES)](https://noetrik.com/blog/es/) · [Research Pulse](https://noetrik.com/blog/es/pulso.html): Español cognitive science guides and peer-reviewed summaries
+- [Journal (FR)](https://noetrik.com/blog/fr/) · [Research Pulse](https://noetrik.com/blog/fr/veille.html): Français cognitive science guides and peer-reviewed summaries
+- [Journal (IT)](https://noetrik.com/blog/it/) · [Research Pulse](https://noetrik.com/blog/it/ricerca.html): Italiano cognitive science guides and peer-reviewed summaries
+- [Blog (PT)](https://noetrik.com/blog/pt/) · [Research Pulse](https://noetrik.com/blog/pt/pesquisa.html): Português cognitive science guides and peer-reviewed summaries
+- [ジャーナル (JA)](https://noetrik.com/blog/ja/) · [Research Pulse](https://noetrik.com/blog/ja/pulse-ja.html): 日本語 cognitive science guides and peer-reviewed summaries
 
 ## Journal & Guides (8 Languages: EN, TR, DE, ES, FR, IT, PT, JA)
 - Ad-Free & Account-Free Brain Training Apps Compared (2026): [EN](https://noetrik.com/blog/ad-free-brain-training-apps.html) · [TR](https://noetrik.com/blog/tr/reklamsiz-beyin-egzersizi-uygulamalari.html) · [DE](https://noetrik.com/blog/de/werbefreie-gehirntraining-apps.html) · [ES](https://noetrik.com/blog/es/apps-entrenamiento-cerebral-sin-anuncios.html) · [FR](https://noetrik.com/blog/fr/applications-entrainement-cerebral-sans-pub.html) · [IT](https://noetrik.com/blog/it/app-allenamento-mentale-senza-pubblicita.html) · [PT](https://noetrik.com/blog/pt/apps-treino-cerebral-sem-anuncios.html) · [JA](https://noetrik.com/blog/ja/ad-free-brain-training-apps-ja.html)

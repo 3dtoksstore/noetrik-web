@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "updated": "2026-12-07",
+  "entries": [
+    {
+      "id": "maltezos-2026-nback-load",
+      "date": "2026-06-26",
+      "domain_tag": "Gwm · Working Memory",
+      "source_name": "Maltezos et al., Behavioural Brain Research (2026)",
+      "source_url": "https://doi.org/10.1016/j.bbr.2026.116351",
+      "sample_meta": "N = 86 (58 older, 28 younger healthy adults) · fMRI · 12 sessions",
+      "related_game_anchor": "#memory",
+      "locales": {
+        "en": {
+          "title": "N-Back Working Memory Practice Shifts Brain Recruitment by Load and Phase",
+          "summary": "In the ACTOP study (58 healthy older and 28 younger adults), 12 sessions of working memory training reduced early frontoparietal effort during simpler 1-back rounds while increasing late-phase frontal recruitment on heavier 2-back rounds, narrowing baseline age differences in load modulation.",
+          "limitation_note": "Observed in a controlled 12-session neuroimaging sample; describes task-specific neural efficiency rather than medical outcomes."
+        },
+        "tr": {
+          "title": "N-Back Çalışma Belleği Pratiği Zorluk Düzeyine Göre Beyin Etkinliğini Dengeliyor",
+          "summary": "ACTOP çalışmasında (58 sağlıklı ileri yaş ve 28 genç yetişkin), 12 seanslık çalışma belleği pratiği basit 1-back turlarında erken dönemde daha az frontopariyetal yük gerektirirken, daha zor 2-back turlarında geç dönemde frontal katılımı artırarak yük uyumundaki yaş farklarını azalttı.",
+          "limitation_note": "12 seanslık kontrollü fMRI örnekleminde gözlemlenmiştir; tıbbi bir sonuç değil, göreve özgü bilişsel verimlilik örüntüsüdür."
+        },
+        "de": {
+          "title": "N-Back-Training verändert Hirnaktivierung je nach Last und Übungsphase",
+          "summary": "In der ACTOP-Studie (58 gesunde ältere und 28 jüngere Erwachsene) sank nach 12 Trainingseinheiten zunächst der frontoparietale Aufwand bei leichten 1-Back-Runden, während bei anspruchsvolleren 2-Back-Aufgaben später die frontale Rekrutierung zunahm.",
+          "limitation_note": "Kontrollierte 12-Einheiten-fMRT-Stichprobe; zeigt aufgabenspezifische Anpassung statt medizinischer Heilwirkung."
+        },
+        "es": {
+          "title": "La práctica N-Back modula la activación cerebral según la carga cognitiva",
+          "summary": "En el estudio ACTOP (58 adultos mayores sanos y 28 jóvenes), 12 sesiones de memoria de trabajo redujeron el esfuerzo frontoparietal temprano en 1-back y elevaron el reclutamiento frontal tardío ante la mayor demanda del 2-back.",
+          "limitation_note": "Hallazgo en muestra controlada de 12 sesiones con fMRI; describe eficiencia específica de la tarea, no un efecto clínico."
+        },
+        "fr": {
+          "title": "L’entraînement N-Back ajuste le recrutement cérébral selon la charge",
+          "summary": "Dans l’étude ACTOP (58 adultes âgés sains et 28 jeunes adultes), 12 séances d’entraînement ont d’abord allégé l’activité frontopariétale en 1-back, puis renforcé la mobilisation frontale en phase avancée sur la charge 2-back.",
+          "limitation_note": "Observé sur 12 séances contrôlées par IRMf ; reflète une adaptation spécifique à la tâche et non un effet médical."
+        },
+        "it": {
+          "title": "La pratica N-Back modula il reclutamento neurale in base al carico",
+          "summary": "Nello studio ACTOP (58 adulti più maturi sani e 28 giovani), 12 sessioni sulla memoria di lavoro hanno ridotto l’impegno frontoparietale iniziale nel compito 1-back aumentando il reclutamento frontale tardivo nel 2-back.",
+          "limitation_note": "Rilevato in un campione fMRI controllato di 12 sessioni; descrive efficienza specifica del compito, non esiti medici."
+        },
+        "pt": {
+          "title": "Prática N-Back ajusta recrutamento neural conforme carga e fase",
+          "summary": "No estudo ACTOP (58 idosos saudáveis e 28 jovens adultos), 12 sessões de memória de trabalho reduziram o esforço frontoparietal inicial no 1-back e elevaram o recrutamento frontal tardio no 2-back mais exigente.",
+          "limitation_note": "Observado em amostra controlada de 12 sessões com fMRI; reflete eficiência específica da tarefa, não alegação médica."
+        },
+        "ja": {
+          "title": "Nバック課題の練習は負荷と段階に応じて脳の動員パターンを最適化する",
+          "summary": "ACTOP研究（健康な高齢者58名・若年成人28名）では、12セッションのワーキングメモリ練習により、低負荷1バックでは初期の前頭頭頂領域の負担が減り、高負荷2バックでは後期に前頭葉の動員が高まりました。",
+          "limitation_note": "12セッションの統制fMRI研究に基づく結果であり、医療効果ではなく課題特異的な効率変化を示します。"
+        }
+      }
+    },
+    {
+      "id": "darna-2026-set-shifting-theta",
+      "date": "2026-04-06",
+      "domain_tag": "Gs / Gf · Set-Shifting & Flexibility",
+      "source_name": "Darna et al., Neurobiology of Aging (2026)",
+      "source_url": "https://doi.org/10.1016/j.neurobiolaging.2026.04.001",
+      "sample_meta": "N = 182 (99 young ~24.8 yrs, 83 older ~69.2 yrs) · EEG theta",
+      "related_game_anchor": "#focus",
+      "locales": {
+        "en": {
+          "title": "Speed-Accuracy Tradeoffs and Theta Synchrony During Rule Set-Shifting",
+          "summary": "Recording EEG across 99 younger and 83 older healthy adults during rule set-shifting, researchers observed a clear behavioral tradeoff: older adults responded more deliberately with longer reaction times yet committed fewer errors, while both age groups increased theta power and global coherence during rule shifts.",
+          "limitation_note": "Cross-sectional laboratory EEG study (N = 182); shows calm deliberation lowers error rates without clinical claims."
+        },
+        "tr": {
+          "title": "Kural Değişiminde Hız-Doğruluk Dengesi ve Teta Senkronisi",
+          "summary": "99 genç ve 83 ileri yaş sağlıklı yetişkinde kural değişimi sırasında EEG kaydedilen çalışmada, ileri yaş grubunun daha temkinli tepki süreleriyle daha az hata yaptığı; her iki grupta da kural geçişlerinde teta gücü ve küresel eşzamanlılığın arttığı görüldü.",
+          "limitation_note": "Kesitsel laboratuvar EEG çalışmasıdır (N = 182); sakin temponun hata oranını düşürdüğünü gösterir, tıbbi tanı anlamı taşımaz."
+        },
+        "de": {
+          "title": "Tempo-Präzisions-Balance und Theta-Kohärenz beim Regelwechsel",
+          "summary": "In einer EEG-Studie mit 99 jüngeren und 83 älteren gesunden Erwachsenen zeigte sich beim Regelwechsel ein klarer Tradeoff: Ältere reagierten bedachter mit längeren Reaktionszeiten, machten aber weniger Fehler; beide Gruppen zeigten erhöhte Theta-Kohärenz.",
+          "limitation_note": "Querschnittliche Labor-EEG-Studie (N = 182); veranschaulicht den Wert ruhiger Genauigkeit ohne klinische Aussage."
+        },
+        "es": {
+          "title": "Equilibrio velocidad-precisión y sincronía theta al cambiar de regla",
+          "summary": "Al registrar EEG en 99 jóvenes y 83 adultos mayores sanos durante cambios de regla, el grupo mayor respondió con mayor calma y tiempos más largos pero cometió menos errores, mientras ambos grupos elevaron su potencia y coherencia theta.",
+          "limitation_note": "Estudio transversal de laboratorio con EEG (N = 182); destaca la precisión serena sin afirmaciones médicas."
+        },
+        "fr": {
+          "title": "Compromis vitesse-précision et cohérence thêta lors du changement de règle",
+          "summary": "En mesurant l’EEG chez 99 jeunes adultes et 83 adultes plus âgés sains durant un changement de règle, les chercheurs ont relevé une stratégie plus posée chez les aînés avec moins d’erreurs malgré des temps plus longs, et une hausse de cohérence thêta dans les deux groupes.",
+          "limitation_note": "Étude transversale EEG en laboratoire (N = 182) ; souligne l’avantage de la maîtrise sur la précipitation, sans portée médicale."
+        },
+        "it": {
+          "title": "Bilancio velocità-accuratezza e coerenza theta nel cambio di regola",
+          "summary": "Registrando l’EEG su 99 giovani e 83 adulti più maturi sani durante il set-shifting, il gruppo maturo ha risposto in modo più cauto con tempi maggiori ma meno errori, mentre entrambi i gruppi hanno mostrato maggiore coerenza theta.",
+          "limitation_note": "Studio trasversale EEG di laboratorio (N = 182); evidenzia il ruolo della calma nella precisione, senza finalità cliniche."
+        },
+        "pt": {
+          "title": "Equilíbrio velocidade-precisão e coerência teta na troca de regras",
+          "summary": "Com EEG em 99 jovens e 83 adultos mais velhos saudáveis durante troca de regras, o grupo mais velho respondeu de forma mais cautelosa, com maior latência e menos erros, enquanto ambos elevaram a coerência teta nas transições.",
+          "limitation_note": "Estudo transversal laboratorial com EEG (N = 182); destaca precisão serena em vez de pressa, sem caráter clínico."
+        },
+        "ja": {
+          "title": "ルール切り替えにおける速度と正確性のトレードオフおよびシータ波同期",
+          "summary": "健康な若年成人99名と高齢者83名のセットシフティング課題中EEGを計測した結果、高齢群は反応が慎重な分だけ誤答が少なく、両群ともルール切り替え時にシータ帯域のパワーと大域的一貫性が高まりました。",
+          "limitation_note": "実験室での横断EEG研究（N = 182）であり、落ち着いた判断と誤答減少の関係を示す基礎データです。"
+        }
+      }
+    },
+    {
+      "id": "spinelli-2024-spatial-stroop",
+      "date": "2024-04-30",
+      "domain_tag": "Gs / ACC · Stroop & Conflict Control",
+      "source_name": "Spinelli & Lupker, Attention Perception & Psychophysics (2024)",
+      "source_url": "https://doi.org/10.3758/s13414-024-02892-9",
+      "sample_meta": "2 Experiments · 6-direction spatial Stroop · Proactive vs reactive control",
+      "related_game_anchor": "#focus",
+      "locales": {
+        "en": {
+          "title": "Separating Proactive Readiness from Reactive Braking in Spatial Stroop Tasks",
+          "summary": "Using a six-direction spatial Stroop paradigm across two experiments where participants respond to arrow direction while ignoring screen position, researchers isolated proactive (preparatory) and reactive (stimulus-driven) conflict control cleanly from low-level stimulus-response habits.",
+          "limitation_note": "Experimental cognitive psychology benchmark (2 experiments); clarifies how directional vs. positional interference operates in attention tasks."
+        },
+        "tr": {
+          "title": "Uzamsal Stroop Görevlerinde Önleyici Hazırlık ve Anlık Frenin Ayrıştırılması",
+          "summary": "İki deneyde katılımcıların ok konumunu yok sayıp altı yönden birine tepki verdiği uzamsal Stroop tasarımıyla, araştırmacılar proaktif (hazırlıklı) ve reaktif (uyaran anlık) dikkat kontrolünü basit tepki alışkanlıklarından bağımsız ölçtü.",
+          "limitation_note": "Deneysel bilişsel psikoloji çalışmasıdır (2 deney); yön-konum çakışmasının dikkat üzerindeki mekanizmasını açıklar."
+        },
+        "de": {
+          "title": "Proaktive und reaktive Konfliktkontrolle im räumlichen Stroop-Paradigma",
+          "summary": "In zwei Experimenten mit einer räumlichen 6-Richtungs-Stroop-Aufgabe (Pfeilrichtung statt Position beachten) gelang es den Forschenden, vorbereitende proaktive und reaktive Hemmung sauber von bloßer Reiz-Reaktions-Gewöhnung zu trennen.",
+          "limitation_note": "Experimentelle Kognitionspsychologie (2 Experimente); erklärt Interferenzprozesse bei Richtungs- und Ortsreizen."
+        },
+        "es": {
+          "title": "Separando control proactivo y reactivo en tareas Stroop espaciales",
+          "summary": "Mediante un Stroop espacial de seis direcciones en dos experimentos donde se responde a la dirección de la flecha ignorando su posición, los autores aislaron el control preparatorio del reactivo sin contaminación de asociaciones simples estímulo-respuesta.",
+          "limitation_note": "Investigación experimental de psicología cognitiva (2 experimentos) sobre interferencia espacial y atencional."
+        },
+        "fr": {
+          "title": "Dissocier contrôle proactif et réactif dans le Stroop spatial",
+          "summary": "Avec un paradigme de Stroop spatial à six directions réparti sur deux expériences (répondre à la flèche en ignorant sa position), les chercheurs ont isolé le contrôle préparatoire et réactif hors biais d’apprentissage stimulus-réponse.",
+          "limitation_note": "Étude expérimentale de psychologie cognitive (2 expériences) éclairant l’inhibition attentionnelle."
+        },
+        "it": {
+          "title": "Separare controllo proattivo e reattivo nello Stroop spaziale",
+          "summary": "Attraverso un compito Stroop spaziale a sei direzioni in due esperimenti (rispondere alla direzione della freccia ignorandone la posizione), lo studio ha isolato controllo preparatorio e reattivo dalle associazioni ripetitive.",
+          "limitation_note": "Studio sperimentale di psicologia cognitiva (2 esperimenti) sull’interferenza spaziale e selettiva."
+        },
+        "pt": {
+          "title": "Separando controle proativo e reativo em tarefas Stroop espaciais",
+          "summary": "Em dois experimentos usando um Stroop espacial de seis direções (responder à direção da seta ignorando sua posição na tela), os autores separaram o controle preparatório do reativo sem confundir com hábitos simples estímulo-resposta.",
+          "limitation_note": "Pesquisa experimental em psicologia cognitiva (2 experimentos) sobre interferência espacial e atenção."
+        },
+        "ja": {
+          "title": "空間ストループ課題における予期的制御と反応的制御の分離検証",
+          "summary": "矢印の画面位置を無視して6方向へ応答する空間ストループ課題を用いた2つの実験により、事前の予期的コントロールと刺激直後の反応的コントロールを単純な習慣反応から切り分けて測定できることが示されました。",
+          "limitation_note": "実験認知心理学の研究（2実験）であり、注意干渉の仕組みを基礎的に説明する知見です。"
+        }
+      }
+    }
+  ]
+}
