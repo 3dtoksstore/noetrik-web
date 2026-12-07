@@ -2,6 +2,37 @@
   const root = document.documentElement;
   const THEME_KEY = 'noetrik_web_theme';
   const LANG_KEY = 'noetrik_web_lang';
+  const SUPPORTED_LANGS = ['en', 'tr', 'de', 'es', 'fr', 'it', 'pt', 'ja'];
+  const EN_TITLE = document.title;
+
+  const TR_TITLES = {
+    'Noetrik — 40 Handcrafted Cognitive Games · Zero Ads, Zero Accounts':
+      'Noetrik — 40 Özgün Bilişsel Oyun · Sıfır Reklam, Üyeliksiz',
+    'All 40 Cognitive Games — Noetrik Catalog':
+      '40 Bilişsel Oyun Kataloğu — Noetrik',
+    'Cognitive Method & Acoustics — Noetrik':
+      'Bilişsel Yöntem & Akustik — Noetrik',
+    'Privacy Policy — Noetrik':
+      'Gizlilik Politikası — Noetrik',
+    'Terms of Use — Noetrik':
+      'Kullanım Koşulları — Noetrik',
+    'Support & FAQ — Noetrik':
+      'Destek & SSS — Noetrik',
+  };
+
+  function getLangMeta(lang) {
+    const list = Array.isArray(window.NOETRIK_LANGS) ? window.NOETRIK_LANGS : [];
+    for (const item of list) {
+      if (item && item.code === lang) return item;
+    }
+    return {
+      code: lang,
+      short: lang.toUpperCase(),
+      native: lang.toUpperCase(),
+      copied: lang === 'tr' ? 'Kopyalandı' : 'Copied',
+      switchLabel: lang === 'tr' ? 'Dil seçin' : 'Select language',
+    };
+  }
 
   function resolveInitialTheme() {
     try {
@@ -26,35 +57,165 @@
     }
   }
 
+  function isSupportedLang(code) {
+    return typeof code === 'string' && SUPPORTED_LANGS.includes(code);
+  }
+
   function resolveInitialLang() {
     try {
       const params = new URLSearchParams(window.location.search);
-      const urlLang = params.get('lang');
-      if (urlLang === 'tr' || urlLang === 'en') return urlLang;
-      const saved = localStorage.getItem(LANG_KEY);
-      if (saved === 'tr' || saved === 'en') return saved;
+      const urlLang = (params.get('lang') || '').toLowerCase();
+      if (isSupportedLang(urlLang)) return urlLang;
+      const saved = (localStorage.getItem(LANG_KEY) || '').toLowerCase();
+      if (isSupportedLang(saved)) return saved;
     } catch (_) {}
     const navLang = (navigator.language || 'en').toLowerCase();
-    return navLang.startsWith('tr') ? 'tr' : 'en';
+    for (const code of SUPPORTED_LANGS) {
+      if (navLang === code || navLang.startsWith(code + '-')) {
+        return code;
+      }
+    }
+    return 'en';
+  }
+
+  function translateText(lang, enText, trText) {
+    if (lang === 'en') return enText;
+    if (lang === 'tr') return trText !== null ? trText : enText;
+    const dict =
+      window.NOETRIK_I18N && window.NOETRIK_I18N[lang]
+        ? window.NOETRIK_I18N[lang]
+        : null;
+    if (dict && Object.prototype.hasOwnProperty.call(dict, enText)) {
+      return dict[enText];
+    }
+    return enText;
+  }
+
+  let langMenuEl = null;
+
+  function setMenuOpen(open) {
+    const langBtn = document.getElementById('lang-toggle');
+    if (langBtn) {
+      langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    if (langMenuEl) {
+      langMenuEl.hidden = !open;
+    }
+  }
+
+  function buildLanguagePicker() {
+    const langBtn = document.getElementById('lang-toggle');
+    if (!langBtn) return null;
+
+    const picker = document.createElement('div');
+    picker.className = 'lang-picker';
+    langBtn.parentNode.insertBefore(picker, langBtn);
+    picker.appendChild(langBtn);
+
+    const menu = document.createElement('div');
+    menu.id = 'lang-menu';
+    menu.className = 'lang-menu';
+    menu.setAttribute('role', 'listbox');
+    menu.hidden = true;
+
+    const langs = Array.isArray(window.NOETRIK_LANGS)
+      ? window.NOETRIK_LANGS
+      : SUPPORTED_LANGS.map((code) => ({
+          code,
+          short: code.toUpperCase(),
+          native: code.toUpperCase(),
+        }));
+
+    for (const item of langs) {
+      const opt = document.createElement('button');
+      opt.type = 'button';
+      opt.className = 'lang-option';
+      opt.setAttribute('role', 'option');
+      opt.setAttribute('data-lang-option', item.code);
+
+      const codeSpan = document.createElement('span');
+      codeSpan.className = 'lang-code';
+      codeSpan.textContent = item.short;
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'lang-native';
+      nameSpan.textContent = item.native;
+
+      opt.appendChild(codeSpan);
+      opt.appendChild(nameSpan);
+      opt.addEventListener('click', () => {
+        currentLang = item.code;
+        try {
+          localStorage.setItem(LANG_KEY, currentLang);
+        } catch (_) {}
+        applyLang(currentLang);
+        setMenuOpen(false);
+        langBtn.focus();
+      });
+      menu.appendChild(opt);
+    }
+
+    picker.appendChild(menu);
+
+    langBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMenuOpen(menu.hidden);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!menu.hidden && !picker.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        setMenuOpen(false);
+        langBtn.focus();
+      }
+    });
+
+    return menu;
   }
 
   function applyLang(lang) {
     root.setAttribute('lang', lang);
     root.setAttribute('data-lang', lang);
+
     const nodes = document.querySelectorAll('[data-en][data-tr]');
     for (const el of nodes) {
-      const next = el.getAttribute(lang === 'tr' ? 'data-tr' : 'data-en');
-      if (next !== null) {
-        el.textContent = next;
+      const enVal = el.getAttribute('data-en');
+      const trVal = el.getAttribute('data-tr');
+      if (enVal !== null) {
+        el.textContent = translateText(lang, enVal, trVal);
       }
     }
+
+    if (lang === 'en') {
+      document.title = EN_TITLE;
+    } else if (lang === 'tr' && Object.prototype.hasOwnProperty.call(TR_TITLES, EN_TITLE)) {
+      document.title = TR_TITLES[EN_TITLE];
+    } else {
+      document.title = translateText(lang, EN_TITLE, EN_TITLE);
+    }
+
+    const meta = getLangMeta(lang);
     const langBtn = document.getElementById('lang-toggle');
     if (langBtn) {
-      langBtn.textContent = lang === 'tr' ? 'TR · EN' : 'EN · TR';
-      langBtn.setAttribute(
-        'aria-label',
-        lang === 'tr' ? 'Switch language to English' : 'Dili Türkçeye çevir'
-      );
+      langBtn.innerHTML =
+        meta.short +
+        ' <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+      langBtn.setAttribute('aria-label', meta.switchLabel + ' (' + meta.native + ')');
+    }
+
+    if (langMenuEl) {
+      langMenuEl.setAttribute('aria-label', meta.switchLabel);
+      const opts = langMenuEl.querySelectorAll('[data-lang-option]');
+      for (const opt of opts) {
+        const active = opt.getAttribute('data-lang-option') === lang;
+        opt.classList.toggle('is-active', active);
+        opt.setAttribute('aria-selected', active ? 'true' : 'false');
+      }
     }
   }
 
@@ -88,7 +249,7 @@
         if (cat !== 'all') {
           history.replaceState(null, '', '#' + cat);
         } else {
-          history.replaceState(null, '', window.location.pathname);
+          history.replaceState(null, '', window.location.pathname + window.location.search);
         }
       });
     }
@@ -109,11 +270,19 @@
         if (!val) return;
         try {
           await navigator.clipboard.writeText(val);
-          const prev = btn.textContent;
           const lang = root.getAttribute('data-lang') || 'en';
-          btn.textContent = lang === 'tr' ? 'Kopyalandı ✓' : 'Copied ✓';
+          const meta = getLangMeta(lang);
+          btn.textContent = meta.copied;
           setTimeout(() => {
-            btn.textContent = prev;
+            const enVal = btn.getAttribute('data-en');
+            const trVal = btn.getAttribute('data-tr');
+            if (enVal !== null) {
+              btn.textContent = translateText(
+                root.getAttribute('data-lang') || 'en',
+                enVal,
+                trVal
+              );
+            }
           }, 1800);
         } catch (_) {}
       });
@@ -122,6 +291,7 @@
 
   let currentTheme = resolveInitialTheme();
   let currentLang = resolveInitialLang();
+  langMenuEl = buildLanguagePicker();
   applyTheme(currentTheme);
   applyLang(currentLang);
   initFilters();
@@ -135,17 +305,6 @@
         localStorage.setItem(THEME_KEY, currentTheme);
       } catch (_) {}
       applyTheme(currentTheme);
-    });
-  }
-
-  const langBtn = document.getElementById('lang-toggle');
-  if (langBtn) {
-    langBtn.addEventListener('click', () => {
-      currentLang = currentLang === 'tr' ? 'en' : 'tr';
-      try {
-        localStorage.setItem(LANG_KEY, currentLang);
-      } catch (_) {}
-      applyLang(currentLang);
     });
   }
 })();
