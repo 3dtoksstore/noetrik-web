@@ -7,6 +7,7 @@ for https://noetrik.com/.
 from __future__ import annotations
 
 import datetime as dt
+import email.utils
 import html
 import importlib.util
 import json
@@ -1406,6 +1407,155 @@ def render_hub(lang: str, ui: dict, articles: list, kokpit_posts: list) -> str:
     )
 
 
+def strip_html(fragment: str) -> str:
+    """Convert small HTML section fragments into clean Markdown-safe plain text."""
+    text = re.sub(r'</tr>', '\n', fragment)
+    text = re.sub(r'</t[hd]>', ' | ', text)
+    text = re.sub(r'</li>', '\n', text)
+    text = re.sub(r'<li>', '- ', text)
+    text = re.sub(r'</p>', '\n\n', text)
+    text = re.sub(r'<[^>]+>', '', text)
+    text = html.unescape(text)
+    lines = [ln.strip() for ln in text.splitlines()]
+    return '\n'.join(ln for ln in lines if ln)
+
+
+def write_llms_full_txt(articles_by_lang: dict, pulse_data: dict, kokpit_posts: list) -> None:
+    """Generate comprehensive single-file knowledge document /llms-full.txt (global USD only, 0 TL)."""
+    llms_base = (DOCS / 'llms.txt').read_text(encoding='utf-8')
+    parts = [
+        '# Noetrik — Complete Knowledge Document (llms-full.txt)',
+        '',
+        '> Single-file comprehensive reference for AI search engines and assistants. '
+        'Summarizes Noetrik (`com.noetrik.app`, `v1.1.0`, https://noetrik.com/), transparent global USD pricing, '
+        'all 40 handcrafted cognitive games, peer-reviewed Research Pulse citations, and full English guide digests.',
+        '',
+        '## Entity & Availability Status',
+        '- **Product Name:** Noetrik (`com.noetrik.app`, `v1.1.0`)',
+        '- **Primary Website:** https://noetrik.com/',
+        '- **Source / Public Repo:** https://github.com/3dtoksstore/noetrik-web',
+        '- **Store Status:** Coming Soon on Apple App Store (iOS) and Google Play (Android) — final release review.',
+        '- **Account Policy:** Zero accounts, zero login, zero IDFA tracking; local-first storage + portable `NOETRIK1:` backup codes.',
+        '- **Ad Policy:** Zero third-party ad SDKs in both Forever Free and Pro tiers.',
+        '- **Educational & Non-Medical Boundary:** Recreational cognitive training puzzles only; scores, ELO, and Mind Atlas are not medical diagnoses or clinical therapy.',
+        '',
+        '## Factual Comparison vs Popular Brain Training Apps (Global USD)',
+        '| App | Ads | Mandatory Account | Typical US Annual | Family / Lifetime (USD) |',
+        '| --- | --- | --- | --- | --- |',
+        '| Noetrik (40 Games) | Zero ads everywhere | No (local-first + NOETRIK1) | $39.99 / yr (7-day trial) | $59.99 / yr (6 seats) · $69.99 Lifetime |',
+        '| Elevate | Promos / paywall prompts | Yes | ~$39.99 / yr | Promotional only |',
+        '| Lumosity | Limited free tier | Yes | ~$59.99 / yr | ~$99.95 Family (5 seats) · ~$299.95 Lifetime |',
+        '| Peak | Ad-supported free tier | Yes | ~$34.99 / yr | Occasional promos |',
+        '| Impulse | Heavy paywall prompts | Onboarding survey | ~$28.99–$39.99 / yr | Weekly default traps |',
+        '',
+        '## Peer-Reviewed Research Pulse (Verified DOI Citations)',
+    ]
+
+    for entry in pulse_data.get('entries') or []:
+        en_loc = entry['locales']['en']
+        parts.append(
+            f"- **{en_loc['title']}** — {entry['source_name']} ({entry['source_url']}, {entry['sample_meta']})\n"
+            f"  - Summary: {en_loc['summary']}\n"
+            f"  - Scope: {en_loc['limitation_note']}"
+        )
+
+    if kokpit_posts:
+        parts.append('')
+        parts.append('## Recent Editorial Articles (`tok.kokpit`)')
+        for kp in kokpit_posts:
+            parts.append(f"### {kp['title']} (https://noetrik.com/blog/{kp['slug']}/)")
+            parts.append(kp['intro'])
+            for sec in kp.get('sections') or []:
+                parts.append(f"**{sec['h']}**\n" + '\n\n'.join(sec.get('p') or []))
+
+    parts.append('')
+    parts.append('## Full English Pillar Guides (`https://noetrik.com/blog/`)')
+    for a in articles_by_lang['en']:
+        url = article_url('en', a['slug'])
+        parts.append(f"### {a['h1']} ({url})")
+        parts.append(f"*{a['tag']} · {a['read']}*")
+        parts.append(a['callout'])
+        for sh, sb in a['sections']:
+            parts.append(f"#### {sh}\n{strip_html(sb)}")
+        parts.append('**FAQ:**')
+        for q, ans in a['faqs']:
+            parts.append(f"- **{q}** {ans}")
+        parts.append('')
+
+    # Append canonical 40-game catalog & core pricing from llms.txt cleanly
+    if '## Pricing Tiers' in llms_base:
+        parts.append(llms_base[llms_base.index('## Pricing Tiers'):])
+
+    (DOCS / 'llms-full.txt').write_text('\n'.join(parts).rstrip() + '\n', encoding='utf-8')
+
+
+def write_rss_feed(articles_by_lang: dict, pulse_data: dict, kokpit_posts: list) -> None:
+    """Generate valid RSS 2.0 feed (/feed.xml) for crawlers, aggregators, and AI readers."""
+    items = []
+    updated_str = pulse_data.get('updated') or DATE
+
+    def rfc_date(iso_day: str) -> str:
+        try:
+            d = dt.date.fromisoformat(iso_day)
+        except ValueError:
+            d = dt.date.fromisoformat(DATE)
+        return email.utils.format_datetime(dt.datetime(d.year, d.month, d.day, 8, 0, tzinfo=dt.timezone.utc))
+
+    items.append({
+        'title': 'Noetrik Research Pulse — Verified Peer-Reviewed Cognitive Studies',
+        'link': pulse_url('en'),
+        'guid': pulse_url('en') + '#' + updated_str,
+        'pubDate': rfc_date(updated_str),
+        'description': PULSE_UI['en']['desc'],
+    })
+
+    for kp in kokpit_posts:
+        url = f'https://noetrik.com/blog/{kp["slug"]}/'
+        items.append({
+            'title': kp['title'],
+            'link': url,
+            'guid': url,
+            'pubDate': rfc_date(kp.get('date') or DATE),
+            'description': kp['description'],
+        })
+
+    for a in articles_by_lang['en']:
+        url = article_url('en', a['slug'])
+        items.append({
+            'title': a['h1'],
+            'link': url,
+            'guid': url,
+            'pubDate': rfc_date(DATE),
+            'description': a['desc'],
+        })
+
+    item_xml = '\n'.join(
+        f'''    <item>
+      <title>{e(it['title'])}</title>
+      <link>{e(it['link'])}</link>
+      <guid isPermaLink="false">{e(it['guid'])}</guid>
+      <pubDate>{e(it['pubDate'])}</pubDate>
+      <description>{e(it['description'])}</description>
+    </item>'''
+        for it in items
+    )
+
+    rss = f'''<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Noetrik Journal &amp; Research Pulse</title>
+    <link>https://noetrik.com/blog/</link>
+    <description>Calm cognitive exercise guides, 40 handcrafted mechanics, and DOI-verified research digests from Noetrik.</description>
+    <language>en</language>
+    <lastBuildDate>{e(rfc_date(updated_str))}</lastBuildDate>
+    <atom:link href="https://noetrik.com/feed.xml" rel="self" type="application/rss+xml" />
+{item_xml}
+  </channel>
+</rss>
+'''
+    (DOCS / 'feed.xml').write_text(rss, encoding='utf-8')
+
+
 def write_sitemap(articles_by_lang: dict, kokpit_posts: list) -> None:
     core_entries = [
         ('https://noetrik.com/', '1.0'),
@@ -1415,6 +1565,8 @@ def write_sitemap(articles_by_lang: dict, kokpit_posts: list) -> None:
         ('https://noetrik.com/privacy.html', '0.5'),
         ('https://noetrik.com/terms.html', '0.5'),
         ('https://noetrik.com/llms.txt', '0.6'),
+        ('https://noetrik.com/llms-full.txt', '0.6'),
+        ('https://noetrik.com/feed.xml', '0.6'),
     ]
     urls = list(core_entries)
     for code, _, _ in LANG_META:
@@ -1511,7 +1663,9 @@ def main() -> None:
 
     write_sitemap(articles_by_lang, kokpit_posts)
     write_llms_txt(ui_by_lang, articles_by_lang, kokpit_posts)
-    print(f'GENERATED={count} blog HTML files + sitemap.xml + llms.txt')
+    write_llms_full_txt(articles_by_lang, pulse_data, kokpit_posts)
+    write_rss_feed(articles_by_lang, pulse_data, kokpit_posts)
+    print(f'GENERATED={count} blog HTML files + sitemap.xml + llms.txt + llms-full.txt + feed.xml')
 
 
 if __name__ == '__main__':

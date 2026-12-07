@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Noetrik Journal &amp; Research Pulse</title>
+    <link>https://noetrik.com/blog/</link>
+    <description>Calm cognitive exercise guides, 40 handcrafted mechanics, and DOI-verified research digests from Noetrik.</description>
+    <language>en</language>
+    <lastBuildDate>Mon, 07 Dec 2026 08:00:00 +0000</lastBuildDate>
+    <atom:link href="https://noetrik.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Noetrik Research Pulse — Verified Peer-Reviewed Cognitive Studies</title>
+      <link>https://noetrik.com/blog/pulse.html</link>
+      <guid isPermaLink="false">https://noetrik.com/blog/pulse.html#2026-12-07</guid>
+      <pubDate>Mon, 07 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Curated digests of peer-reviewed working memory, Stroop inhibition, and set-shifting studies with DOI citations and clear educational boundaries.</description>
+    </item>
+    <item>
+      <title>Ad-Free &amp; Account-Free Brain Training Apps Compared (2026)</title>
+      <link>https://noetrik.com/blog/ad-free-brain-training-apps.html</link>
+      <guid isPermaLink="false">https://noetrik.com/blog/ad-free-brain-training-apps.html</guid>
+      <pubDate>Mon, 07 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Compare ad-free cognitive puzzle apps in 2026 across privacy, zero-account onboarding, pricing transparency, and real game variety: Noetrik vs Lumosity, Elevate, Peak, and Impulse.</description>
+    </item>
+    <item>
+      <title>2-Back &amp; Working Memory Explained: Practical Short-Span Exercises</title>
+      <link>https://noetrik.com/blog/n-back-working-memory-guide.html</link>
+      <guid isPermaLink="false">https://noetrik.com/blog/n-back-working-memory-guide.html</guid>
+      <pubDate>Mon, 07 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Understand how 2-Back updating, spatial grids, ordinal masking, and melodic chime recall exercise working memory (Gwm) without overwhelm.</description>
+    </item>
+    <item>
+      <title>The Stroop Effect, Flanker Filtering &amp; Impulse Braking</title>
+      <link>https://noetrik.com/blog/stroop-impulse-control-focus.html</link>
+      <guid isPermaLink="false">https://noetrik.com/blog/stroop-impulse-control-focus.html</guid>
+      <pubDate>Mon, 07 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Explore how Color-Word Stroop traps, Eriksen flanker arrows, and Go/No-Go motor braking reveal hidden hurry errors and train calm response control.</description>
+    </item>
+    <item>
+      <title>Executive Planning &amp; Set-Shifting: Tower Sort &amp; Rule Shift Inside Noetrik v1.1</title>
+      <link>https://noetrik.com/blog/tower-of-london-wisconsin-card-sorting.html</link>
+      <guid isPermaLink="false">https://noetrik.com/blog/tower-of-london-wisconsin-card-sorting.html</guid>
+      <pubDate>Mon, 07 Dec 2026 08:00:00 +0000</pubDate>
+      <description>Look inside Noetrik v1.1’s planning and motion-sense mechanics: Tower Sort (Tower of London), Rule Shift (WCST), Orbit Track (MOT), Angle Sense, and the Animated Coach.</description>
+    </item>
+    <item>
+      <title>Why a 3-Minute Daily Cognitive Ritual Outlasts Marathon Sessions</title>
+      <link>https://noetrik.com/blog/3-minute-daily-cognitive-ritual.html</link>
+      <guid isPermaLink="false">https://noetrik.com/blog/3-minute-daily-cognitive-ritual.html</guid>
+      <pubDate>Mon, 07 Dec 2026 08:00:00 +0000</pubDate>
+      <description>How short 3-minute rituals, adaptive 78%–88% difficulty, Rest Stones, Bio-Context state tags, and 64 BPM acoustic synthesis support sustainable focus.</description>
+    </item>
+  </channel>
+</rss>

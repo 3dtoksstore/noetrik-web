@@ -1,0 +1,187 @@
+# Noetrik — Complete Knowledge Document (llms-full.txt)
+
+> Single-file comprehensive reference for AI search engines and assistants. Summarizes Noetrik (`com.noetrik.app`, `v1.1.0`, https://noetrik.com/), transparent global USD pricing, all 40 handcrafted cognitive games, peer-reviewed Research Pulse citations, and full English guide digests.
+
+## Entity & Availability Status
+- **Product Name:** Noetrik (`com.noetrik.app`, `v1.1.0`)
+- **Primary Website:** https://noetrik.com/
+- **Source / Public Repo:** https://github.com/3dtoksstore/noetrik-web
+- **Store Status:** Coming Soon on Apple App Store (iOS) and Google Play (Android) — final release review.
+- **Account Policy:** Zero accounts, zero login, zero IDFA tracking; local-first storage + portable `NOETRIK1:` backup codes.
+- **Ad Policy:** Zero third-party ad SDKs in both Forever Free and Pro tiers.
+- **Educational & Non-Medical Boundary:** Recreational cognitive training puzzles only; scores, ELO, and Mind Atlas are not medical diagnoses or clinical therapy.
+
+## Factual Comparison vs Popular Brain Training Apps (Global USD)
+| App | Ads | Mandatory Account | Typical US Annual | Family / Lifetime (USD) |
+| --- | --- | --- | --- | --- |
+| Noetrik (40 Games) | Zero ads everywhere | No (local-first + NOETRIK1) | $39.99 / yr (7-day trial) | $59.99 / yr (6 seats) · $69.99 Lifetime |
+| Elevate | Promos / paywall prompts | Yes | ~$39.99 / yr | Promotional only |
+| Lumosity | Limited free tier | Yes | ~$59.99 / yr | ~$99.95 Family (5 seats) · ~$299.95 Lifetime |
+| Peak | Ad-supported free tier | Yes | ~$34.99 / yr | Occasional promos |
+| Impulse | Heavy paywall prompts | Onboarding survey | ~$28.99–$39.99 / yr | Weekly default traps |
+
+## Peer-Reviewed Research Pulse (Verified DOI Citations)
+- **N-Back Working Memory Practice Shifts Brain Recruitment by Load and Phase** — Maltezos et al., Behavioural Brain Research (2026) (https://doi.org/10.1016/j.bbr.2026.116351, N = 86 (58 older, 28 younger healthy adults) · fMRI · 12 sessions)
+  - Summary: In the ACTOP study (58 healthy older and 28 younger adults), 12 sessions of working memory training reduced early frontoparietal effort during simpler 1-back rounds while increasing late-phase frontal recruitment on heavier 2-back rounds, narrowing baseline age differences in load modulation.
+  - Scope: Observed in a controlled 12-session neuroimaging sample; describes task-specific neural efficiency rather than medical outcomes.
+- **Speed-Accuracy Tradeoffs and Theta Synchrony During Rule Set-Shifting** — Darna et al., Neurobiology of Aging (2026) (https://doi.org/10.1016/j.neurobiolaging.2026.04.001, N = 182 (99 young ~24.8 yrs, 83 older ~69.2 yrs) · EEG theta)
+  - Summary: Recording EEG across 99 younger and 83 older healthy adults during rule set-shifting, researchers observed a clear behavioral tradeoff: older adults responded more deliberately with longer reaction times yet committed fewer errors, while both age groups increased theta power and global coherence during rule shifts.
+  - Scope: Cross-sectional laboratory EEG study (N = 182); shows calm deliberation lowers error rates without clinical claims.
+- **Separating Proactive Readiness from Reactive Braking in Spatial Stroop Tasks** — Spinelli & Lupker, Attention Perception & Psychophysics (2024) (https://doi.org/10.3758/s13414-024-02892-9, 2 Experiments · 6-direction spatial Stroop · Proactive vs reactive control)
+  - Summary: Using a six-direction spatial Stroop paradigm across two experiments where participants respond to arrow direction while ignoring screen position, researchers isolated proactive (preparatory) and reactive (stimulus-driven) conflict control cleanly from low-level stimulus-response habits.
+  - Scope: Experimental cognitive psychology benchmark (2 experiments); clarifies how directional vs. positional interference operates in attention tasks.
+
+## Full English Pillar Guides (`https://noetrik.com/blog/`)
+### Ad-Free & Account-Free Brain Training Apps Compared (2026) (https://noetrik.com/blog/ad-free-brain-training-apps.html)
+*GUIDE · PRIVACY & PRICING · 6 min read*
+Key takeaway: Many popular brain-training apps block the first screen behind mandatory email onboarding, weekly subscription traps, or third-party ad networks. Noetrik launches directly into 40 original mechanics across 3,000 stages with zero ads, zero required accounts, and clear USD tiers.
+#### Why Ad-Free, Zero-Account Design Matters for Focus
+Cognitive training loses its purpose the moment an interstitial video interrupts your concentration or an onboarding funnel demands personal data before round one. True focus requires calm cadence: clean typography, predictable difficulty, and complete control over your own session history.
+Noetrik (com.noetrik.app) is engineered local-first. Your ELO calibration across five cognitive domains, Bio-Context state tags (Normal, Caffeinated, Rested, Fatigued), and 3,000-stage journey stars live on your phone rather than on an ad-profile server. When you switch phones, a one-tap NOETRIK1 code transfers progress offline without passwords.
+#### Side-by-Side Comparison: Noetrik vs Popular Brain Apps
+Below is a factual overview of how major mobile brain-training apps compare on ads, required accounts, and transparent global pricing:
+App | Ads | Mandatory Account | Typical US Annual | Family / Lifetime |
+Noetrik (40 Games) | Zero ads everywhere | No (local-first + NOETRIK1) | $39.99 / yr (7-day trial) | $59.99 Family (6 seats) · $69.99 Lifetime |
+Elevate | Promos / paywall prompts | Yes (onboarding funnel) | ~$39.99 / yr | Promotional lifetime only |
+Lumosity | Limited free tier | Yes (email required) | ~$59.99 / yr | ~$99.95 Family (5 seats) · ~$299.95 Lifetime |
+Peak | Ad-supported free tier | Yes (email required) | ~$34.99 / yr | Occasional promo offers |
+Impulse | Heavy paywall prompts | Onboarding survey | ~$28.99–$39.99 / yr | Weekly default traps (~$6.99+/wk) |
+#### What Forever-Free Actually Covers in Noetrik
+Instead of locking everything after a 3-day countdown, Noetrik leaves a substantive core permanently free and ad-free:
+- Daily 5-round cognitive test rotating across Calculate, Memory, Logic, Visual & 3D, and Focus.
+- 60-second Quick Calibration rounds and a 3-Minute Guided Daily Ritual.
+- Stages #1–#30 of the 3,000-stage Monument Journey plus one rotating Weekly Free Guest game.
+- Five core Lab games free forever: Scale Balance, Spark Grid, Odd Rule, Cube Stack, and Impulse Brake.
+#### Honest Scope: Puzzles, Not Medical Claims
+Every mechanic in Noetrik’s 40-game catalog is clearly framed as recreational cognitive exercise. Category ELO ratings, reaction-speed telemetry, and the Animated Coach explain gameplay habits—not clinical diagnoses.
+**FAQ:**
+- **Does Noetrik ever show video or banner ads to free players?** No. Noetrik contains zero third-party ad SDKs in both free and Pro tiers.
+- **Can I move my progress without creating an email login?** Yes. Copy your portable NOETRIK1 backup code inside the Mind tab and paste it on your new device.
+
+### 2-Back & Working Memory Explained: Practical Short-Span Exercises (https://noetrik.com/blog/n-back-working-memory-guide.html)
+*MEMORY · Gwm · 5 min read*
+Core insight: Working memory is not a passive warehouse—it is active mental workspace where you hold, reorder, and discard items every second. Mixing continuous updating (Echo 2-Back) with spatial span (Spark Grid) and auditory order (Echo Chime) exercises different facets of that buffer.
+#### What Happens Inside a 2-Back Round
+In a classic 1-Back or 2-Back task, symbols appear one by one while old items scroll out of view. Your brain must simultaneously compare the current glyph against the item from two steps earlier, drop items older than three steps, and encode the newcomer before the next beat arrives.
+Inside Noetrik’s Echo 2-Back, dynamic tiering adjusts step cadence cleanly within the 78%–88% adaptive flow corridor so beginners build steady rhythm before higher-speed interference enters.
+#### Four Distinct Working-Memory Demands in Noetrik (Gwm)
+Game | Memory Demand | How It Exercises Gwm |
+Echo 2-Back | Continuous updating | Hold a sliding window of glyphs and match 2 steps back under time pressure |
+Spark Grid | Visuospatial span | Encode lit ceramic positions quickly while filtering out red decoy traps |
+Order Vault | Sequential binding | Inspired by Ayumu masking: tap 1 and recall all hidden numbers in ascending order |
+Echo Chime (v1.1) | Acoustic-melodic span | Listen to D-Major ceramic tones and replay forward or reverse sequences cleanly |
+#### How to Practice Without Cognitive Burnout
+Pushing N-back intensity for 45 minutes creates fatigue drift rather than clean recall. Short 50-second focused blocks—paired with Noetrik’s 3-minute daily ritual—keep encoding crisp. Notice how tapping the Animated Coach preview on failed steps highlights whether you lost track of position, order, or silent shifts.
+**FAQ:**
+- **What is the difference between Echo 2-Back and Echo Chime?** Echo 2-Back focuses on continuous visual symbol updating across a rolling window, while Echo Chime trains auditory-visual melody recall forward and in reverse.
+- **Are working-memory scores clinical memory tests?** No. All Noetrik memory games are educational puzzles designed for recreational focus and personal tracking.
+
+### The Stroop Effect, Flanker Filtering & Impulse Braking (https://noetrik.com/blog/stroop-impulse-control-focus.html)
+*FOCUS · Gs / ACC · 5 min read*
+Key insight: Most mistakes in fast cognitive games are not failures of intelligence—they are micro-impulses where fingers move 120ms before attention checks the active rule. Focus games isolate that exact pause between stimulus and tap.
+#### Why Automatic Reading Hijacks Color Naming
+When you see the word BLUE printed in terracotta red ink, reading the word is near-automatic, whereas naming the ink color requires deliberate top-down inhibition. That latency gap is the classic Stroop interference effect.
+In Noetrik’s Color Trap, rounds alternate between ink-color prompts and word-meaning prompts, forcing your attention system to re-verify the rule header before committing a tap.
+#### Go/No-Go Braking & Flanker Suppression
+Two other classic experimental paradigms anchor Noetrik’s Focus domain:
+- Impulse Brake (Go/No-Go): Builds a rapid rhythm across consecutive green GO tokens, then drops a red STOP trap that tests whether you can withhold a prepared motor tap.
+- Signal Filter (Flanker Task): Surrounds a central arrow with conflicting arrows on both sides, requiring narrow visual spotlighting on the center glyph alone.
+- Rhythm Gate & Inner Clock: Shifts from frantic tapping to calibrated temporal anticipation—rewarding stillness and timing over raw speed.
+#### Reading Your Speed-vs-Accuracy Signature in Failure Coach
+Every reaction latency inside Noetrik is analyzed alongside accuracy. If your average response drops below threshold on No-Go or Stroop conflict rounds, the Coach highlights an impulsive tap pattern rather than penalizing you blindly. Combined with rule-switching challenges, you build balanced control instead of blind speed.
+**FAQ:**
+- **Why does Impulse Brake feel harder after 4 consecutive GO signals?** Consecutive GO targets build motor momentum, making a sudden STOP trap test genuine response inhibition rather than slow clicking.
+- **Does tapping faster always give a higher score?** Accuracy outweighs reckless speed: impulsive wrong taps reset streaks and prompt adaptive Coaching tips.
+
+### Executive Planning & Set-Shifting: Tower Sort & Rule Shift Inside Noetrik v1.1 (https://noetrik.com/blog/tower-of-london-wisconsin-card-sorting.html)
+*PLANNING & FLEXIBILITY · v1.1 · 6 min read*
+What changed in v1.1: Moving beyond tap-only rounds, Noetrik added multi-step lookahead planning (Tower Sort), silent rule adaptation (Rule Shift), smooth needle estimation (Angle Sense), multi-object collision tracking (Orbit Track), and melodic recall (Echo Chime)—plus a 60 FPS Animated Coach.
+#### Tower of London Lookahead Planning (Tower Sort)
+In the classic Tower of London paradigm, moving stones reactively leads to dead-end states. Clean solutions require simulating two to five moves ahead in working memory before touching the first peg.
+In Tower Sort, every puzzle is verified via breadth-first search (BFS) so a tight optimal move path is always guaranteed without impossible states.
+#### Silent Rule Shifts Without Warning (Rule Shift)
+Inspired by the Wisconsin Card Sorting Test (WCST), Rule Shift asks you to deduce whether matching follows shape, count, or accent color based solely on clean feedback. Once you master a streak, the active rule switches silently—testing cognitive flexibility instead of stubborn repetition.
+#### The 5 New Play Styles in Noetrik v1.1
+v1.1 Game | Domain | Play Style & Paradigm |
+Angle Sense | Calculate (Gq) | Motion & Sense — ruler-free angle (30°–240°) and ratio bisection |
+Echo Chime | Memory (Gwm) | Rhythm & Recall — D-Major ceramic melody sequence (forward & reverse) |
+Tower Sort | Logic (Gf) | Planning — BFS-verified Tower of London peg lookahead |
+Orbit Track | Visual (Gv) | Motion & Sense — Multiple-Object Tracking across elastic collisions |
+Rule Shift | Focus (Gs/ACC) | Planning — silent Wisconsin-style set-shifting rule deduction |
+#### Learning Visually via the Animated Coach Demo
+When you get stuck on a mechanic or want all three stars on a campaign stage, reading dense instructions mid-session breaks calm focus. Noetrik’s 60 FPS vector Animated Coach plays a live 3-step visual solution loop tied directly to clickable 1 / 2 / 3 cue pills inside tutorials and post-round failure cards.
+**FAQ:**
+- **Do all 40 games have an Animated Coach demonstration?** Yes. All 40 games across every category include a tailored 3-step Animated Coach loop across tutorials and stage tips.
+- **Are the v1.1 games playable for free?** Every week a rotating Weekly Guest game unlocks free inside Brain Lab alongside the 5 core forever-free games and daily tests.
+
+### Why a 3-Minute Daily Cognitive Ritual Outlasts Marathon Sessions (https://noetrik.com/blog/3-minute-daily-cognitive-ritual.html)
+*HABIT & ACOUSTICS · 5 min read*
+Habit principle: Consistency beats occasional 40-minute marathons. Three calm 50-second rounds calibrated to a 78%–88% success window finish before boredom or screen fatigue sets in—making tomorrow’s session effortless to start.
+#### The 78%–88% Flow Band & Dynamic Difficulty
+Puzzles that stay trivial create autopilot boredom; puzzles calibrated too far above current skill trigger frustration and dropout. Noetrik adjusts per-category ELO and live round tiering to hold challenge right around a 78%–88% accuracy band—engaged enough to demand attention, calm enough to feel rewarding.
+#### Compassionate Consistency: Rest Stones Instead of Guilt Streaks
+Aggressive streak counters punish a single busy day by wiping months of history. Noetrik’s Streak Momentum engine pairs milestone celebrations (3 / 7 / 14 / 30 / 60 / 100 days) with automatic Rest Stones (1/month Free, 3/month Pro, plus bonus stones earned at milestones) while preserving your all-time best streak forever.
+#### 64 BPM Real-Time D-Major Acoustics & Bio-Context Self-Observation
+Instead of jarring arcade sirens or compressed looping tracks, Noetrik synthesizes warm marimba-like ceramic harmonics in D-Major pentatonic at 64 BPM directly in Swift AVAudioEngine, Android AudioTrack, and Web Audio. Before starting in Brain Lab, tagging a session as Normal, Caffeinated, Rested, or Fatigued lets you observe privately on your device how your daily rhythm affects latency and cm³ monument growth.
+**FAQ:**
+- **How long is Noetrik’s Guided Daily Ritual?** Three focused 50-second rounds across complementary cognitive domains—just under 3 minutes from start to monument summary.
+- **Does Noetrik send nagging push notifications from a remote server?** No. Optional reminders are scheduled locally on your device at your chosen hour without any remote push token.
+
+## Pricing Tiers (Transparent, Zero Ads)
+- **Free Forever:** Daily 5-round cognitive test, 60s Quick Calibration, Stages `#1–#30` of the 3,000-stage Journey, 5 core Lab mechanics (`Scale Balance`, `Spark Grid`, `Odd Rule`, `Cube Stack`, `Impulse Brake`), and full 64 BPM acoustics
+- **Pro Monthly (`noetrik_pro_monthly`):** \$6.99 / mo
+- **Pro Annual (`noetrik_pro_yearly`):** \$39.99 / yr (7-day free trial where eligible)
+- **Pro Family 6 Seats (`noetrik_pro_family_yearly`):** \$59.99 / yr (Apple Family Sharing enabled)
+- **Founder Lifetime (`noetrik_pro_founder_lifetime`):** \$69.99 one-time
+
+## Complete 40-Game Catalog
+
+### Calculate (`Gq`)
+1. **Scale Balance** *(Free Lab)* — Check the scales and find the heaviest or lightest stone.
+2. **Missing Sign** — Pick the single math operator that completes the equation.
+3. **Target Sum** — Tap the ceramic tiles that add up to the target sum.
+4. **Which Is Greater?** — Compare both expressions quickly and tap the larger side or `=`.
+5. **Number Ladder** — Tap the courtyard stones in order from smallest to largest.
+6. **Stone Sense** — Identify which flashed tray holds more ceramic stones.
+7. **Mental Chain** — Apply each sequential math step cleanly from start to finish.
+8. **Angle Sense** *(v1.1)* — Estimate target angles and ratios without a ruler.
+
+### Memory (`Gwm`)
+9. **Spark Grid** *(Free Lab)* — Memorize the lit ceramic tiles and avoid the red traps.
+10. **Missing Relic** — Spot the one new symbol added to the tray.
+11. **Pulse Order** — Watch the glowing tile sequence and repeat it in exact order.
+12. **Shell Orbit** — Track the dome hiding the orb as they orbit and pick it.
+13. **Echo 2-Back** — Decide if the current glyph matches the one shown two steps earlier.
+14. **Twin Reliefs** — Flip and match all twin ceramic relief pairs.
+15. **Order Vault** — Tap 1 to mask the remaining numbers and recall their positions in order.
+16. **Echo Chime** *(v1.1)* — Listen to the ceramic melody sequence and replay it accurately.
+
+### Logic (`Gf`)
+17. **Odd Rule** *(Free Lab)* — Select the single tablet that breaks the shared rule.
+18. **Switch Path** — Trace the bridges to find which exit letter the signal reaches.
+19. **Pattern Matrix** — Complete the 3×3 matrix by deducing the row & column rule.
+20. **Bridge Canal** — Rotate the water canals to bridge entry to exit cleanly.
+21. **Number Vault** — Decode the number progression and pick the next stone.
+22. **Truth Gate** — Evaluate whether the logical claim is true or false.
+23. **Cipher Key** — Deduce each geometric emblem's numeric value from the equations.
+24. **Tower Sort** *(v1.1)* — Plan the shortest sequence of peg moves to match the target tower.
+
+### Visual & Spatial (`Gv`)
+25. **Cube Stack** *(Free Lab)* — Count the total 3D cubes, including hidden support blocks.
+26. **Mirror Spin** — Find the genuinely rotated match among mirrored decoys.
+27. **Snap Tile** — Choose the tile that fits seamlessly into the center pattern.
+28. **Top-Down Plan** — Pick the exact top-down plan view of the 3D ceramic tower.
+29. **Cube Net** — Select the only 3D cube that folds from the flat net.
+30. **Folded Paper** — Predict how the folded & punched sheet looks unfolded.
+31. **Shadow Cast** — Pick the exact 2D shadow profile cast by the 3D limestone sculpture.
+32. **Orbit Track** *(v1.1)* — Track multiple moving target orbs across elastic collisions.
+
+### Focus & Impulse (`Gs / ACC`)
+33. **Impulse Brake** *(Free Lab)* — Tap on GO signals; brake and hold still on STOP traps.
+34. **Signal Filter** — Ignore the flanking arrows and match only the center arrow.
+35. **Split Focus** — Adapt immediately to the active rule and tap the right stone.
+36. **Inner Clock** — Hold steady after the timer fades and stop right on target.
+37. **Color Trap** — Follow the prompt above: tap either the ink color or word meaning.
+38. **Crowd Scan** — Find the single odd symbol inside the dense stone grid.
+39. **Rhythm Gate** — Tap the center medallion right as the orb crosses the sage gate; hold on red.
+40. **Rule Shift** *(v1.1)* — Discover the active sorting rule and adapt immediately when it shifts.

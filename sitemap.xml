@@ -36,6 +36,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://noetrik.com/llms-full.txt</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://noetrik.com/feed.xml</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://noetrik.com/blog/</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.85</priority>
