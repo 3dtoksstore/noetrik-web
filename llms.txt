@@ -19,14 +19,14 @@
 - [Privacy Policy](https://noetrik.com/privacy.html): Local-first privacy and StoreKit / Google Play billing disclosures
 - [Terms of Use](https://noetrik.com/terms.html): Auto-renewable subscription terms, Family 6-seat sharing, and educational disclaimer
 - [Support & FAQ](https://noetrik.com/support.html): Restore Purchases, `NOETRIK1` backup transfer, and `support@noetrik.com`
-- [Journal (EN)](https://noetrik.com/blog/) · [Research Pulse](https://noetrik.com/blog/pulse.html): English cognitive science guides and peer-reviewed summaries
-- [Blog (TR)](https://noetrik.com/blog/tr/) · [Research Pulse](https://noetrik.com/blog/tr/gundem.html): Türkçe cognitive science guides and peer-reviewed summaries
-- [Journal (DE)](https://noetrik.com/blog/de/) · [Research Pulse](https://noetrik.com/blog/de/pulse.html): Deutsch cognitive science guides and peer-reviewed summaries
-- [Blog (ES)](https://noetrik.com/blog/es/) · [Research Pulse](https://noetrik.com/blog/es/pulso.html): Español cognitive science guides and peer-reviewed summaries
-- [Journal (FR)](https://noetrik.com/blog/fr/) · [Research Pulse](https://noetrik.com/blog/fr/veille.html): Français cognitive science guides and peer-reviewed summaries
-- [Journal (IT)](https://noetrik.com/blog/it/) · [Research Pulse](https://noetrik.com/blog/it/ricerca.html): Italiano cognitive science guides and peer-reviewed summaries
-- [Blog (PT)](https://noetrik.com/blog/pt/) · [Research Pulse](https://noetrik.com/blog/pt/pesquisa.html): Português cognitive science guides and peer-reviewed summaries
-- [ジャーナル (JA)](https://noetrik.com/blog/ja/) · [Research Pulse](https://noetrik.com/blog/ja/pulse-ja.html): 日本語 cognitive science guides and peer-reviewed summaries
+- [Journal (EN)](https://noetrik.com/blog/) · [Guide](https://noetrik.com/guide/) · [Research Pulse](https://noetrik.com/blog/pulse.html): English cognitive science guides and interactive 40-game playbook
+- [Blog (TR)](https://noetrik.com/blog/tr/) · [Guide](https://noetrik.com/guide/tr/) · [Research Pulse](https://noetrik.com/blog/tr/gundem.html): Türkçe cognitive science guides and interactive 40-game playbook
+- [Journal (DE)](https://noetrik.com/blog/de/) · [Guide](https://noetrik.com/guide/de/) · [Research Pulse](https://noetrik.com/blog/de/pulse.html): Deutsch cognitive science guides and interactive 40-game playbook
+- [Blog (ES)](https://noetrik.com/blog/es/) · [Guide](https://noetrik.com/guide/es/) · [Research Pulse](https://noetrik.com/blog/es/pulso.html): Español cognitive science guides and interactive 40-game playbook
+- [Journal (FR)](https://noetrik.com/blog/fr/) · [Guide](https://noetrik.com/guide/fr/) · [Research Pulse](https://noetrik.com/blog/fr/veille.html): Français cognitive science guides and interactive 40-game playbook
+- [Journal (IT)](https://noetrik.com/blog/it/) · [Guide](https://noetrik.com/guide/it/) · [Research Pulse](https://noetrik.com/blog/it/ricerca.html): Italiano cognitive science guides and interactive 40-game playbook
+- [Blog (PT)](https://noetrik.com/blog/pt/) · [Guide](https://noetrik.com/guide/pt/) · [Research Pulse](https://noetrik.com/blog/pt/pesquisa.html): Português cognitive science guides and interactive 40-game playbook
+- [ジャーナル (JA)](https://noetrik.com/blog/ja/) · [Guide](https://noetrik.com/guide/ja/) · [Research Pulse](https://noetrik.com/blog/ja/pulse-ja.html): 日本語 cognitive science guides and interactive 40-game playbook
 
 ## Journal & Guides (8 Languages: EN, TR, DE, ES, FR, IT, PT, JA)
 - [Does Mental Rotation Practice Last? What a 90-Day Follow-Up Study Found](https://noetrik.com/blog/mental-rotation-practice-lasting-spatial-gains/)

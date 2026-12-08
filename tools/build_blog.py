@@ -813,6 +813,16 @@ def article_url(code: str, slug: str) -> str:
     return f'https://noetrik.com/blog/{slug}' if code == 'en' else f'https://noetrik.com/blog/{code}/{slug}'
 
 
+GUIDE_LABELS = {
+    'en': 'Guide', 'tr': 'Rehber', 'de': 'Handbuch', 'es': 'Guía',
+    'fr': 'Guide', 'it': 'Guida', 'pt': 'Guia', 'ja': 'ガイド',
+}
+
+
+def guide_url(code: str) -> str:
+    return 'https://noetrik.com/guide/' if code == 'en' else f'https://noetrik.com/guide/{code}/'
+
+
 def store_badges_html(ui: dict) -> str:
     return f'''<div class="store-badges" aria-label="{e(ui['coming_soon_aria'])}">
   <div class="store-badge">
@@ -901,6 +911,7 @@ def page_shell(
         <a href="{prefix}index.html{nav_suffix}">{e(ui['home'])}</a>
         <a href="{prefix}games.html{nav_suffix}">{e(ui['games'])}</a>
         <a href="{prefix}science.html{nav_suffix}">{e(ui['method'])}</a>
+        <a href="{e(guide_url(lang))}">{e(GUIDE_LABELS.get(lang, 'Guide'))}</a>
         <a href="{blog_home_href}" aria-current="page">{e(ui['journal'])}</a>
         <a href="{prefix}support.html{nav_suffix}">{e(ui['support'])}</a>
       </nav>
@@ -932,6 +943,7 @@ def page_shell(
           <a href="{prefix}index.html{nav_suffix}">{e(ui['home'])}</a>
           <a href="{prefix}games.html{nav_suffix}">{e(ui['games'])}</a>
           <a href="{prefix}science.html{nav_suffix}">{e(ui['method'])}</a>
+          <a href="{e(guide_url(lang))}">{e(GUIDE_LABELS.get(lang, 'Guide'))}</a>
           <a href="{blog_home_href}">{e(ui['journal'])}</a>
           <a href="{prefix}privacy.html{nav_suffix}">{e(ui['privacy'])}</a>
           <a href="{prefix}terms.html{nav_suffix}">{e(ui['terms'])}</a>
@@ -1573,6 +1585,7 @@ def write_sitemap(articles_by_lang: dict, kokpit_posts: list) -> None:
     ]
     urls = list(core_entries)
     for code, _, _ in LANG_META:
+        urls.append((guide_url(code), '0.9'))
         urls.append((hub_url(code), '0.85'))
         urls.append((pulse_url(code), '0.85'))
     for kp in kokpit_posts:
@@ -1599,7 +1612,7 @@ def write_sitemap(articles_by_lang: dict, kokpit_posts: list) -> None:
 
 def write_llms_txt(ui_by_lang: dict, articles_by_lang: dict, kokpit_posts: list) -> None:
     hub_lines = '\n'.join(
-        f'- [{ui_by_lang[c]["journal"]} ({short})]({hub_url(c)}) · [Research Pulse]({pulse_url(c)}): {native} cognitive science guides and peer-reviewed summaries'
+        f'- [{ui_by_lang[c]["journal"]} ({short})]({hub_url(c)}) · [Guide]({guide_url(c)}) · [Research Pulse]({pulse_url(c)}): {native} cognitive science guides and interactive 40-game playbook'
         for c, short, native in LANG_META
     )
     article_lines = []
@@ -1686,6 +1699,8 @@ def main() -> None:
     write_llms_txt(ui_by_lang, articles_by_lang, kokpit_posts)
     write_llms_full_txt(articles_by_lang, pulse_data, kokpit_posts)
     write_rss_feed(articles_by_lang, pulse_data, kokpit_posts)
+    import build_guide
+    build_guide.build_all()
     if pruned:
         print(f'PRUNED={len(pruned)} removed Kokpit directories: {", ".join(pruned)}')
     print(f'GENERATED={count} blog HTML files + sitemap.xml + llms.txt + llms-full.txt + feed.xml')

@@ -212,6 +212,10 @@
     for (const jLink of journalLinks) {
       jLink.setAttribute('href', lang === 'en' ? 'blog/' : 'blog/' + lang + '/');
     }
+    const guideLinks = document.querySelectorAll('a[data-en="Guide"]');
+    for (const gLink of guideLinks) {
+      gLink.setAttribute('href', lang === 'en' ? 'guide/' : 'guide/' + lang + '/');
+    }
 
     if (langMenuEl) {
       langMenuEl.setAttribute('aria-label', meta.switchLabel);
