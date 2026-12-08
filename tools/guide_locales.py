@@ -92,7 +92,7 @@ PAGE_COPY = {
         'faqs': [
             ('Can I use Noetrik completely offline without an account?', 'Yes. All 40 games, adaptive ELO, Monument growth, and Mind Atlas run 100% locally on your device. Only the optional global leaderboard submits pseudonymous scores when online.'),
             ('Why is 78%–88% accuracy targeted instead of 100%?', 'Staying at 100% signals zero challenge and stagnates learning, while dropping below 65% spikes frustration. Adaptive ELO keeps you in the productive 78%–88% learning window.'),
-            ('What is the difference between Forever Free and Noetrik Pro?', 'Forever Free gives ad-free access to rotating daily Lab sessions and core tracking. Noetrik Pro ($39.99/yr with 7-day trial, $59.99/yr 6-Seat Family, or $69.99 Lifetime) unlocks unrestricted access to all 40 mechanics, full Lab drills, and Mind Atlas insights.'),
+            ('What is the difference between Forever Free and Noetrik Pro?', 'Forever Free includes the Daily 3-Minute Ritual, 60s Quick Test, Journey Stages 1–20, 1 rotating daily Lab game, Monument volume, and your 8-axis Radar summary—all ad-free. Noetrik Pro ($39.99/yr with 7-day trial, $59.99/yr 6-Seat Family, or $69.99 Lifetime) unlocks all 3,000 stages, all 40 solo Lab mechanics, Bio-Context, and deep Mind Atlas curves & Coach notes.'),
             ('What is a NOETRIK1 backup code?', 'Because Noetrik has zero cloud accounts, tapping Export generates a signed offline text string starting with NOETRIK1:. Paste it on a new phone to restore your progress locally.'),
             ('How should I use this guide inside the app?', 'Before starting an unfamiliar level, tap Play on the live Coach Demo in the app or check the 3-step tactics here to spot the visual cue before the timer begins.'),
             ('Is Noetrik a diagnostic or medical application?', 'No. Noetrik is an educational cognitive puzzle experience built for enjoyable daily mental exercise and personal skill tracking.'),
@@ -171,7 +171,7 @@ PAGE_COPY = {
         'faqs': [
             ('Noetrik tamamen internet olmadan ve hesapsız çalışır mı?', 'Evet. 40 oyunun tamamı, Adaptif ELO, Bilişsel Anıt ve Zihin Atlası %100 cihazında yerel çalışır. İnternet yalnızca isteğe bağlı küresel sıralamaya takma adla skor göndermek için gerekir.'),
             ('Neden %100 başarı yerine %78–%88 hedefleniyor?', 'Her soruda %100 yapmak artık gelişim olmadığını gösterir; %65 altı ise gereksiz yorgunluk yaratır. %78–%88 bandı öğrenmenin en verimli bölgesidir.'),
-            ('Ücretsiz sürüm ile Pro arasındaki fark nedir?', 'Sonsuza Dek Ücretsiz sürümde reklam olmadan günlük Lab seanslarına erişebilirsin. Noetrik Pro ise 40 mekaniğin tümünü, sınırsız Lab antrenmanını ve gelişmiş Zihin Atlası analizlerini açar.'),
+            ('Ücretsiz sürüm ile Pro arasındaki fark nedir?', 'Sonsuza Dek Ücretsiz sürümde Günlük 3 Dakikalık Ritüel, 60sn Hızlı Test, ilk 20 Yolculuk bölümü, günde 1 ücretsiz Lab oyunu, Anıt cm3 ve 8 eksenli Radar özeti reklamsız açıktır. Noetrik Pro ise 3.000 bölümün tamamını, 40 tekli Lab oyununu, Bio-Context takibini ve derin Zihin Atlası eğrileri ile Koç analizini açar.'),
             ('NOETRIK1 yedekleme kodu ne işe yarar?', 'Bulut hesabı tutmadığımız için Dışa Aktar dediğinde NOETRIK1: ile başlayan çevrimdışı bir kod üretilir. Bunu yeni telefonuna yapıştırarak tüm ELO ve Anıt ilerlemeni aktarabilirsin.'),
             ('Bu rehberi uygulama içinde nasıl kullanmalıyım?', 'Yeni bir oyuna başlamadan önce uygulama içindeki Canlı Koç Demo animasyonunu oynatabilir veya buradan 3 adımlı püf noktasına bakıp süre başlamadan stratejini kurabilirsin.'),
             ('Noetrik tıbbi bir değerlendirme sunar mı?', 'Hayır. Noetrik yalnızca keyifli zihinsel egzersiz ve kişisel beceri takibi amacıyla tasarlanmış eğitsel bir uygulamadır.'),
@@ -250,7 +250,7 @@ PAGE_COPY = {
         'faqs': [
             ('Läuft Noetrik komplett offline ohne Konto?', 'Ja. Alle 40 Spiele, ELO und dein Monument arbeiten 100% lokal auf deinem Gerät.'),
             ('Warum strebt ELO 78%–88% statt 100% an?', '100% bedeutet Unterforderung; unter 65% entsteht Frust. Zwischen 78% und 88% wächst deine Leistung am besten.'),
-            ('Was unterscheidet Free von Noetrik Pro?', 'Free bietet werbefreie tägliche Lab-Übungen. Pro ($39.99/Jahr mit 7-Tage-Test, $59.99 Familie, $69.99 Lifetime) schaltet alle 40 Spiele frei.'),
+            ('Was unterscheidet Free von Noetrik Pro?', 'Free bietet das tägliche 3-Minuten-Ritual, den 60s-Schnelltest, Stufen 1–20, täglich 1 wechselndes Lab-Spiel sowie Monument und Radar werbefrei. Pro ($39.99/Jahr mit 7-Tage-Test, $59.99 Familie, $69.99 Lifetime) schaltet alle 3.000 Stufen, alle 40 Solo-Spiele, Bio-Kontext und die tiefe Gehirnanalyse frei.'),
             ('Wie funktioniert der NOETRIK1-Code?', 'Unter Exportieren erhältst du einen signierten NOETRIK1:-Textstring zur offline Wiederherstellung auf jedem neuen Gerät.'),
             ('Wie nutze ich diesen Guide am besten?', 'Schau dir vor einer neuen Mechanik die animierten 3 Schritte an, um sofort den entscheidenden visuellen Hinweis zu erkennen.'),
             ('Ersetzt Noetrik ärztliche Beratung?', 'Nein. Noetrik ist ein pädagogisches Denkspiel ohne medizinischen Anspruch.'),
@@ -329,7 +329,7 @@ PAGE_COPY = {
         'faqs': [
             ('¿Funciona Noetrik totalmente sin internet ni cuenta?', 'Sí. Los 40 juegos, ELO y tu Monumento corren 100% en tu dispositivo.'),
             ('¿Por qué apunta al 78%–88% en vez del 100%?', 'El 100% indica falta de estímulo; por debajo del 65% aparece frustración. El 78%–88% maximiza el flujo.'),
-            ('¿Qué diferencia a Free de Noetrik Pro?', 'Free ofrece práctica diaria sin anuncios. Pro ($39.99/año con 7 días gratis, $59.99 Familiar, $69.99 Vitalicio) desbloquea los 40 juegos sin límites.'),
+            ('¿Qué diferencia a Free de Noetrik Pro?', 'Free incluye el Ritual Diario de 3 minutos, Test rápido 60s, niveles 1–20, 1 juego diario en el Lab y el resumen de Monumento y Radar sin anuncios. Pro ($39.99/año con 7 días gratis, $59.99 Familiar, $69.99 Vitalicio) desbloquea los 3.000 niveles, los 40 juegos en solitario, Biocontexto y todo el Atlas Mental.'),
             ('¿Qué es el código NOETRIK1?', 'Una cadena firmada sin servidor para copiar tu historial completo de un teléfono a otro.'),
             ('¿Cómo aprovechar esta guía dentro de la app?', 'Revisa la animación de 3 pasos antes de jugar un nivel nuevo para anticipar la pista visual.'),
             ('¿Tiene fines médicos o clínicos?', 'No. Es una aplicación educativa y recreativa para entrenamiento mental diario.'),
@@ -408,7 +408,7 @@ PAGE_COPY = {
         'faqs': [
             ('Noetrik fonctionne-t-il hors ligne sans compte ?', 'Oui. Les 40 jeux, l’ELO et votre Monument tournent à 100% localement sur votre appareil.'),
             ('Pourquoi viser 78%–88% au lieu de 100% ?', '100% signifie aucun défi ; sous 65%, la fatigue augmente. 78%–88% reste la zone d’apprentissage idéale.'),
-            ('Quelle différence entre Gratuit et Noetrik Pro ?', 'Gratuit inclut des séances Lab quotidiennes sans pub. Pro ($39.99/an avec essai 7 jours, $59.99 Famille, $69.99 À vie) débloque les 40 jeux.'),
+            ('Quelle différence entre Gratuit et Noetrik Pro ?', 'Gratuit inclut le Rituel de 3 min, le Test 60s, les étapes 1–20, 1 jeu du Lab par jour et le résumé Monument/Radar sans pub. Pro ($39.99/an avec essai 7 jours, $59.99 Famille, $69.99 À vie) débloque les 3 000 étapes, les 40 jeux en solo, le Bio-Contexte et tout l’Atlas Mental.'),
             ('À quoi sert le code NOETRIK1 ?', 'Il sauvegarde hors ligne toute votre progression dans une simple chaîne texte portable.'),
             ('Comment utiliser ce guide dans l’application ?', 'Consultez les 3 étapes animées avant de lancer un niveau inconnu pour anticiper le repère visuel.'),
             ('Noetrik est-il un outil médical ?', 'Non. C’est une application ludo-éducative dédiée à l’entraînement cérébral quotidien.'),
@@ -487,7 +487,7 @@ PAGE_COPY = {
         'faqs': [
             ('Noetrik funziona offline senza account?', 'Sì. Tutti i 40 giochi, ELO e Monumento operano al 100% in locale sul tuo dispositivo.'),
             ('Perché puntare al 78%–88% invece che al 100%?', 'Il 100% indica assenza di stimolo; sotto il 65% cresce lo stress. 78%–88% ottimizza il flusso.'),
-            ('Cosa differenzia Free da Noetrik Pro?', 'Free offre sessioni Lab giornaliere senza pubblicità. Pro ($39.99/anno con 7 giorni gratis, $59.99 Famiglia, $69.99 A vita) sblocca tutti i 40 giochi.'),
+            ('Cosa differenzia Free da Noetrik Pro?', 'Free include il Rituale da 3 min, Test 60s, livelli 1–20, 1 gioco Lab al giorno e riepilogo Monumento/Radar senza pubblicità. Pro ($39.99/anno con 7 giorni gratis, $59.99 Famiglia, $69.99 A vita) sblocca tutti i 3.000 livelli, i 40 giochi in solitaria, Bio-Contesto e l’intero Atlante Mentale.'),
             ('Cos’è il codice NOETRIK1?', 'Una stringa offline firmata per trasferire i progressi tra dispositivi senza cloud.'),
             ('Come usare questa guida prima di giocare?', 'Guarda i 3 passi animati per individuare subito il segnale chiave prima del timer.'),
             ('Noetrik offre valutazioni mediche?', 'No. È un’app educativa pensata per l’allenamento mentale quotidiano.'),
@@ -566,7 +566,7 @@ PAGE_COPY = {
         'faqs': [
             ('O Noetrik funciona offline sem criar conta?', 'Sim. Todos os 40 jogos, ELO e Monumento rodam 100% localmente no aparelho.'),
             ('Por que mirar 78%–88% em vez de 100%?', '100% indica falta de desafio; abaixo de 65% gera cansaço. 78%–88% sustenta o fluxo ideal.'),
-            ('Qual a diferença entre Gratuito e Noetrik Pro?', 'Gratuito dá acesso diário sem anúncios ao Lab. Pro ($39.99/ano com 7 dias grátis, $59.99 Família, $69.99 Vitalício) libera os 40 jogos.'),
+            ('Qual a diferença entre Gratuito e Noetrik Pro?', 'Gratuito inclui o Ritual de 3 min, Teste 60s, fases 1–20, 1 jogo diário no Lab e resumo do Monumento/Radar sem anúncios. Pro ($39.99/ano com 7 dias grátis, $59.99 Família, $69.99 Vitalício) libera todas as 3.000 fases, os 40 jogos no Lab, Biocontexto e todo o Atlas Mental.'),
             ('O que é o código NOETRIK1?', 'Um texto portátil offline para restaurar todo seu progresso ao trocar de celular.'),
             ('Como usar este guia com o app?', 'Veja os 3 passos animados antes de uma fase nova para identificar a pista visual desde o início.'),
             ('O Noetrik tem finalidade médica?', 'Não. É uma experiência educativa recreativa para treino mental diário.'),
@@ -645,7 +645,7 @@ PAGE_COPY = {
         'faqs': [
             ('アカウントなし・オフラインで完全に遊べますか？', 'はい。全40ゲーム・ELO・モニュメントは端末内で100%ローカル動作します。'),
             ('なぜ100%ではなく78%〜88%を目指すのですか？', '100%は易しすぎ、65%未満は負担過多になるため、78%〜88%が最も伸びる帯域です。'),
-            ('無料版とNoetrik Proの違いは？', '無料版でも広告なしで毎日のLab練習が楽しめます。Pro($39.99/年 7日試用・ファミリー$59.99・買切$69.99)で全40種が開放されます。'),
+            ('無料版とNoetrik Proの違いは？', '無料版では毎日の3分リチュアル、60秒テスト、ステージ1–20、日替わりラボ1種目、モニュメント/レーダー概要が広告なしで利用できます。Pro($39.99/年 7日試用・ファミリー$59.99・買切$69.99)では全3,000ステージ・全40種目ラボ・生体タグ・深層マインド解析が開放されます。'),
             ('NOETRIK1コードとは何ですか？', 'サーバーを介さず機種変更時に全データをオフライン復元できる署名付きバックアップ文字列です。'),
             ('アプリ内でガイドをどう活用すべきですか？', '初見の種目の前に3ステップアニメーションを見ておくと、制限時間前から見るべき手がかりが分かります。'),
             ('医療・診断目的のアプリですか？', 'いいえ。日々の知的リフレッシュと自己記録を楽しむ教育パズルアプリです。'),
