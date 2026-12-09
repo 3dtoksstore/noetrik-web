@@ -271,28 +271,47 @@
 
     // ---------------- CALCULATE (8) ----------------
     weightBalance(ctx, w, h, t, p) {
-      const pivotX = w * 0.5;
-      const pivotY = h * 0.42;
-      const tilt = lerp(-0.18, 0.22, smoothstep(clamp(t * 1.4, 0, 1)));
-      // Base pillar
-      ctx.fillStyle = p.muted;
-      ctx.fillRect(pivotX - 3, pivotY, 6, 46);
-      ctx.fillRect(pivotX - 24, pivotY + 44, 48, 5);
-      ctx.save();
-      ctx.translate(pivotX, pivotY);
-      ctx.rotate(tilt);
-      ctx.strokeStyle = p.ink;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(-76, 0);
-      ctx.lineTo(76, 0);
-      ctx.stroke();
-      drawShape(ctx, 'square', -62, -16, 13, p.sandstone, p.ink);
-      drawShape(ctx, 'triangle', 62, -16, 15, p.terracotta, p.ink);
-      ctx.restore();
-      if (t > 0.65) {
-        drawCheck(ctx, pivotX + 70, pivotY + 26, 11, p.sage, 1);
-        drawTapRipple(ctx, pivotX + 60, pivotY - 12, (t - 0.65) / 0.35, p.terracotta);
+      drawMono(ctx, 'HEAVIEST', w * 0.5, h * 0.12, p.terracotta, 11);
+      const drawScale = (cx, cy, ang, lShape, lCol, rShape, rCol) => {
+        ctx.fillStyle = p.muted;
+        ctx.fillRect(cx - 2, cy, 4, 22);
+        ctx.fillRect(cx - 14, cy + 21, 28, 3);
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(ang);
+        ctx.strokeStyle = p.ink;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(-40, 0);
+        ctx.lineTo(40, 0);
+        ctx.stroke();
+        drawShape(ctx, lShape, -31, -11, 8.5, lCol, p.ink);
+        drawShape(ctx, rShape, 31, -11, 8.5, rCol, p.ink);
+        ctx.restore();
+      };
+      const tilt1 = lerp(0, -0.18, smoothstep(clamp(t * 2.4, 0, 1)));
+      const tilt2 = lerp(0, -0.2, smoothstep(clamp((t - 0.22) * 2.4, 0, 1)));
+      // Scale 1: Terracotta Circle > Twilight Triangle
+      drawScale(w * 0.28, h * 0.40, tilt1, 'circle', p.terracotta, 'triangle', p.twilight);
+      // Scale 2: Sage Square > Terracotta Circle -> Sage Square is heaviest
+      drawScale(w * 0.72, h * 0.40, tilt2, 'square', p.sage, 'circle', p.terracotta);
+      const win = t > 0.65;
+      const choices = [
+        [w * 0.30, 'circle', p.terracotta, false],
+        [w * 0.50, 'square', p.sage, true],
+        [w * 0.70, 'triangle', p.twilight, false],
+      ];
+      choices.forEach(([cx, sh, col, isWin]) => {
+        drawTile(ctx, cx - 18, h * 0.72, 36, 26, p, {
+          fill: isWin && win ? p.sage : p.tile,
+          stroke: isWin && win ? p.sage : p.tileStroke,
+          lw: isWin && win ? 2.2 : 1.3,
+        });
+        drawShape(ctx, sh, cx, h * 0.72 + 13, 7, isWin && win ? '#FFF' : col, isWin && win ? '#FFF' : col);
+      });
+      if (win) {
+        drawCheck(ctx, w * 0.50 + 22, h * 0.72, 9, p.sage, 1);
+        drawTapRipple(ctx, w * 0.50, h * 0.72 + 13, (t - 0.65) / 0.35, p.sage);
       }
     },
 
@@ -408,27 +427,43 @@
 
     angleSense(ctx, w, h, t, p) {
       const cx = w * 0.5;
-      const cy = h * 0.72;
-      const r = 64;
-      const targetDeg = 120;
-      const curDeg = lerp(35, 120, smoothstep(clamp(t * 1.35, 0, 1)));
+      const cy = h * 0.56;
+      const r = 46;
+      const locked = t > 0.66;
+      const curDeg = lerp(35, 135, smoothstep(clamp(t * 1.4, 0, 1)));
+      // Full 360 dial with 0 deg at 12 o'clock clockwise
       ctx.beginPath();
-      ctx.arc(cx, cy, r, Math.PI, 0);
+      ctx.arc(cx, cy, r, 0, TAU);
       ctx.strokeStyle = p.tileStroke;
       ctx.lineWidth = 4;
       ctx.stroke();
-      // Target notch
-      const ta = Math.PI - (targetDeg * Math.PI) / 180;
-      drawShape(ctx, 'circle', cx + Math.cos(ta) * r, cy - Math.sin(ta) * r, 5, p.sage);
-      // Sweep needle
-      const ca = Math.PI - (curDeg * Math.PI) / 180;
+      // 12 o'clock zero reference tick
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - r - 5);
+      ctx.lineTo(cx, cy - r + 5);
+      ctx.strokeStyle = p.muted;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      const startRad = -Math.PI / 2;
+      const curRad = startRad + (curDeg * Math.PI) / 180;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, startRad, curRad);
+      ctx.strokeStyle = locked ? p.sage : p.terracotta;
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      const hx = cx + Math.cos(curRad) * r;
+      const hy = cy + Math.sin(curRad) * r;
       ctx.beginPath();
       ctx.moveTo(cx, cy);
-      ctx.lineTo(cx + Math.cos(ca) * (r - 6), cy - Math.sin(ca) * (r - 6));
-      ctx.strokeStyle = p.terracotta;
-      ctx.lineWidth = 3;
+      ctx.lineTo(hx, hy);
+      ctx.strokeStyle = locked ? p.sage : p.terracotta;
+      ctx.lineWidth = 2.5;
       ctx.stroke();
-      drawMono(ctx, Math.round(curDeg) + ' deg', cx, h * 0.2, p.ink, 13);
+      drawShape(ctx, 'circle', hx, hy, 5.5, locked ? p.sage : p.terracotta, '#FFF');
+      drawMono(ctx, 'TARGET: 135 deg', cx, h * 0.14, p.terracotta, 12);
+      if (locked) {
+        drawCheck(ctx, cx + r + 18, cy, 10, p.sage, 1);
+      }
     },
 
     // ---------------- MEMORY (8) ----------------
@@ -442,139 +477,181 @@
         const x = startX + (i % cols) * 40;
         const y = startY + Math.floor(i / cols) * 40;
         let fill = p.tile;
-        if (t < 0.45 && lit.includes(i)) fill = p.sandstone;
+        if (t < 0.45 && lit.includes(i)) fill = p.sage;
         if (t < 0.45 && i === trap) fill = p.rose;
         if (t >= 0.55 && lit.includes(i) && t > 0.55 + lit.indexOf(i) * 0.12) fill = p.sage;
         drawTile(ctx, x, y, 34, 34, p, { fill });
+        if (fill === p.sage || fill === p.rose) {
+          drawShape(ctx, 'circle', x + 17, y + 17, 3.8, '#FFF', '#FFF');
+        }
       }
       if (t > 0.8) drawCheck(ctx, w * 0.8, h * 0.5, 11, p.sage, 1);
     },
 
     flashTray(ctx, w, h, t, p) {
-      const phase2 = t > 0.45;
-      const syms = ['circle', 'square', 'triangle', 'hex'];
-      syms.forEach((s, i) => {
-        if (i === 3 && !phase2) return;
-        const x = w * 0.2 + i * (w * 0.2);
+      const curtain = t >= 0.35 && t < 0.52;
+      const phase2 = t >= 0.52;
+      if (curtain) {
+        drawTile(ctx, w * 0.16, h * 0.24, w * 0.68, h * 0.52, p, { fill: p.twilight, r: 14 });
+        drawMono(ctx, 'SHUFFLING +1...', w * 0.5, h * 0.5, '#FFF', 12);
+        return;
+      }
+      const items = phase2
+        ? [['square', p.sage, 0.20], ['circle', p.twilight, 0.40], ['hex', p.terracotta, 0.60], ['triangle', p.sandstone, 0.80]]
+        : [['circle', p.twilight, 0.25], ['square', p.sage, 0.50], ['triangle', p.sandstone, 0.75]];
+      items.forEach(([sh, col, xp], i) => {
+        const x = w * xp;
         const y = h * 0.48;
-        const isNew = i === 3 && phase2;
-        drawTile(ctx, x - 22, y - 22, 44, 44, p, {
+        const isNew = phase2 && i === 2 && t > 0.72;
+        drawTile(ctx, x - 20, y - 20, 40, 40, p, {
           stroke: isNew ? p.sage : p.tileStroke,
           lw: isNew ? 2.5 : 1.5,
         });
-        drawShape(ctx, s, x, y, 11, isNew ? p.sage : p.twilight);
+        drawShape(ctx, sh, x, y, 10, col);
       });
-      if (t > 0.7) drawTapRipple(ctx, w * 0.8, h * 0.48, (t - 0.7) / 0.3, p.sage);
+      if (t > 0.72) drawTapRipple(ctx, w * 0.60, h * 0.48, (t - 0.72) / 0.28, p.sage);
     },
 
     pulseOrder(ctx, w, h, t, p) {
-      const order = [0, 3, 2, 1];
+      const seq = [1, 5, 6];
       const cx = w * 0.5;
-      const cy = h * 0.48;
-      const step = Math.floor((t * 8) % 4);
-      const replay = t >= 0.5;
-      for (let i = 0; i < 4; i++) {
-        const x = cx - 44 + (i % 2) * 48;
-        const y = cy - 42 + Math.floor(i / 2) * 48;
-        const active = order[step] === i;
-        drawTile(ctx, x, y, 40, 40, p, {
-          fill: active ? (replay ? p.sage : p.sandstone) : p.tile,
+      const cy = h * 0.5;
+      const showPhase = t < 0.45;
+      const blank = t >= 0.45 && t < 0.55;
+      const showIdx = showPhase ? Math.min(2, Math.floor((t / 0.45) * 3)) : -1;
+      const replayIdx = t >= 0.55 ? Math.min(2, Math.floor(((t - 0.55) / 0.45) * 3)) : -1;
+      for (let i = 0; i < 9; i++) {
+        const x = cx - 54 + (i % 3) * 38;
+        const y = cy - 52 + Math.floor(i / 3) * 38;
+        const ord = seq.indexOf(i);
+        const lit = (showPhase && ord === showIdx) || (!showPhase && !blank && ord >= 0 && ord <= replayIdx);
+        drawTile(ctx, x, y, 32, 32, p, {
+          fill: lit ? p.sage : p.tile,
         });
-        if (active) drawMono(ctx, String(step + 1), x + 20, y + 20, '#FFF', 14);
+        if (lit) drawShape(ctx, 'circle', x + 16, y + 16, 4, '#FFF', '#FFF');
+        if (!showPhase && !blank && ord === replayIdx) {
+          drawTapRipple(ctx, x + 16, y + 16, ((t - 0.55) * 6.5) % 1, p.sage);
+        }
       }
+      if (t > 0.88) drawCheck(ctx, cx + 68, cy - 36, 10, p.sage, 1);
     },
 
     shellOrbit(ctx, w, h, t, p) {
       const cx = w * 0.5;
-      const cy = h * 0.5;
-      const swap = t > 0.2 && t < 0.75 ? Math.sin(((t - 0.2) / 0.55) * Math.PI) : 0;
-      const orbVisible = t < 0.22 || t > 0.78;
-      const xs = [cx - 64 + swap * 128, cx, cx + 64 - swap * 128];
-      xs.forEach((x, idx) => {
-        const y = cy + (idx === 0 ? -Math.sin(swap * Math.PI) * 18 : idx === 2 ? Math.sin(swap * Math.PI) * 18 : 0);
-        if (idx === 0 && orbVisible) {
-          drawShape(ctx, 'circle', x, y + 18, 7, p.terracotta);
+      const cy = h * 0.54;
+      const lift = t < 0.22 ? Math.sin((t / 0.22) * Math.PI) * 18 : (t > 0.78 ? smoothstep((t - 0.78) / 0.22) * 18 : 0);
+      const swap = t < 0.24 ? 0 : (t > 0.72 ? 1 : smoothstep((t - 0.24) / 0.48));
+      const arc = Math.sin(swap * Math.PI) * 16;
+      const domes = [
+        [lerp(cx - 60, cx + 60, swap), cy - arc, true],
+        [cx, cy, false],
+        [lerp(cx + 60, cx - 60, swap), cy + arc, false],
+      ];
+      domes.forEach(([x, y, isTarget]) => {
+        if (isTarget && (t < 0.22 || t > 0.78)) {
+          drawShape(ctx, 'circle', x, y + 12, 7, p.terracotta);
         }
-        drawTile(ctx, x - 20, y - 24, 40, 34, p, {
+        const dy = isTarget ? y - lift : y;
+        drawTile(ctx, x - 20, dy - 22, 40, 32, p, {
           r: 18,
-          fill: idx === 0 && t > 0.8 ? p.sage : p.twilight,
+          fill: isTarget && t > 0.82 ? p.sage : p.twilight,
         });
       });
+      if (t > 0.82) drawTapRipple(ctx, cx + 60, cy, (t - 0.82) / 0.18, p.sage);
     },
 
     echoNBack(ctx, w, h, t, p) {
-      const seq = ['circle', 'square', 'circle'];
-      const slot = Math.floor(t * 3);
-      seq.forEach((s, i) => {
-        const x = w * 0.26 + i * (w * 0.24);
-        const cur = i === slot;
-        drawTile(ctx, x - 22, h * 0.28, 44, 44, p, {
-          stroke: cur ? p.terracotta : p.tileStroke,
-          lw: cur ? 2.5 : 1.5,
-        });
-        drawShape(ctx, s, x, h * 0.28 + 22, 11, cur ? p.terracotta : p.muted);
+      // Previous memory slot faded left + single active center card + NEXT / MATCH / DIFF controls
+      drawTile(ctx, w * 0.20, h * 0.22, 44, 44, p, { stroke: p.tileStroke });
+      drawShape(ctx, 'circle', w * 0.20 + 22, h * 0.22 + 22, 9, p.muted);
+      drawMono(ctx, 't-2', w * 0.20 + 22, h * 0.55, p.muted, 9);
+
+      const linked = t > 0.35;
+      drawTile(ctx, w * 0.48, h * 0.18, 56, 52, p, {
+        stroke: linked ? p.sage : p.terracotta,
+        lw: 2.2,
       });
-      drawTile(ctx, w * 0.36, h * 0.64, w * 0.28, 30, p, {
-        fill: t > 0.66 ? p.sage : p.tile,
-      });
-      drawMono(ctx, '2-BACK MATCH', w * 0.5, h * 0.64 + 15, t > 0.66 ? '#FFF' : p.ink, 11);
+      drawShape(ctx, 'circle', w * 0.48 + 28, h * 0.18 + 26, 12, linked ? p.sage : p.terracotta);
+      drawMono(ctx, 'NOW', w * 0.48 + 28, h * 0.57, p.ink, 9);
+
+      const hit = t > 0.64;
+      drawTile(ctx, w * 0.26, h * 0.68, w * 0.22, 28, p, { fill: hit ? p.sage : p.tile });
+      drawMono(ctx, 'MATCH', w * 0.37, h * 0.68 + 14, hit ? '#FFF' : p.ink, 11);
+      drawTile(ctx, w * 0.54, h * 0.68, w * 0.22, 28, p);
+      drawMono(ctx, 'DIFF', w * 0.65, h * 0.68 + 14, p.muted, 11);
+      if (hit) drawTapRipple(ctx, w * 0.37, h * 0.68 + 14, (t - 0.64) / 0.36, p.sage);
     },
 
     memoryVault(ctx, w, h, t, p) {
       const syms = ['circle', 'triangle', 'circle', 'triangle'];
+      const preview = t < 0.28;
       for (let i = 0; i < 4; i++) {
         const x = w * 0.16 + i * (w * 0.18);
-        const open = (i === 0 && t > 0.25) || (i === 2 && t > 0.55);
-        drawTile(ctx, x, h * 0.32, w * 0.14, 54, p, {
+        const open = preview || (i === 0 && t > 0.45) || (i === 2 && t > 0.68);
+        const matched = !preview && (i === 0 || i === 2) && t > 0.72;
+        drawTile(ctx, x, h * 0.30, w * 0.14, 52, p, {
           fill: open ? p.card : p.twilight,
-          stroke: open && t > 0.7 ? p.sage : p.tileStroke,
+          stroke: matched ? p.sage : p.tileStroke,
+          lw: matched ? 2.2 : 1.3,
         });
-        if (open) drawShape(ctx, syms[i], x + w * 0.07, h * 0.32 + 27, 11, p.terracotta);
+        if (open) {
+          drawShape(ctx, syms[i], x + w * 0.07, h * 0.30 + 26, 10, i % 2 === 0 ? p.terracotta : p.twilight);
+        }
       }
-      if (t > 0.75) drawCheck(ctx, w * 0.5, h * 0.75, 11, p.sage, 1);
+      if (t > 0.74) drawCheck(ctx, w * 0.5, h * 0.76, 11, p.sage, 1);
     },
 
     orderVault(ctx, w, h, t, p) {
-      const pos = [[0.24, 0.3], [0.68, 0.28], [0.46, 0.58]];
-      const masked = t > 0.38;
-      const doneCount = t > 0.45 ? Math.floor((t - 0.45) * 6) : 0;
+      const pos = [[0.24, 0.32], [0.68, 0.28], [0.46, 0.62]];
+      // Numbers stay visible until 1 is tapped at t=0.40, then 2 and 3 mask!
+      const tapped1 = t >= 0.40;
+      const doneCount = t >= 0.40 ? Math.min(3, 1 + Math.floor(((t - 0.40) / 0.55) * 3)) : 0;
       pos.forEach((pt, i) => {
         const x = w * pt[0];
         const y = h * pt[1];
         const hit = i < doneCount;
+        const hidden = tapped1 && !hit;
         drawTile(ctx, x - 18, y - 18, 36, 36, p, {
-          fill: hit ? p.sage : p.tile,
+          fill: hit ? p.sage : (hidden ? p.twilight : p.tile),
         });
-        if (!masked || hit) drawMono(ctx, String(i + 1), x, y, hit ? '#FFF' : p.ink, 15);
+        if (!hidden) drawMono(ctx, String(i + 1), x, y, hit ? '#FFF' : p.ink, 15);
       });
+      if (t > 0.88) drawCheck(ctx, w * 0.80, h * 0.62, 10, p.sage, 1);
     },
 
     echoChime(ctx, w, h, t, p) {
-      const bells = [0, 1, 2];
-      const active = Math.floor(t * 6) % 3;
-      bells.forEach((b) => {
-        const x = w * 0.24 + b * (w * 0.26);
-        const bh = 58 - b * 10;
-        const lit = b === active;
-        drawTile(ctx, x - 20, h * 0.56 - bh / 2, 40, bh, p, {
-          fill: lit ? p.sandstone : p.tile,
-          stroke: p.sandstone,
-        });
+      // 2x2 grid of equal circular colored chimes; listen phase then replay phase
+      const chimes = [
+        [w * 0.38, h * 0.34, p.terracotta],
+        [w * 0.62, h * 0.34, p.sage],
+        [w * 0.38, h * 0.68, p.twilight],
+        [w * 0.62, h * 0.68, p.sandstone],
+      ];
+      const seq = [0, 3, 1];
+      const replay = t >= 0.52;
+      const step = replay ? Math.min(2, Math.floor(((t - 0.52) / 0.48) * 3)) : Math.min(2, Math.floor((t / 0.46) * 3));
+      const blank = t >= 0.46 && t < 0.52;
+      chimes.forEach(([cx, cy, col], i) => {
+        const lit = !blank && seq[step] === i;
+        drawShape(ctx, 'circle', cx, cy, 18, lit ? col : p.tile, lit ? '#FFF' : col);
         if (lit) {
           ctx.beginPath();
-          ctx.arc(x, h * 0.26, 10 + ((t * 6) % 1) * 14, 0, TAU);
-          ctx.strokeStyle = p.sandstone;
+          ctx.arc(cx, cy, 24, 0, TAU);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2;
           ctx.stroke();
+          if (replay) drawTapRipple(ctx, cx, cy, ((t - 0.52) * 6.2) % 1, col);
         }
       });
     },
 
     // ---------------- LOGIC (8) ----------------
     oddLogic(ctx, w, h, t, p) {
+      // Single differing dimension: shape differs while color stays twilight on all 4
       const items = [
         ['circle', p.twilight],
         ['circle', p.twilight],
-        ['square', p.rose],
+        ['triangle', p.twilight],
         ['circle', p.twilight],
       ];
       items.forEach((it, i) => {
@@ -584,35 +661,59 @@
           stroke: hit ? p.sage : p.tileStroke,
           lw: hit ? 2.5 : 1.5,
         });
-        drawShape(ctx, it[0], x + w * 0.08, h * 0.34 + 26, 12, it[1]);
+        drawShape(ctx, it[0], x + w * 0.08, h * 0.34 + 26, 12, hit ? p.sage : it[1]);
       });
       if (t > 0.65) drawTapRipple(ctx, w * 0.62, h * 0.48, (t - 0.65) / 0.35, p.sage);
     },
 
     switchPath(ctx, w, h, t, p) {
+      // Vertical lanes A, B, C top-to-bottom with strictly horizontal bridges
+      const lanes = [w * 0.28, w * 0.50, w * 0.72];
+      const topY = h * 0.18;
+      const botY = h * 0.76;
+      const b1Y = lerp(topY, botY, 0.34);
+      const b2Y = lerp(topY, botY, 0.68);
       ctx.strokeStyle = p.muted;
       ctx.lineWidth = 2.5;
-      [0.3, 0.5, 0.7].forEach((yp) => {
+      lanes.forEach((lx) => {
         ctx.beginPath();
-        ctx.moveTo(w * 0.18, h * yp);
-        ctx.lineTo(w * 0.82, h * yp);
+        ctx.moveTo(lx, topY);
+        ctx.lineTo(lx, botY);
         ctx.stroke();
       });
-      // Bridge cross from lane 0 -> lane 1 -> lane 2
+      ctx.strokeStyle = p.sage;
+      ctx.lineWidth = 3.5;
       ctx.beginPath();
-      ctx.moveTo(w * 0.38, h * 0.3);
-      ctx.lineTo(w * 0.45, h * 0.5);
-      ctx.moveTo(w * 0.62, h * 0.5);
-      ctx.lineTo(w * 0.7, h * 0.7);
-      ctx.strokeStyle = p.terracotta;
+      ctx.moveTo(lanes[0], b1Y);
+      ctx.lineTo(lanes[1], b1Y);
+      ctx.moveTo(lanes[1], b2Y);
+      ctx.lineTo(lanes[2], b2Y);
       ctx.stroke();
-      let px = lerp(w * 0.18, w * 0.82, t);
-      let py = h * 0.3;
-      if (t > 0.3 && t <= 0.6) py = lerp(h * 0.3, h * 0.5, (t - 0.3) / 0.15);
-      if (t > 0.6) py = lerp(h * 0.5, h * 0.7, clamp((t - 0.6) / 0.15, 0, 1));
-      drawShape(ctx, 'circle', px, py, 7, p.sage, p.card);
-      drawMono(ctx, 'A', w * 0.87, h * 0.3, p.muted, 11);
-      drawMono(ctx, 'C', w * 0.87, h * 0.7, p.sage, 12);
+
+      // Orb path synced to vertical segments + horizontal bridges (exits at C)
+      let px = lanes[0];
+      let py = topY;
+      if (t < 0.26) {
+        py = lerp(topY, b1Y, t / 0.26);
+      } else if (t < 0.40) {
+        px = lerp(lanes[0], lanes[1], (t - 0.26) / 0.14);
+        py = b1Y;
+      } else if (t < 0.62) {
+        px = lanes[1];
+        py = lerp(b1Y, b2Y, (t - 0.40) / 0.22);
+      } else if (t < 0.76) {
+        px = lerp(lanes[1], lanes[2], (t - 0.62) / 0.14);
+        py = b2Y;
+      } else {
+        px = lanes[2];
+        py = lerp(b2Y, botY, (t - 0.76) / 0.24);
+      }
+      drawShape(ctx, 'circle', px, py, 7, p.terracotta, p.card);
+      ['A', 'B', 'C'].forEach((lbl, idx) => {
+        const win = idx === 2 && t > 0.78;
+        drawMono(ctx, lbl, lanes[idx], h * 0.88, win ? p.sage : p.muted, win ? 13 : 11);
+      });
+      if (t > 0.82) drawTapRipple(ctx, lanes[2], h * 0.88, (t - 0.82) / 0.18, p.sage);
     },
 
     patternMatrix(ctx, w, h, t, p) {
@@ -677,163 +778,302 @@
     },
 
     truthGate(ctx, w, h, t, p) {
-      drawTile(ctx, w * 0.14, h * 0.22, w * 0.72, 46, p);
-      drawMono(ctx, 'ALL SQUARES ARE RED', w * 0.5, h * 0.22 + 23, p.ink, 12);
+      // Transitive shape relational premises: Tri > Cir · Cir = Dia -> Claim: Tri > Dia ?
+      drawTile(ctx, w * 0.14, h * 0.14, w * 0.72, 28, p);
+      drawShape(ctx, 'triangle', w * 0.25, h * 0.14 + 14, 7, p.terracotta);
+      drawMono(ctx, '>', w * 0.33, h * 0.14 + 14, p.ink, 13);
+      drawShape(ctx, 'circle', w * 0.41, h * 0.14 + 14, 6.5, p.twilight);
+      drawMono(ctx, '·', w * 0.50, h * 0.14 + 14, p.muted, 14);
+      drawShape(ctx, 'circle', w * 0.59, h * 0.14 + 14, 6.5, p.twilight);
+      drawMono(ctx, '=', w * 0.67, h * 0.14 + 14, p.ink, 13);
+      drawShape(ctx, 'diamond', w * 0.75, h * 0.14 + 14, 7, p.sage);
+
+      drawTile(ctx, w * 0.24, h * 0.40, w * 0.52, 26, p, { stroke: p.terracotta });
+      drawShape(ctx, 'triangle', w * 0.37, h * 0.40 + 13, 6.5, p.terracotta);
+      drawMono(ctx, '>', w * 0.47, h * 0.40 + 13, p.terracotta, 13);
+      drawShape(ctx, 'diamond', w * 0.57, h * 0.40 + 13, 6.5, p.sage);
+      drawMono(ctx, '?', w * 0.67, h * 0.40 + 13, p.muted, 13);
+
       const picked = t > 0.55;
-      drawTile(ctx, w * 0.2, h * 0.58, w * 0.26, 36, p);
-      drawMono(ctx, 'TRUE', w * 0.33, h * 0.58 + 18, p.muted, 12);
-      drawTile(ctx, w * 0.54, h * 0.58, w * 0.26, 36, p, {
+      drawTile(ctx, w * 0.2, h * 0.66, w * 0.26, 28, p, {
         fill: picked ? p.sage : p.tile,
       });
-      drawMono(ctx, 'FALSE', w * 0.67, h * 0.58 + 18, picked ? '#FFF' : p.ink, 12);
+      drawMono(ctx, 'TRUE', w * 0.33, h * 0.66 + 14, picked ? '#FFF' : p.ink, 11);
+      drawTile(ctx, w * 0.54, h * 0.66, w * 0.26, 28, p);
+      drawMono(ctx, 'FALSE', w * 0.67, h * 0.66 + 14, p.muted, 11);
+      if (picked) drawTapRipple(ctx, w * 0.33, h * 0.66 + 14, (t - 0.55) / 0.45, p.sage);
     },
 
     cipherKey(ctx, w, h, t, p) {
-      drawShape(ctx, 'circle', w * 0.24, h * 0.32, 10, p.terracotta);
-      drawMono(ctx, '+', w * 0.34, h * 0.32, p.muted, 14);
-      drawShape(ctx, 'circle', w * 0.44, h * 0.32, 10, p.terracotta);
-      drawMono(ctx, '= 12', w * 0.64, h * 0.32, p.ink, 14);
-      drawShape(ctx, 'circle', w * 0.24, h * 0.62, 10, p.terracotta);
-      drawMono(ctx, '× 3 =', w * 0.44, h * 0.62, p.muted, 14);
-      drawTile(ctx, w * 0.6, h * 0.5, 48, 34, p, { fill: t > 0.6 ? p.sage : p.tile });
-      drawMono(ctx, t > 0.6 ? '18' : '?', w * 0.6 + 24, h * 0.5 + 17, t > 0.6 ? '#FFF' : p.terracotta, 15);
+      // Addition-only symbolic equations (no literal LHS multiplier)
+      drawShape(ctx, 'circle', w * 0.24, h * 0.28, 9, p.terracotta);
+      drawMono(ctx, '+', w * 0.34, h * 0.28, p.muted, 14);
+      drawShape(ctx, 'circle', w * 0.44, h * 0.28, 9, p.terracotta);
+      drawMono(ctx, '= 12', w * 0.64, h * 0.28, p.ink, 14);
+
+      drawShape(ctx, 'circle', w * 0.24, h * 0.58, 9, p.terracotta);
+      drawMono(ctx, '+', w * 0.34, h * 0.58, p.muted, 14);
+      drawShape(ctx, 'triangle', w * 0.44, h * 0.58, 9, p.twilight);
+      drawMono(ctx, '= 17', w * 0.64, h * 0.58, p.ink, 14);
+
+      drawShape(ctx, 'triangle', w * 0.34, h * 0.84, 8, p.twilight);
+      drawMono(ctx, '=', w * 0.44, h * 0.84, p.muted, 14);
+      drawTile(ctx, w * 0.52, h * 0.73, 44, 24, p, { fill: t > 0.6 ? p.sage : p.tile });
+      drawMono(ctx, t > 0.6 ? '11' : '?', w * 0.52 + 22, h * 0.73 + 12, t > 0.6 ? '#FFF' : p.terracotta, 13);
     },
 
     towerSort(ctx, w, h, t, p) {
-      const pegs = [w * 0.25, w * 0.5, w * 0.75];
-      pegs.forEach((px) => {
+      // Tower of London: 3 pegs of unequal capacity (3, 2, 1), equal spherical beads, TARGET card
+      const pegs = [w * 0.22, w * 0.44, w * 0.66];
+      const tops = [h * 0.24, h * 0.38, h * 0.52];
+      pegs.forEach((px, i) => {
         ctx.fillStyle = p.muted;
-        ctx.fillRect(px - 2, h * 0.26, 4, 72);
-        ctx.fillRect(px - 28, h * 0.68, 56, 4);
+        ctx.fillRect(px - 2, tops[i], 4, h * 0.78 - tops[i]);
       });
-      // Fixed base disc on peg 0, moving top disc peg 0 -> peg 2
-      drawTile(ctx, pegs[0] - 24, h * 0.56, 48, 14, p, { fill: p.twilight, r: 5 });
-      const lift = t < 0.35 ? lerp(0, -40, t / 0.35) : t < 0.7 ? -40 : lerp(-40, 0, (t - 0.7) / 0.3);
-      const slideX = t < 0.35 ? pegs[0] : t < 0.7 ? lerp(pegs[0], pegs[2], (t - 0.35) / 0.35) : pegs[2];
-      drawTile(ctx, slideX - 18, h * 0.44 + lift, 36, 13, p, { fill: p.terracotta, r: 5 });
-      if (t > 0.85) drawCheck(ctx, pegs[2], h * 0.22, 10, p.sage, 1);
+      ctx.fillStyle = p.muted;
+      ctx.fillRect(w * 0.12, h * 0.78, w * 0.64, 4);
+
+      // TARGET card top-right
+      drawTile(ctx, w * 0.76, h * 0.18, 50, 38, p);
+      drawMono(ctx, 'TARGET', w * 0.76 + 25, h * 0.14, p.muted, 8);
+      drawShape(ctx, 'circle', w * 0.76 + 14, h * 0.18 + 26, 4.5, p.sage);
+      drawShape(ctx, 'circle', w * 0.76 + 38, h * 0.18 + 26, 4.5, p.terracotta);
+
+      // Fixed sage bead on peg 0 bottom
+      drawShape(ctx, 'circle', pegs[0], h * 0.78 - 11, 10, p.sage, '#FFF');
+      // Moving terracotta bead from peg 0 -> peg 2 in 1 optimal move
+      const mv = t < 0.25 ? 0 : (t > 0.72 ? 1 : smoothstep((t - 0.25) / 0.47));
+      const bx = lerp(pegs[0], pegs[2], mv);
+      const by = lerp(h * 0.78 - 32, h * 0.78 - 11, mv) - Math.sin(mv * Math.PI) * 42;
+      drawShape(ctx, 'circle', bx, by, 10, p.terracotta, '#FFF');
+      if (t > 0.76) drawCheck(ctx, pegs[2], h * 0.36, 10, p.sage, 1);
     },
 
     // ---------------- VISUAL (8) ----------------
     cubeStack(ctx, w, h, t, p) {
-      const cubes = [
-        [0, 1], [1, 1], [0, 0], [1, 0],
-      ];
-      const highlight = Math.floor(t * 5);
-      cubes.forEach((c, idx) => {
-        const x = w * 0.38 + c[0] * 32 - c[1] * 14;
-        const y = h * 0.48 - c[1] * 26;
-        drawTile(ctx, x, y, 30, 30, p, {
-          fill: idx < highlight ? p.sandstone : p.tile,
-          stroke: p.ink,
-          r: 4,
-        });
-      });
-      drawMono(ctx, Math.min(highlight, 4) + ' / 4 CUBES', w * 0.76, h * 0.48, p.sage, 11);
+      // True 3D isometric stack: back-left col height 2 (includes hidden base), front-left 1, front-right 1
+      const drawIso = (cx, cy, topC, leftC, rightC, hi) => {
+        const dx = 16;
+        const dy = 8;
+        const vh = 16;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - dy);
+        ctx.lineTo(cx + dx, cy);
+        ctx.lineTo(cx, cy + dy);
+        ctx.lineTo(cx - dx, cy);
+        ctx.closePath();
+        ctx.fillStyle = hi ? p.sage : topC;
+        ctx.fill();
+        ctx.strokeStyle = p.card;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(cx - dx, cy);
+        ctx.lineTo(cx, cy + dy);
+        ctx.lineTo(cx, cy + dy + vh);
+        ctx.lineTo(cx - dx, cy + vh);
+        ctx.closePath();
+        ctx.fillStyle = hi ? p.sage : leftC;
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + dy);
+        ctx.lineTo(cx + dx, cy);
+        ctx.lineTo(cx + dx, cy + vh);
+        ctx.lineTo(cx, cy + dy + vh);
+        ctx.closePath();
+        ctx.fillStyle = hi ? p.sage : rightC;
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      };
+      const count = Math.min(4, Math.floor(t * 5));
+      const ox = w * 0.34;
+      const oy = h * 0.46;
+      drawIso(ox, oy, p.sandstone, p.sandstone, p.twilight, count >= 1);
+      drawIso(ox, oy - 16, p.sandstone, p.terracotta, p.twilight, count >= 2);
+      drawIso(ox - 16, oy + 8, p.sandstone, p.twilight, p.terracotta, count >= 3);
+      drawIso(ox + 16, oy + 8, p.sandstone, p.twilight, p.terracotta, count >= 4);
+      drawMono(ctx, count + ' / 4 CUBES', w * 0.74, h * 0.50, p.sage, 12);
     },
 
     mirrorSpin(ctx, w, h, t, p) {
       const rot = lerp(0, Math.PI * 0.5, smoothstep(clamp(t * 1.4, 0, 1)));
-      const drawL = (cx, cy, ang, color) => {
+      const drawL = (cx, cy, ang, color, flipX) => {
         ctx.save();
         ctx.translate(cx, cy);
+        if (flipX) ctx.scale(-1, 1);
         ctx.rotate(ang);
         ctx.fillStyle = color;
-        ctx.fillRect(-14, -18, 10, 36);
-        ctx.fillRect(-14, 8, 26, 10);
+        ctx.fillRect(-11, -16, 8, 30);
+        ctx.fillRect(-11, 6, 22, 8);
         ctx.restore();
       };
-      drawL(w * 0.28, h * 0.48, 0, p.twilight);
-      drawL(w * 0.68, h * 0.48, rot, t > 0.65 ? p.sage : p.terracotta);
-      if (t > 0.75) drawCheck(ctx, w * 0.68, h * 0.22, 10, p.sage, 1);
+      drawL(w * 0.22, h * 0.48, 0, p.twilight, false);
+      drawL(w * 0.55, h * 0.34, rot, t > 0.65 ? p.sage : p.terracotta, false);
+      drawL(w * 0.55, h * 0.72, rot, p.muted, true);
+      drawMono(ctx, 'MIRROR ×', w * 0.78, h * 0.72, p.rose, 10);
+      if (t > 0.72) drawCheck(ctx, w * 0.78, h * 0.34, 10, p.sage, 1);
     },
 
     snapJigsaw(ctx, w, h, t, p) {
-      drawTile(ctx, w * 0.2, h * 0.26, 76, 76, p);
-      // Missing corner bottom-right
+      // 3x3 mosaic with centered cutout and rotating band/dot tile sliding into the center
+      const ox = w * 0.20;
+      const oy = h * 0.20;
+      const s = 72;
+      drawTile(ctx, ox, oy, s, s, p);
+      // Horizontal and vertical L-band entering center
+      ctx.fillStyle = p.twilight;
+      ctx.fillRect(ox + 28, oy + 4, 14, 22);
+      ctx.fillRect(ox + 46, oy + 29, 22, 14);
+      // Center hole
+      drawTile(ctx, ox + 24, oy + 24, 24, 24, p, { fill: p.card, stroke: p.terracotta });
       const fly = smoothstep(clamp((t - 0.3) / 0.45, 0, 1));
-      const px = lerp(w * 0.68, w * 0.2 + 38, fly);
-      const py = lerp(h * 0.36, h * 0.26 + 38, fly);
-      drawTile(ctx, px, py, 36, 36, p, { fill: p.terracotta, stroke: p.card });
-      if (t > 0.78) drawCheck(ctx, w * 0.35, h * 0.5, 11, p.sage, 1);
+      const px = lerp(w * 0.68, ox + 24, fly);
+      const py = lerp(h * 0.36, oy + 24, fly);
+      drawTile(ctx, px, py, 24, 24, p, { fill: p.tile, stroke: t > 0.78 ? p.sage : p.terracotta });
+      ctx.fillStyle = t > 0.78 ? p.sage : p.twilight;
+      ctx.fillRect(px + 4, py + 5, 16, 14);
+      if (t > 0.78) drawCheck(ctx, w * 0.78, h * 0.52, 10, p.sage, 1);
     },
 
     topDown(ctx, w, h, t, p) {
-      // 3D stack left, 2D plan grid right
-      drawTile(ctx, w * 0.16, h * 0.46, 30, 30, p, { fill: p.twilight, r: 4 });
-      drawTile(ctx, w * 0.25, h * 0.32, 30, 44, p, { fill: p.sandstone, r: 4 });
+      // Left: tall 3-block vs 1-block column elevation -> Right: equal square tiles in 2D top-down plan
+      drawTile(ctx, w * 0.16, h * 0.52, 24, 24, p, { fill: p.twilight, r: 4 });
+      drawTile(ctx, w * 0.26, h * 0.22, 24, 54, p, { fill: p.sandstone, r: 4 });
       drawMono(ctx, '->', w * 0.46, h * 0.48, p.muted, 14);
       const solved = t > 0.55;
-      drawTile(ctx, w * 0.58, h * 0.32, 56, 56, p, { stroke: solved ? p.sage : p.tileStroke });
-      drawTile(ctx, w * 0.58 + 6, h * 0.32 + 28, 20, 20, p, { fill: p.twilight, r: 3 });
-      drawTile(ctx, w * 0.58 + 30, h * 0.32 + 8, 20, 40, p, { fill: p.sandstone, r: 3 });
-      if (solved) drawCheck(ctx, w * 0.84, h * 0.48, 10, p.sage, 1);
+      drawTile(ctx, w * 0.56, h * 0.28, 60, 40, p, { stroke: solved ? p.sage : p.tileStroke });
+      drawTile(ctx, w * 0.56 + 6, h * 0.28 + 8, 22, 22, p, { fill: p.twilight, r: 4 });
+      drawTile(ctx, w * 0.56 + 32, h * 0.28 + 8, 22, 22, p, { fill: p.sandstone, r: 4 });
+      drawShape(ctx, 'triangle', w * 0.56 + 30, h * 0.28 + 46, 5, p.terracotta);
+      if (solved) drawCheck(ctx, w * 0.86, h * 0.48, 10, p.sage, 1);
     },
 
     cubeNet(ctx, w, h, t, p) {
-      const fold = smoothstep(clamp((t - 0.3) / 0.5, 0, 1));
-      const cx = w * 0.32;
-      const cy = h * 0.46;
-      const s = 22;
-      drawTile(ctx, cx, cy, s, s, p, { fill: p.twilight, r: 3 });
-      drawTile(ctx, cx - s * (1 - fold * 0.4), cy, s, s, p, { fill: p.sandstone, r: 3 });
-      drawTile(ctx, cx + s * (1 - fold * 0.4), cy, s, s, p, { fill: p.sage, r: 3 });
-      drawTile(ctx, cx, cy - s * (1 - fold * 0.4), s, s, p, { fill: p.terracotta, r: 3 });
-      drawTile(ctx, w * 0.72, h * 0.36, 36, 36, p, { fill: t > 0.7 ? p.sage : p.tile, r: 6 });
+      // Complete 6-square '+' net with symbols -> 3D isometric 3-face cube
+      const net = [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2], [1, 3]];
+      const ox = w * 0.18;
+      const oy = h * 0.16;
+      const cs = 17;
+      net.forEach(([gx, gy]) => {
+        const isF = gx === 1 && gy === 1;
+        const isR = gx === 2 && gy === 1;
+        const isT = gx === 1 && gy === 0;
+        drawTile(ctx, ox + gx * cs, oy + gy * cs, cs - 2, cs - 2, p, {
+          fill: isF ? p.terracotta : isR ? p.sage : isT ? p.twilight : p.tile,
+          r: 3,
+        });
+      });
+      drawMono(ctx, '->', w * 0.48, h * 0.48, p.muted, 14);
+      const cx = w * 0.72;
+      const cy = h * 0.48;
+      const dx = 22;
+      const dy = 11;
+      const vh = 22;
+      const poly = (pts, fill) => {
+        ctx.beginPath();
+        pts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1])));
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.strokeStyle = t > 0.7 ? p.sage : p.card;
+        ctx.stroke();
+      };
+      poly([[cx, cy - dy - vh * 0.5], [cx + dx, cy - vh * 0.5], [cx, cy + dy - vh * 0.5], [cx - dx, cy - vh * 0.5]], p.twilight);
+      poly([[cx - dx, cy - vh * 0.5], [cx, cy + dy - vh * 0.5], [cx, cy + dy + vh * 0.5], [cx - dx, cy + vh * 0.5]], p.terracotta);
+      poly([[cx, cy + dy - vh * 0.5], [cx + dx, cy - vh * 0.5], [cx + dx, cy + vh * 0.5], [cx, cy + dy + vh * 0.5]], p.sage);
+      if (t > 0.7) drawCheck(ctx, w * 0.88, h * 0.24, 10, p.sage, 1);
     },
 
     origamiPunch(ctx, w, h, t, p) {
       const open = smoothstep(clamp((t - 0.35) / 0.45, 0, 1));
       const cx = w * 0.5;
       const cy = h * 0.48;
-      const hw = lerp(24, 52, open);
-      const hh = lerp(24, 48, open);
+      const hw = lerp(22, 48, open);
+      const hh = lerp(22, 44, open);
       drawTile(ctx, cx - hw, cy - hh, hw * 2, hh * 2, p, { fill: p.card });
-      drawShape(ctx, 'circle', cx - 18, cy - 16, 6, p.terracotta);
-      if (open > 0.25) {
-        drawShape(ctx, 'circle', cx + 18, cy - 16, 6, p.terracotta);
-        drawShape(ctx, 'circle', cx - 18, cy + 16, 6, p.terracotta);
-        drawShape(ctx, 'circle', cx + 18, cy + 16, 6, p.terracotta);
+      ctx.strokeStyle = p.muted;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      if (open > 0.15) {
+        ctx.moveTo(cx, cy - hh);
+        ctx.lineTo(cx, cy + hh);
+        ctx.moveTo(cx - hw, cy);
+        ctx.lineTo(cx + hw, cy);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const dx = lerp(9, 28, open);
+      const dy = lerp(9, 24, open);
+      drawShape(ctx, 'circle', cx - dx, cy - dy, 5, p.terracotta);
+      if (open > 0.30) {
+        drawShape(ctx, 'circle', cx + dx, cy - dy, 5, p.sage);
+        drawShape(ctx, 'circle', cx - dx, cy + dy, 5, p.sage);
+        drawShape(ctx, 'circle', cx + dx, cy + dy, 5, p.sage);
       }
     },
 
     shadowCast(ctx, w, h, t, p) {
-      // 3D cone / block -> 2D shadow profile
-      drawShape(ctx, 'triangle', w * 0.3, h * 0.46, 24, p.sandstone, p.ink);
-      ctx.strokeStyle = p.muted;
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(w * 0.4, h * 0.32);
-      ctx.lineTo(w * 0.62, h * 0.32);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      drawShape(ctx, 'triangle', w * 0.72, h * 0.46, 22, t > 0.55 ? p.sage : p.twilight);
+      // Isometric block stack on left + horizontal beam -> 3x3 height silhouette grid on right
+      const drawCol = (bx, by, ch) => {
+        for (let z = 0; z < ch; z++) {
+          drawTile(ctx, bx - 7, by - z * 11 - 9, 14, 11, p, { fill: p.sandstone, stroke: p.ink, r: 2 });
+        }
+      };
+      drawCol(w * 0.22, h * 0.68, 3);
+      drawCol(w * 0.30, h * 0.72, 1);
+      drawCol(w * 0.38, h * 0.68, 2);
+      drawMono(ctx, '->', w * 0.52, h * 0.50, p.terracotta, 14);
+      const solved = t > 0.55;
+      const hs = [3, 1, 2];
+      drawTile(ctx, w * 0.62, h * 0.26, 56, 56, p, { stroke: solved ? p.sage : p.tileStroke });
+      for (let c = 0; c < 3; c++) {
+        for (let r = 0; r < 3; r++) {
+          const on = (3 - r) <= hs[c];
+          drawTile(ctx, w * 0.62 + 6 + c * 15, h * 0.26 + 6 + r * 15, 13, 13, p, {
+            fill: on ? (solved ? p.sage : p.twilight) : p.card,
+            r: 3,
+          });
+        }
+      }
     },
 
     orbitTrack(ctx, w, h, t, p) {
-      const a1 = t * TAU;
-      const a2 = t * TAU + 2.1;
-      const a3 = t * TAU + 4.2;
+      // Targets freeze during initial highlight (t < 0.25) and final pick (t > 0.75)
+      const motionT = t < 0.25 ? 0 : (t > 0.75 ? 1 : (t - 0.25) / 0.50);
+      const a1 = motionT * TAU;
+      const a2 = motionT * TAU + 2.1;
+      const a3 = motionT * TAU + 4.2;
       const showMark = t < 0.25 || t > 0.75;
       const balls = [
-        [w * 0.5 + Math.cos(a1) * 58, h * 0.48 + Math.sin(a1 * 2) * 24, true],
-        [w * 0.5 + Math.cos(a2) * 58, h * 0.48 + Math.sin(a2) * 30, false],
-        [w * 0.5 + Math.cos(a3) * 50, h * 0.48 - Math.sin(a3) * 28, true],
+        [w * 0.5 + Math.cos(a1) * 56, h * 0.48 + Math.sin(a1 * 2) * 22, true],
+        [w * 0.5 + Math.cos(a2) * 56, h * 0.48 + Math.sin(a2) * 28, false],
+        [w * 0.5 + Math.cos(a3) * 48, h * 0.48 - Math.sin(a3) * 26, true],
       ];
       balls.forEach((b) => {
-        drawShape(ctx, 'circle', b[0], b[1], 11, b[2] && showMark ? p.sage : p.twilight, p.card);
+        drawShape(ctx, 'circle', b[0], b[1], 11, b[2] && showMark ? (t > 0.75 ? p.sage : p.terracotta) : p.twilight, p.card);
       });
     },
 
     // ---------------- FOCUS (8) ----------------
     impulseBrake(ctx, w, h, t, p) {
-      const isStop = t > 0.42 && t < 0.76;
+      // Sync: TAP circle first (t < 0.52), WAIT arch hold second (t >= 0.52)
+      const isWait = t >= 0.52;
       const cx = w * 0.5;
       const cy = h * 0.46;
-      drawShape(ctx, isStop ? 'hex' : 'circle', cx, cy, 30, isStop ? p.rose : p.sage, p.card);
-      drawMono(ctx, isStop ? 'STOP' : 'GO', cx, cy, '#FFF', 13);
-      if (!isStop && t > 0.15 && t < 0.35) drawTapRipple(ctx, cx, cy, (t - 0.15) * 5, p.sage);
-      drawMono(ctx, isStop ? 'HOLD STILL' : 'TAP NOW', cx, h * 0.82, isStop ? p.rose : p.sage, 10);
+      if (isWait) {
+        drawTile(ctx, cx - 24, cy - 28, 48, 54, p, { fill: p.rose, r: 22 });
+        drawMono(ctx, 'WAIT', cx, cy, '#FFF', 13);
+        drawMono(ctx, 'HOLD STILL', cx, h * 0.84, p.rose, 10);
+      } else {
+        drawShape(ctx, 'circle', cx, cy, 28, p.sage, p.card);
+        drawMono(ctx, 'TAP', cx, cy, '#FFF', 13);
+        if (t > 0.16 && t < 0.46) drawTapRipple(ctx, cx, cy, (t - 0.16) / 0.30, p.sage);
+        drawMono(ctx, 'TAP NOW', cx, h * 0.84, p.sage, 10);
+      }
     },
 
     signalFilter(ctx, w, h, t, p) {
@@ -842,48 +1082,65 @@
       arrows.forEach((ar, i) => {
         const x = w * 0.16 + i * (w * 0.17);
         const center = i === 2;
-        drawTile(ctx, x - 18, h * 0.34, 36, 44, p, {
-          fill: center && highlight ? p.sage : p.tile,
+        drawTile(ctx, x - 16, h * 0.22, 32, 38, p, {
           stroke: center ? p.terracotta : p.tileStroke,
         });
-        drawMono(ctx, ar, x, h * 0.34 + 22, center && highlight ? '#FFF' : p.ink, 18);
+        drawMono(ctx, ar, x, h * 0.22 + 19, center ? p.terracotta : p.muted, 16);
       });
-      if (t > 0.65) drawTapRipple(ctx, w * 0.5, h * 0.48, (t - 0.65) / 0.35, p.sage);
+      drawTile(ctx, w * 0.24, h * 0.64, 62, 28, p);
+      drawMono(ctx, 'LEFT', w * 0.24 + 31, h * 0.64 + 14, p.muted, 11);
+      drawTile(ctx, w * 0.56, h * 0.64, 62, 28, p, { fill: highlight ? p.sage : p.tile });
+      drawMono(ctx, 'RIGHT', w * 0.56 + 31, h * 0.64 + 14, highlight ? '#FFF' : p.ink, 11);
+      if (t > 0.60) drawTapRipple(ctx, w * 0.56 + 31, h * 0.64 + 14, (t - 0.60) / 0.40, p.sage);
     },
 
     splitFocus(ctx, w, h, t, p) {
-      const ruleColor = t > 0.5 ? p.terracotta : p.twilight;
-      drawMono(ctx, t > 0.5 ? 'RULE: RIGHT STREAM' : 'RULE: LEFT STREAM', w * 0.5, h * 0.18, ruleColor, 11);
-      drawTile(ctx, w * 0.16, h * 0.36, w * 0.28, 54, p, { stroke: t <= 0.5 ? p.sage : p.tileStroke });
-      drawShape(ctx, 'square', w * 0.3, h * 0.5, 12, p.twilight);
-      drawTile(ctx, w * 0.56, h * 0.36, w * 0.28, 54, p, { stroke: t > 0.5 ? p.sage : p.tileStroke });
-      drawShape(ctx, 'circle', w * 0.7, h * 0.5, 12, p.terracotta);
+      // Cycles between NUMBER (LARGER) and COLOR (TERRACOTTA) rule with 2 numbered stones
+      const colorMode = t >= 0.52;
+      drawMono(ctx, colorMode ? 'RULE: TERRACOTTA STONE' : 'RULE: LARGER NUMBER', w * 0.5, h * 0.18, colorMode ? p.terracotta : p.twilight, 11);
+      const winLeft = colorMode && t > 0.68;
+      const winRight = !colorMode && t > 0.22;
+      drawTile(ctx, w * 0.18, h * 0.38, w * 0.26, 48, p, { fill: p.terracotta, stroke: winLeft ? '#FFF' : p.terracotta, lw: winLeft ? 3 : 1, r: 22 });
+      drawMono(ctx, '48', w * 0.31, h * 0.38 + 24, '#FFF', 16);
+      drawTile(ctx, w * 0.56, h * 0.38, w * 0.26, 48, p, { fill: p.sage, stroke: winRight ? '#FFF' : p.sage, lw: winRight ? 3 : 1, r: 22 });
+      drawMono(ctx, '72', w * 0.69, h * 0.38 + 24, '#FFF', 16);
+      if (winRight) drawTapRipple(ctx, w * 0.69, h * 0.38 + 24, (t - 0.22) / 0.30, p.sage);
+      if (winLeft) drawTapRipple(ctx, w * 0.31, h * 0.38 + 24, (t - 0.68) / 0.32, p.terracotta);
     },
 
     innerClock(ctx, w, h, t, p) {
-      const cx = w * 0.5;
-      const cy = h * 0.48;
-      const sec = (t * 6).toFixed(1);
-      const faded = t > 0.35 && t < 0.85;
-      drawTile(ctx, cx - 58, cy - 30, 116, 60, p, {
-        stroke: t > 0.82 ? p.sage : p.tileStroke,
+      const cx = w * 0.36;
+      const cy = h * 0.52;
+      const curSec = Math.min(5.0, t * 6.8).toFixed(2);
+      const faded = t >= 0.24 && t < 0.72;
+      const stopped = t >= 0.72;
+      drawMono(ctx, 'TARGET: 5.0 s', w * 0.5, h * 0.16, p.terracotta, 11);
+      drawTile(ctx, cx - 50, cy - 26, 100, 52, p, {
+        fill: faded ? p.twilight : p.card,
+        stroke: stopped ? p.sage : p.tileStroke,
       });
-      drawMono(ctx, faded ? '-- . - s' : sec + ' s', cx, cy, faded ? p.muted : p.ink, 18);
-      drawMono(ctx, 'TARGET: 5.0 s', cx, h * 0.16, p.terracotta, 11);
-      if (t > 0.85) drawCheck(ctx, cx + 74, cy, 10, p.sage, 1);
+      drawMono(ctx, stopped ? '5.00 s' : (faded ? '? . ??' : curSec + ' s'), cx, cy, faded ? '#FFF' : (stopped ? p.sage : p.ink), 16);
+      drawTile(ctx, w * 0.64, cy - 18, 66, 36, p, { fill: stopped ? p.sage : p.terracotta });
+      drawMono(ctx, 'STOP', w * 0.64 + 33, cy, '#FFF', 11);
+      if (stopped) {
+        drawTapRipple(ctx, w * 0.64 + 33, cy, (t - 0.72) / 0.28, p.sage);
+        drawCheck(ctx, w * 0.88, cy - 22, 9, p.sage, 1);
+      }
     },
 
     chromaStroop(ctx, w, h, t, p) {
-      drawMono(ctx, 'TAP INK COLOR', w * 0.5, h * 0.18, p.muted, 10);
-      drawLabel(ctx, 'BLUE', w * 0.5, h * 0.44, p.terracotta, 26, '700');
+      drawMono(ctx, 'TAP INK COLOR', w * 0.5, h * 0.16, p.muted, 10);
+      drawLabel(ctx, 'NAVY', w * 0.5, h * 0.42, p.terracotta, 24, '700');
       const hit = t > 0.55;
-      drawTile(ctx, w * 0.2, h * 0.66, 66, 28, p, { fill: p.twilight });
-      drawTile(ctx, w * 0.58, h * 0.66, 66, 28, p, {
+      drawTile(ctx, w * 0.18, h * 0.64, 72, 28, p, { fill: p.twilight });
+      drawMono(ctx, 'NAVY', w * 0.18 + 36, h * 0.64 + 14, '#FFF', 10);
+      drawTile(ctx, w * 0.56, h * 0.64, 72, 28, p, {
         fill: p.terracotta,
         stroke: hit ? p.sage : p.card,
         lw: hit ? 3 : 1.5,
       });
-      if (hit) drawTapRipple(ctx, w * 0.58 + 33, h * 0.66 + 14, (t - 0.55) / 0.45, p.sage);
+      drawMono(ctx, 'CORAL', w * 0.56 + 36, h * 0.64 + 14, '#FFF', 10);
+      if (hit) drawTapRipple(ctx, w * 0.56 + 36, h * 0.64 + 14, (t - 0.55) / 0.45, p.sage);
     },
 
     crowdScan(ctx, w, h, t, p) {
@@ -894,54 +1151,65 @@
         const x = startX + (i % cols) * 40;
         const y = startY + Math.floor(i / cols) * 40;
         const isOdd = i === 5;
+        const solved = isOdd && t > 0.58;
         drawTile(ctx, x, y, 32, 32, p, {
-          stroke: isOdd && t > 0.5 ? p.sage : p.tileStroke,
-          lw: isOdd && t > 0.5 ? 2.5 : 1.3,
+          fill: solved ? p.sage : p.tile,
+          stroke: solved ? p.sage : p.tileStroke,
         });
-        drawShape(ctx, isOdd ? 'triangle' : 'circle', x + 16, y + 16, 8, isOdd ? p.terracotta : p.twilight);
+        drawMono(ctx, isOdd ? '◄' : '►', x + 16, y + 16, solved ? '#FFF' : p.ink, 13);
       }
-      if (t > 0.65) drawTapRipple(ctx, startX + 56, startY + 56, (t - 0.65) / 0.35, p.sage);
+      if (t > 0.58) drawTapRipple(ctx, startX + 56, startY + 56, (t - 0.58) / 0.42, p.sage);
     },
 
     rhythmGate(ctx, w, h, t, p) {
+      // Open ~223 deg top horseshoe arc with ping-pong orb + green gate tap
       const cx = w * 0.5;
-      const cy = h * 0.48;
+      const cy = h * 0.58;
       const r = 46;
-      // Outer ring + green safe gate arc
+      const startA = 0.88 * Math.PI;
+      const endA = 2.12 * Math.PI;
       ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, TAU);
+      ctx.arc(cx, cy, r, startA, endA);
       ctx.strokeStyle = p.tileStroke;
       ctx.lineWidth = 6;
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(cx, cy, r, -0.35, 0.35);
+      ctx.arc(cx, cy, r, 1.38 * Math.PI, 1.62 * Math.PI);
       ctx.strokeStyle = p.sage;
       ctx.lineWidth = 8;
       ctx.stroke();
-      // Orbiting orb
-      const ang = t * TAU - Math.PI;
+      const ping = t < 0.5 ? t * 2 : 2 - t * 2;
+      const ang = lerp(startA, endA, ping);
       const ox = cx + Math.cos(ang) * r;
       const oy = cy + Math.sin(ang) * r;
       drawShape(ctx, 'circle', ox, oy, 8, p.terracotta, p.card);
-      const inGate = Math.abs(Math.sin(ang)) < 0.35 && Math.cos(ang) > 0.85;
+      const inGate = ang >= 1.38 * Math.PI && ang <= 1.62 * Math.PI;
       drawTile(ctx, cx - 22, cy - 16, 44, 32, p, { fill: inGate ? p.sage : p.tile });
       drawMono(ctx, inGate ? 'TAP' : 'WAIT', cx, cy, inGate ? '#FFF' : p.muted, 11);
+      if (inGate) drawTapRipple(ctx, cx, cy, 0.5, p.sage);
     },
 
     ruleShift(ctx, w, h, t, p) {
-      const shifted = t > 0.52;
-      drawMono(ctx, shifted ? 'SHIFT -> BY SHAPE' : 'SORT: BY COLOR', w * 0.5, h * 0.18, shifted ? p.rose : p.twilight, 11);
-      drawShape(ctx, 'triangle', w * 0.5, h * 0.42, 16, p.terracotta);
-      drawTile(ctx, w * 0.18, h * 0.64, 72, 30, p, {
-        stroke: !shifted ? p.sage : p.tileStroke,
-        lw: !shifted ? 2.5 : 1.5,
+      // WCST: 4 top reference cards + 1 bottom stimulus card; hidden rule revealed only on error
+      const refs = [['circle', p.terracotta], ['triangle', p.sage], ['square', p.twilight], ['diamond', p.sandstone]];
+      const shiftedErr = t >= 0.35 && t < 0.60;
+      const adapted = t >= 0.62;
+      refs.forEach(([sh, col], i) => {
+        const rx = w * (0.20 + i * 0.20);
+        const hi = (!shiftedErr && !adapted && i === 0) || (adapted && i === 2);
+        const err = shiftedErr && i === 0;
+        drawTile(ctx, rx - 18, h * 0.16, 36, 30, p, {
+          stroke: hi ? p.sage : (err ? p.rose : p.tileStroke),
+          lw: hi || err ? 2.2 : 1.3,
+        });
+        drawShape(ctx, sh, rx, h * 0.16 + 15, 7, col);
       });
-      drawShape(ctx, 'circle', w * 0.18 + 36, h * 0.64 + 15, 7, p.terracotta);
-      drawTile(ctx, w * 0.56, h * 0.64, 72, 30, p, {
-        stroke: shifted ? p.sage : p.tileStroke,
-        lw: shifted ? 2.5 : 1.5,
-      });
-      drawShape(ctx, 'triangle', w * 0.56 + 36, h * 0.64 + 15, 7, p.twilight);
+      if (shiftedErr) {
+        drawMono(ctx, 'RULE SHIFTED!', w * 0.5, h * 0.50, p.rose, 11);
+      }
+      drawTile(ctx, w * 0.41, h * 0.62, 52, 34, p);
+      drawShape(ctx, 'square', w * 0.50, h * 0.62 + 17, 9, p.terracotta);
+      if (adapted) drawTapRipple(ctx, w * 0.60, h * 0.16 + 15, (t - 0.62) / 0.38, p.sage);
     },
   };
 
