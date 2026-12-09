@@ -37,7 +37,7 @@
 - Why a 3-Minute Daily Cognitive Ritual Outlasts Marathon Sessions: [EN](https://noetrik.com/blog/3-minute-daily-cognitive-ritual.html) · [TR](https://noetrik.com/blog/tr/3-dakikalik-gunluk-zihin-rutini.html) · [DE](https://noetrik.com/blog/de/3-minuten-taegliches-kognitives-ritual.html) · [ES](https://noetrik.com/blog/es/ritual-cognitivo-diario-3-minutos.html) · [FR](https://noetrik.com/blog/fr/rituel-cognitif-quotidien-3-minutes.html) · [IT](https://noetrik.com/blog/it/rituale-cognitivo-quotidiano-3-minuti.html) · [PT](https://noetrik.com/blog/pt/ritual-cognitivo-diario-3-minutos.html) · [JA](https://noetrik.com/blog/ja/3-minute-daily-cognitive-ritual-ja.html)
 
 ## Pricing Tiers (Transparent, Zero Ads)
-- **Free Forever:** Daily 5-round cognitive test, 60s Quick Calibration, Stages `#1–#30` of the 3,000-stage Journey, 5 core Lab mechanics (`Scale Balance`, `Spark Grid`, `Odd Rule`, `Cube Stack`, `Impulse Brake`), and full 64 BPM acoustics
+- **Free Forever:** Daily 5-round cognitive test, 60s Quick Calibration, Stages `#1–#20` of the 3,000-stage Journey, 1 daily rotating free Lab game, and full 64 BPM acoustics
 - **Pro Monthly (`noetrik_pro_monthly`):** \$6.99 / mo
 - **Pro Annual (`noetrik_pro_yearly`):** \$39.99 / yr (7-day free trial where eligible)
 - **Pro Family 6 Seats (`noetrik_pro_family_yearly`):** \$59.99 / yr (Apple Family Sharing enabled)

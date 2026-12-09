@@ -74,8 +74,8 @@ Impulse | Heavy paywall prompts | Onboarding survey | ~$28.99–$39.99 / yr | We
 Instead of locking everything after a 3-day countdown, Noetrik leaves a substantive core permanently free and ad-free:
 - Daily 5-round cognitive test rotating across Calculate, Memory, Logic, Visual & 3D, and Focus.
 - 60-second Quick Calibration rounds and a 3-Minute Guided Daily Ritual.
-- Stages #1–#30 of the 3,000-stage Monument Journey plus one rotating Weekly Free Guest game.
-- Five core Lab games free forever: Scale Balance, Spark Grid, Odd Rule, Cube Stack, and Impulse Brake.
+- Stages #1–#20 of the 3,000-stage Monument Journey plus 1 daily rotating free Lab game.
+- All 40 games across Calculate, Memory, Logic, Visual & 3D, and Focus are playable on rotation in the daily spotlight or unlocked in full with Pro.
 #### Honest Scope: Puzzles, Not Medical Claims
 Every mechanic in Noetrik’s 40-game catalog is clearly framed as recreational cognitive exercise. Category ELO ratings, reaction-speed telemetry, and the Animated Coach explain gameplay habits—not clinical diagnoses.
 **FAQ:**
@@ -136,7 +136,7 @@ Rule Shift | Focus (Gs/ACC) | Planning — silent Wisconsin-style set-shifting r
 When you get stuck on a mechanic or want all three stars on a campaign stage, reading dense instructions mid-session breaks calm focus. Noetrik’s 60 FPS vector Animated Coach plays a live 3-step visual solution loop tied directly to clickable 1 / 2 / 3 cue pills inside tutorials and post-round failure cards.
 **FAQ:**
 - **Do all 40 games have an Animated Coach demonstration?** Yes. All 40 games across every category include a tailored 3-step Animated Coach loop across tutorials and stage tips.
-- **Are the v1.1 games playable for free?** Every week a rotating Weekly Guest game unlocks free inside Brain Lab alongside the 5 core forever-free games and daily tests.
+- **Are the v1.1 games playable for free?** Every day a rotating free Lab game unlocks inside Brain Lab alongside Stages `#1–#20`, Daily Tests, and Quick Calibrations.
 
 ### Why a 3-Minute Daily Cognitive Ritual Outlasts Marathon Sessions (https://noetrik.com/blog/3-minute-daily-cognitive-ritual.html)
 *HABIT & ACOUSTICS · 5 min read*
@@ -152,7 +152,7 @@ Instead of jarring arcade sirens or compressed looping tracks, Noetrik synthesiz
 - **Does Noetrik send nagging push notifications from a remote server?** No. Optional reminders are scheduled locally on your device at your chosen hour without any remote push token.
 
 ## Pricing Tiers (Transparent, Zero Ads)
-- **Free Forever:** Daily 5-round cognitive test, 60s Quick Calibration, Stages `#1–#30` of the 3,000-stage Journey, 5 core Lab mechanics (`Scale Balance`, `Spark Grid`, `Odd Rule`, `Cube Stack`, `Impulse Brake`), and full 64 BPM acoustics
+- **Free Forever:** Daily 5-round cognitive test, 60s Quick Calibration, Stages `#1–#20` of the 3,000-stage Journey, 1 daily rotating free Lab game, and full 64 BPM acoustics
 - **Pro Monthly (`noetrik_pro_monthly`):** \$6.99 / mo
 - **Pro Annual (`noetrik_pro_yearly`):** \$39.99 / yr (7-day free trial where eligible)
 - **Pro Family 6 Seats (`noetrik_pro_family_yearly`):** \$59.99 / yr (Apple Family Sharing enabled)

@@ -1,6 +1,6 @@
 # Noetrik (`noetrik.com`)
 
-**Noetrik** (`com.noetrik.app`, `v1.1.0`) is a calm, ad-free, account-free cognitive puzzle app featuring **40 handcrafted cognitive mechanics** across **3,000 stages** in **8 languages** (`EN, TR, DE, ES, FR, IT, PT, JA`).
+**Noetrik** (`com.noetrik.app`, `v1.1.2`) is a calm, ad-free, account-free cognitive puzzle app featuring **40 handcrafted cognitive mechanics** across **3,000 stages** in **8 languages** (`EN, TR, DE, ES, FR, IT, PT, JA`).
 
 Currently in final App Store & Google Play release review (**Coming Soon**).
 
@@ -12,7 +12,7 @@ Currently in final App Store & Google Play release review (**Coming Soon**).
 - **Educational & Non-Medical Boundary:** Designed strictly for recreational cognitive exercise, not clinical diagnosis or medical treatment.
 
 ## Transparent Global Pricing (USD)
-- **Forever Free:** `$0` — Daily 5-round cognitive test, 60s Quick Test, Stages `#1–#30`, 5 core Lab games (`Scale Balance`, `Spark Grid`, `Odd Rule`, `Cube Stack`, `Impulse Brake`), and full acoustics.
+- **Forever Free:** `$0` — Daily 5-round cognitive test, 60s Quick Test, Stages `#1–#20`, 1 daily rotating free Lab game, and full acoustics.
 - **Pro Monthly:** `$6.99 / mo`
 - **Pro Annual:** `$39.99 / yr` (7-day free trial where eligible)
 - **Pro Family (6 Seats):** `$59.99 / yr`
