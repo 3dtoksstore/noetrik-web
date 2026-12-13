@@ -1,10 +1,10 @@
 # Noetrik
 
-> Noetrik (`com.noetrik.app`, `https://noetrik.com/`, `v1.1.0`) is an ad-free, account-free cognitive exercise mobile application featuring 40 handcrafted mechanics across 3,000 monumental stages in 8 languages (EN, TR, DE, ES, FR, IT, PT, JA).
+> Noetrik (`com.noetrik.app`, `https://noetrik.com/`, `v1.1.4`) is an ad-free, account-free cognitive exercise mobile application featuring 40 handcrafted mechanics across 3,000 monumental stages in 8 languages (EN, TR, DE, ES, FR, IT, PT, JA).
 
 ## Core Facts
 - **Bundle / Application ID:** `com.noetrik.app`
-- **Current Version:** `1.1.0`
+- **Current Version:** `1.1.4`
 - **Platforms:** iOS (Swift / StoreKit 2 / AVAudioEngine) and Android (Kotlin / AudioTrack / AlarmManager)
 - **Languages Supported:** English (`EN`), Turkish (`TR`), German (`DE`), Spanish (`ES`), French (`FR`), Italian (`IT`), Portuguese (`PT`), Japanese (`JA`)
 - **Account Requirement:** Zero registration, zero password, local-first storage with portable `NOETRIK1:` backup & transfer codes

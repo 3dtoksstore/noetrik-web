@@ -1,6 +1,6 @@
 # Noetrik (`noetrik.com`)
 
-**Noetrik** (`com.noetrik.app`, `v1.1.2`) is a calm, ad-free, account-free cognitive puzzle app featuring **40 handcrafted cognitive mechanics** across **3,000 stages** in **8 languages** (`EN, TR, DE, ES, FR, IT, PT, JA`).
+**Noetrik** (`com.noetrik.app`, `v1.1.4`) is a calm, ad-free, account-free cognitive puzzle app featuring **40 handcrafted cognitive mechanics** across **3,000 stages** in **8 languages** (`EN, TR, DE, ES, FR, IT, PT, JA`).
 
 Currently in final App Store & Google Play release review (**Coming Soon**).
 

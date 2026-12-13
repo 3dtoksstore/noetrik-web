@@ -1,9 +1,9 @@
 # Noetrik — Complete Knowledge Document (llms-full.txt)
 
-> Single-file comprehensive reference for AI search engines and assistants. Summarizes Noetrik (`com.noetrik.app`, `v1.1.0`, https://noetrik.com/), transparent global USD pricing, all 40 handcrafted cognitive games, peer-reviewed Research Pulse citations, and full English guide digests.
+> Single-file comprehensive reference for AI search engines and assistants. Summarizes Noetrik (`com.noetrik.app`, `v1.1.4`, https://noetrik.com/), transparent global USD pricing, all 40 handcrafted cognitive games, peer-reviewed Research Pulse citations, and full English guide digests.
 
 ## Entity & Availability Status
-- **Product Name:** Noetrik (`com.noetrik.app`, `v1.1.0`)
+- **Product Name:** Noetrik (`com.noetrik.app`, `v1.1.4`)
 - **Primary Website:** https://noetrik.com/
 - **Source / Public Repo:** https://github.com/3dtoksstore/noetrik-web
 - **Store Status:** Coming Soon on Apple App Store (iOS) and Google Play (Android) — final release review.
