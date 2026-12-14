@@ -1,9 +1,9 @@
 # Noetrik — Complete Knowledge Document (llms-full.txt)
 
-> Single-file comprehensive reference for AI search engines and assistants. Summarizes Noetrik (`com.noetrik.app`, `v1.1.4`, https://noetrik.com/), transparent global USD pricing, all 40 handcrafted cognitive games, peer-reviewed Research Pulse citations, and full English guide digests.
+> Single-file comprehensive reference for AI search engines and assistants. Summarizes Noetrik (`com.noetrik.app`, `v1.1.0`, https://noetrik.com/), transparent global USD pricing, all 40 handcrafted cognitive games, peer-reviewed Research Pulse citations, and full English guide digests.
 
 ## Entity & Availability Status
-- **Product Name:** Noetrik (`com.noetrik.app`, `v1.1.4`)
+- **Product Name:** Noetrik (`com.noetrik.app`, `v1.1.0`)
 - **Primary Website:** https://noetrik.com/
 - **Source / Public Repo:** https://github.com/3dtoksstore/noetrik-web
 - **Store Status:** Coming Soon on Apple App Store (iOS) and Google Play (Android) — final release review.
@@ -32,6 +32,28 @@
   - Scope: Experimental cognitive psychology benchmark (2 experiments); clarifies how directional vs. positional interference operates in attention tasks.
 
 ## Recent Editorial Articles (`tok.kokpit`)
+### Why Your Reaction Time Slows When You Sleep Too Little (https://noetrik.com/blog/why-reaction-time-slows-when-you-sleep-too-little/)
+Two 2025 papers point the same way: too little sleep is tied to attentional lapses and to slower reaction time. The practical takeaway for puzzle practice is modest. If you are tired, a short session when rested tells you more, and feels better, than a long one pushed through fatigue. This article summarizes what the two papers report, by their published titles, and what it means for reaction-style games such as Noetrik's Impulse Brake and Rhythm Gate. It is educational and recreational, not medical advice.
+**What the Nature Neuroscience 2025 paper reports**
+A 2025 paper in Nature Neuroscience is titled "Attentional failures after sleep deprivation are locked to joint neurovascular, pupil and cerebrospinal fluid flow dynamics." In plain terms, the title says that moments when attention fails after sleep deprivation line up with changes in several body signals measured at the same time: blood-related brain activity, pupil behavior and the flow of cerebrospinal fluid.
+
+This article relies only on that published title. We do not quote sample sizes or effect sizes here, because they were not part of the verified material. For the full methods and limitations, read the paper itself.
+**What the Journal of Sleep Research 2025 paper reports**
+A 2025 paper in the Journal of Sleep Research carries the title "Chronic short sleep duration lengthens reaction time, but the deficit is not associated with motor preparation." The headline finding is that habitually short sleep goes with longer reaction times.
+
+The second half of the title is a useful detail. It suggests the slowing is not explained by how the body prepares to move. That leaves room for other explanations, such as attention, but the title alone does not say which. Treat it as a pointer, not a full answer.
+**Putting the two together without overreaching**
+Read side by side, the papers describe two related ideas: sleep loss can produce short attentional lapses, and short sleep can lengthen reaction time. They study different situations, one after deprivation and one with chronic short sleep, so they should not be merged into a single claim.
+
+Neither paper is about puzzle apps, and neither tells us that a game can change how sleep affects you. The sensible reading is narrower: your reaction speed on a given day partly reflects your state, including how much you slept.
+**What this means for reaction-style puzzles**
+Noetrik's Focus & Impulse domain includes Impulse Brake and Rhythm Gate, along with Signal Filter, Split Focus, Inner Clock, Color Trap, Crowd Scan and Rule Shift. These games ask for quick, well-timed responses and for holding back at the right moment, so a tired day can show up in how they feel.
+
+If a session feels unusually sloppy, the cause may be your state rather than your skill. Playing when rested and keeping the session short is a calm way to make practice more comparable from day to day. Noetrik's adaptive difficulty aims to keep play challenging but manageable, and Rest Stones and Bio-Context tags are there so you can note how you felt. Noetrik is Coming Soon to the App Store and Google Play.
+**A simple routine for low-energy days**
+On a day after poor sleep, choose one short round of a single game instead of a long block. Stop when mistakes start to feel careless. Note your state with a Bio-Context tag so a weak session is not read as a lasting trend.
+
+This is a habit suggestion for recreational practice. It is not a way to offset sleep loss, and it does not replace sleep.
 ### Does Mental Rotation Practice Last? What a 90-Day Follow-Up Study Found (https://noetrik.com/blog/mental-rotation-practice-lasting-spatial-gains/)
 Mental rotation is the skill of turning a shape in your mind and judging how it would look from another angle. A 2025 study by Dong and colleagues in npj Science of Learning asked whether practicing it leaves a lasting mark. In a randomized design with 34 participants and 10 days of training, accuracy and response speed improved, and the benefits were still present up to 90 days later. This article explains what the study reports, what it does not, and how it relates to short, repeated spatial puzzle practice.
 **What the study reports**
@@ -74,8 +96,8 @@ Impulse | Heavy paywall prompts | Onboarding survey | ~$28.99–$39.99 / yr | We
 Instead of locking everything after a 3-day countdown, Noetrik leaves a substantive core permanently free and ad-free:
 - Daily 5-round cognitive test rotating across Calculate, Memory, Logic, Visual & 3D, and Focus.
 - 60-second Quick Calibration rounds and a 3-Minute Guided Daily Ritual.
-- Stages #1–#20 of the 3,000-stage Monument Journey plus 1 daily rotating free Lab game.
-- All 40 games across Calculate, Memory, Logic, Visual & 3D, and Focus are playable on rotation in the daily spotlight or unlocked in full with Pro.
+- Stages #1–#30 of the 3,000-stage Monument Journey plus one rotating Weekly Free Guest game.
+- Five core Lab games free forever: Scale Balance, Spark Grid, Odd Rule, Cube Stack, and Impulse Brake.
 #### Honest Scope: Puzzles, Not Medical Claims
 Every mechanic in Noetrik’s 40-game catalog is clearly framed as recreational cognitive exercise. Category ELO ratings, reaction-speed telemetry, and the Animated Coach explain gameplay habits—not clinical diagnoses.
 **FAQ:**
@@ -136,7 +158,7 @@ Rule Shift | Focus (Gs/ACC) | Planning — silent Wisconsin-style set-shifting r
 When you get stuck on a mechanic or want all three stars on a campaign stage, reading dense instructions mid-session breaks calm focus. Noetrik’s 60 FPS vector Animated Coach plays a live 3-step visual solution loop tied directly to clickable 1 / 2 / 3 cue pills inside tutorials and post-round failure cards.
 **FAQ:**
 - **Do all 40 games have an Animated Coach demonstration?** Yes. All 40 games across every category include a tailored 3-step Animated Coach loop across tutorials and stage tips.
-- **Are the v1.1 games playable for free?** Every day a rotating free Lab game unlocks inside Brain Lab alongside Stages `#1–#20`, Daily Tests, and Quick Calibrations.
+- **Are the v1.1 games playable for free?** Every week a rotating Weekly Guest game unlocks free inside Brain Lab alongside the 5 core forever-free games and daily tests.
 
 ### Why a 3-Minute Daily Cognitive Ritual Outlasts Marathon Sessions (https://noetrik.com/blog/3-minute-daily-cognitive-ritual.html)
 *HABIT & ACOUSTICS · 5 min read*
