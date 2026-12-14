@@ -22,6 +22,65 @@ export interface KokpitPost {
 // Anchored array for tok.kokpit git_file target (new posts prepend right after this line)
 export const NOETRIK_POSTS: KokpitPost[] = [
   {
+    slug: "why-reaction-time-slows-when-you-sleep-too-little",
+    title: "Why Your Reaction Time Slows When You Sleep Too Little",
+    description: "Sleep loss is linked to attentional lapses and slower reaction time in recent research. Here is what that means for short, rested puzzle practice.",
+    date: "Aralık 2026",
+    keywords: ["sleep and reaction time", "sleep deprivation attention lapses", "slower reaction time", "short sleep", "reaction speed puzzles", "Impulse Brake", "Rhythm Gate"],
+    intro: "Two 2025 papers point the same way: too little sleep is tied to attentional lapses and to slower reaction time. The practical takeaway for puzzle practice is modest. If you are tired, a short session when rested tells you more, and feels better, than a long one pushed through fatigue. This article summarizes what the two papers report, by their published titles, and what it means for reaction-style games such as Noetrik's Impulse Brake and Rhythm Gate. It is educational and recreational, not medical advice.",
+    sections: [
+      {
+        h: "What the Nature Neuroscience 2025 paper reports",
+        p: [
+          "A 2025 paper in Nature Neuroscience is titled \"Attentional failures after sleep deprivation are locked to joint neurovascular, pupil and cerebrospinal fluid flow dynamics.\" In plain terms, the title says that moments when attention fails after sleep deprivation line up with changes in several body signals measured at the same time: blood-related brain activity, pupil behavior and the flow of cerebrospinal fluid.",
+          "This article relies only on that published title. We do not quote sample sizes or effect sizes here, because they were not part of the verified material. For the full methods and limitations, read the paper itself.",
+        ],
+      },
+      {
+        h: "What the Journal of Sleep Research 2025 paper reports",
+        p: [
+          "A 2025 paper in the Journal of Sleep Research carries the title \"Chronic short sleep duration lengthens reaction time, but the deficit is not associated with motor preparation.\" The headline finding is that habitually short sleep goes with longer reaction times.",
+          "The second half of the title is a useful detail. It suggests the slowing is not explained by how the body prepares to move. That leaves room for other explanations, such as attention, but the title alone does not say which. Treat it as a pointer, not a full answer.",
+        ],
+      },
+      {
+        h: "Putting the two together without overreaching",
+        p: [
+          "Read side by side, the papers describe two related ideas: sleep loss can produce short attentional lapses, and short sleep can lengthen reaction time. They study different situations, one after deprivation and one with chronic short sleep, so they should not be merged into a single claim.",
+          "Neither paper is about puzzle apps, and neither tells us that a game can change how sleep affects you. The sensible reading is narrower: your reaction speed on a given day partly reflects your state, including how much you slept.",
+        ],
+      },
+      {
+        h: "What this means for reaction-style puzzles",
+        p: [
+          "Noetrik's Focus & Impulse domain includes Impulse Brake and Rhythm Gate, along with Signal Filter, Split Focus, Inner Clock, Color Trap, Crowd Scan and Rule Shift. These games ask for quick, well-timed responses and for holding back at the right moment, so a tired day can show up in how they feel.",
+          "If a session feels unusually sloppy, the cause may be your state rather than your skill. Playing when rested and keeping the session short is a calm way to make practice more comparable from day to day. Noetrik's adaptive difficulty aims to keep play challenging but manageable, and Rest Stones and Bio-Context tags are there so you can note how you felt. Noetrik is Coming Soon to the App Store and Google Play.",
+        ],
+      },
+      {
+        h: "A simple routine for low-energy days",
+        p: [
+          "On a day after poor sleep, choose one short round of a single game instead of a long block. Stop when mistakes start to feel careless. Note your state with a Bio-Context tag so a weak session is not read as a lasting trend.",
+          "This is a habit suggestion for recreational practice. It is not a way to offset sleep loss, and it does not replace sleep.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Does playing Noetrik fix the effects of poor sleep on reaction time?",
+        a: "No. Noetrik is educational and recreational puzzle practice. It makes no medical claims, and it cannot replace sleep. The research discussed here only suggests that reaction speed varies with sleep, which is why short, rested sessions are a sensible choice.",
+      },
+      {
+        q: "Which Noetrik games are most affected by tiredness?",
+        a: "Reaction-style games in the Focus & Impulse domain, such as Impulse Brake and Rhythm Gate, are likely to make a tired day noticeable. This is a practical observation, not a finding from the two papers cited.",
+      },
+      {
+        q: "Is Noetrik available to download now?",
+        a: "Not yet. Noetrik is Coming Soon to the App Store and Google Play.",
+      },
+    ],
+  },
+  {
     slug: "mental-rotation-practice-lasting-spatial-gains",
     title: "Does Mental Rotation Practice Last? What a 90-Day Follow-Up Study Found",
     description: "A 2025 npj Science of Learning study found mental rotation practice improved accuracy and speed, with benefits lasting up to 90 days. Here is how to read it.",
