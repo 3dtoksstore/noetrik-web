@@ -61,8 +61,7 @@ ARTICLES = [
                 '<ul>'
                 '<li>Test cognitivo quotidiano a 5 round tra Calcolo, Memoria, Logica, Visivo 3D e Attenzione.</li>'
                 '<li>Calibrazione rapida di 60 secondi e Rituale Quotidiano Guidato da 3 minuti.</li>'
-                '<li>Livelli <code>#1–#30</code> del percorso da 3.000 tappe più un gioco Pro ospite gratuito ogni settimana.</li>'
-                '<li>Cinque meccaniche Lab gratis per sempre: <a href="../../games.html?lang=it#calculate">Bilancia</a>, <a href="../../games.html?lang=it#memory">Griglia Scintilla</a>, <a href="../../games.html?lang=it#logic">Regola Intrusa</a>, <a href="../../games.html?lang=it#visual">Torre di Cubi</a> e <a href="../../games.html?lang=it#focus">Freno d’Impulso</a>.</li>'
+                '<li>Livelli <code>#1–#20</code> del percorso da 3.000 tappe più 1 gioco gratuito a rotazione giornaliera nel Lab.</li>'
                 '</ul>',
             ),
             (
@@ -180,7 +179,7 @@ ARTICLES = [
         ],
         'faqs': [
             ('Tutti i 40 giochi hanno la dimostrazione animata del Coach?', 'Sì. Ogni meccanica include una guida vettoriale su misura in 3 passaggi nei tutorial e nei suggerimenti.'),
-            ('Posso provare gratis i nuovi giochi v1.1?', 'Sì. Oltre al test giornaliero, ogni settimana un gioco Pro si sblocca gratuitamente come ospite nel Lab.'),
+            ('Posso provare gratis i nuovi giochi v1.1?', 'Sì. Oltre al test giornaliero e ai livelli #1–#20, ogni giorno un gioco a rotazione si sblocca gratuitamente nel Lab.'),
         ],
     },
     {
@@ -207,7 +206,7 @@ ARTICLES = [
         ],
         'faqs': [
             ('Quanto dura esattamente il Rituale Quotidiano Guidato?', 'Tre round mirati da 50 secondi in domini complementari: poco meno di 3 minuti dall’inizio al riepilogo.'),
-            ('Noetrik invia notifiche push da server esterni?', 'No. I promemoria facoltativi vengono pianificati localmente sul tuo telefono senza raccogliere token remoti.'),
+            ('Noetrik invia notifiche push da server esterni?', 'No. I promemoria giornalieri sono pianificati localmente sul tuo dispositivo senza server remoti. Un token push anonimo viene salvato solo se usi gli inviti Sfida Live Amici/Famiglia concedendo il permesso di sistema, e puoi eliminarlo in qualsiasi momento da Elimina dati cloud.'),
         ],
     },
 ]

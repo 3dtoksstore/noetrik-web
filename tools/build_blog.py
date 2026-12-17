@@ -266,8 +266,8 @@ BASE_ARTICLES = [
                 '<ul>'
                 '<li>Daily 5-round cognitive test rotating across Calculate, Memory, Logic, Visual &amp; 3D, and Focus.</li>'
                 '<li>60-second Quick Calibration rounds and a 3-Minute Guided Daily Ritual.</li>'
-                '<li>Stages <code>#1–#30</code> of the 3,000-stage Monument Journey plus one rotating Weekly Free Guest game.</li>'
-                '<li>Five core Lab games free forever: <a href="../games.html#calculate">Scale Balance</a>, <a href="../games.html#memory">Spark Grid</a>, <a href="../games.html#logic">Odd Rule</a>, <a href="../games.html#visual">Cube Stack</a>, and <a href="../games.html#focus">Impulse Brake</a>.</li>'
+                '<li>Stages <code>#1–#20</code> of the 3,000-stage Monument Journey plus 1 daily rotating free Lab game.</li>'
+                '<li>All 40 games across Calculate, Memory, Logic, Visual &amp; 3D, and Focus are playable on rotation in the daily spotlight or unlocked in full with Pro.</li>'
                 '</ul>'
             ),
             (
@@ -287,7 +287,7 @@ BASE_ARTICLES = [
                 '<div class="compare-table-wrap"><table class="compare-table">'
                 '<thead><tr><th>Uygulama</th><th>Reklam</th><th>Zorunlu Üyelik</th><th>Ücretsiz Alan</th><th>Şeffaf Planlar (TR)</th></tr></thead>'
                 '<tbody>'
-                '<tr><td>Noetrik (40 Oyun)</td><td>Tamamen sıfır reklam</td><td>Yok (yerel + NOETRIK1)</td><td>Günlük 5’li test, ilk 30 bölüm, 5 Lab oyunu</td><td>99 TL/ay · 699 TL/yıl · 1.099 TL Aile · 1.299 TL Ömür Boyu</td></tr>'
+                '<tr><td>Noetrik (40 Oyun)</td><td>Tamamen sıfır reklam</td><td>Yok (yerel + NOETRIK1)</td><td>Günlük 5’li test, ilk 20 bölüm, günlük 1 ücretsiz Lab oyunu</td><td>99 TL/ay · 699 TL/yıl · 1.099 TL Aile · 1.299 TL Ömür Boyu</td></tr>'
                 '<tr><td>Lumosity</td><td>Kısıtlı deneme</td><td>Evet (e-posta şart)</td><td>Günde 3 dönen oyun</td><td>Yüksek yıllık &amp; aile kademeleri</td></tr>'
                 '<tr><td>Elevate</td><td>Yoğun abonelik ekranı</td><td>Evet (uzun anket)</td><td>Sınırlı günlük pratik</td><td>Yıllık odaklı, yüksek tek seferlik bedeller</td></tr>'
                 '<tr><td>Peak</td><td>Ücretsizde reklam var</td><td>Evet</td><td>Reklamlı temel modlar</td><td>Standart abonelik paketleri</td></tr>'
@@ -299,8 +299,8 @@ BASE_ARTICLES = [
                 '<p>Birçok uygulama 3 gün sonra tüm kapıları kapatırken Noetrik, günlük alışkanlık kurmaya yetecek çekirdeği kalıcı olarak ücretsiz tutar:</p>'
                 '<ul>'
                 '<li>Her gün 5 bilişsel alanı tarayan Günlük Test ve 60 saniyelik Hızlı Kalibrasyon.</li>'
-                '<li>3.000 bölümlük Anıt Yolculuğu’nun ilk 30 bölümü ve her hafta ücretsiz açılan 1 misafir oyun.</li>'
-                '<li><a href="../../games.html?lang=tr">40 oyunluk katalog</a> içindeki 5 ana Lab oyunu: Denge Terazisi, Kıvılcım Izgarası, Kural Bozan, Küp Mimarisi ve Dürtü Freni.</li>'
+                '<li>3.000 bölümlük Anıt Yolculuğu’nun ilk 20 bölümü ve her gün dönüşümlü açılan 1 ücretsiz Lab oyunu.</li>'
+                '<li><a href="../../games.html?lang=tr">40 oyunluk katalog</a> içindeki tüm mekanikler günlük Lab rotasyonunda ücretsiz denenebilir veya Pro ile sınırsız açılır.</li>'
                 '</ul>'
             ),
             (
@@ -520,11 +520,11 @@ BASE_ARTICLES = [
         ],
         'en_faqs': [
             ('Do all 40 games have an Animated Coach demonstration?', 'Yes. All 40 games across every category include a tailored 3-step Animated Coach loop across tutorials and stage tips.'),
-            ('Are the v1.1 games playable for free?', 'Every week a rotating Weekly Guest game unlocks free inside Brain Lab alongside the 5 core forever-free games and daily tests.'),
+            ('Are the v1.1 games playable for free?', 'Every day a rotating free Lab game unlocks inside Brain Lab alongside Stages #1–#20, Daily Tests, and Quick Calibrations.'),
         ],
         'tr_faqs': [
             ('40 oyunun tamamında Animasyonlu Koç var mı?', 'Evet. Tüm 40 mekanik, ilk öğretici katmanda ve tur sonu koç kartlarında 3 adımlı canlı çözüm animasyonuna sahiptir.'),
-            ('v1.1 oyunlarını ücretsiz deneyebilir miyim?', 'Evet. Günlük Test turlarına ek olarak Beyin Lab’da her hafta 1 Pro oyun misafir olarak ücretsiz açılır.'),
+            ('v1.1 oyunlarını ücretsiz deneyebilir miyim?', 'Evet. Günlük Test turlarına ek olarak her gün Beyin Lab’da 1 oyun ve Anıt Yolculuğu’nun ilk 20 bölümü ücretsizdir.'),
         ],
     },
     {
@@ -572,11 +572,11 @@ BASE_ARTICLES = [
         ],
         'en_faqs': [
             ('How long is Noetrik’s Guided Daily Ritual?', 'Three focused 50-second rounds across complementary cognitive domains—just under 3 minutes from start to monument summary.'),
-            ('Does Noetrik send nagging push notifications from a remote server?', 'No. Optional reminders are scheduled locally on your device at your chosen hour without any remote push token.'),
+            ('Does Noetrik send nagging push notifications from a remote server?', 'No. Daily ritual reminders are scheduled locally on your device without a remote push server. An anonymous push token is stored only if you choose optional Friend/Family Live Duel invites and grant OS notification permission, and you can erase it anytime via Delete Cloud Data.'),
         ],
         'tr_faqs': [
             ('Günlük rehberli ritüel toplam ne kadar sürer?', 'Farklı alanlardan seçilmiş 50’şer saniyelik 3 turdan oluşur; başlangıçtan özet kartına yaklaşık 3 dakika sürer.'),
-            ('Bildirimler uzak bir sunucudan mı gönderilir?', 'Hayır. İsteğe bağlı hatırlatıcılar uzak sunucu veya push token olmadan yalnızca cihazınızda yerel olarak planlanır.'),
+            ('Bildirimler uzak bir sunucudan mı gönderilir?', 'Hayır. Günlük ritüel hatırlatıcıları uzak bir sunucu olmadan yalnızca cihazınızda yerel olarak planlanır. Yalnızca isteğe bağlı Arkadaş/Aile Canlı Düello davetlerini kullanıp işletim sistemi izni verirsen anonim bir push token saklanır; bunu Bulut Verilerini Sil üzerinden dilediğin an silebilirsin.'),
         ],
     },
 ]
@@ -1442,11 +1442,11 @@ def write_llms_full_txt(articles_by_lang: dict, pulse_data: dict, kokpit_posts: 
         '# Noetrik — Complete Knowledge Document (llms-full.txt)',
         '',
         '> Single-file comprehensive reference for AI search engines and assistants. '
-        'Summarizes Noetrik (`com.noetrik.app`, `v1.1.0`, https://noetrik.com/), transparent global USD pricing, '
+        'Summarizes Noetrik (`com.noetrik.app`, `v1.1.7`, https://noetrik.com/), transparent global USD pricing, '
         'all 40 handcrafted cognitive games, peer-reviewed Research Pulse citations, and full English guide digests.',
         '',
         '## Entity & Availability Status',
-        '- **Product Name:** Noetrik (`com.noetrik.app`, `v1.1.0`)',
+        '- **Product Name:** Noetrik (`com.noetrik.app`, `v1.1.7`)',
         '- **Primary Website:** https://noetrik.com/',
         '- **Source / Public Repo:** https://github.com/3dtoksstore/noetrik-web',
         '- **Store Status:** Coming Soon on Apple App Store (iOS) and Google Play (Android) — final release review.',
@@ -1574,6 +1574,7 @@ def write_rss_feed(articles_by_lang: dict, pulse_data: dict, kokpit_posts: list)
 def write_sitemap(articles_by_lang: dict, kokpit_posts: list) -> None:
     core_entries = [
         ('https://noetrik.com/', '1.0'),
+        ('https://noetrik.com/download.html', '0.95'),
         ('https://noetrik.com/games.html', '0.9'),
         ('https://noetrik.com/science.html', '0.8'),
         ('https://noetrik.com/support.html', '0.7'),

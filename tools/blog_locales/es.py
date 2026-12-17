@@ -61,8 +61,7 @@ ARTICLES = [
                 '<ul>'
                 '<li>Prueba diaria de 5 rondas entre Cálculo, Memoria, Lógica, Visual 3D y Enfoque.</li>'
                 '<li>Calibración rápida de 60 segundos y el Ritual Diario Guiado de 3 minutos.</li>'
-                '<li>Niveles <code>#1–#30</code> del recorrido de 3.000 etapas más un juego invitado semanal gratuito.</li>'
-                '<li>Cinco juegos centrales gratuitos siempre en Laboratorio: <a href="../../games.html?lang=es#calculate">Balanza</a>, <a href="../../games.html?lang=es#memory">Cuadrícula Chispa</a>, <a href="../../games.html?lang=es#logic">Regla Rota</a>, <a href="../../games.html?lang=es#visual">Torre de Cubos</a> y <a href="../../games.html?lang=es#focus">Freno de Impulso</a>.</li>'
+                '<li>Niveles <code>#1–#20</code> del recorrido de 3.000 etapas más 1 juego gratuito rotativo cada día en el Laboratorio.</li>'
                 '</ul>',
             ),
             (
@@ -180,7 +179,7 @@ ARTICLES = [
         ],
         'faqs': [
             ('¿Todos los 40 juegos incluyen demostración animada del Coach?', 'Sí. Cada mecánica cuenta con su propia animación paso a paso de 3 claves en tutoriales y tarjetas de ayuda.'),
-            ('¿Se pueden probar gratis las novedades v1.1?', 'Sí. Además de las pruebas diarias, cada semana se desbloquea un juego Pro invitado gratis dentro de Lab.'),
+            ('¿Se pueden probar gratis las novedades v1.1?', 'Sí. Además de las pruebas diarias, cada día se desbloquea 1 juego rotativo gratis dentro del Laboratorio junto con los niveles #1–#20.'),
         ],
     },
     {
@@ -207,7 +206,7 @@ ARTICLES = [
         ],
         'faqs': [
             ('¿Cuánto dura exactamente el Ritual Diario Guiado?', 'Consta de tres rondas de 50 segundos en áreas complementarias: apenas 3 minutos de principio a resumen.'),
-            ('¿Envía Noetrik notificaciones push desde servidores remotos?', 'No. Los recordatorios opcionales se programan de forma local en tu teléfono sin tokens externos.'),
+            ('¿Envía Noetrik notificaciones push desde servidores remotos?', 'No. Los recordatorios diarios se programan de forma local en tu dispositivo sin servidor remoto. Solo si activas invitaciones de Duelo en Vivo de Amigos o Familia y das permiso del sistema, guardamos un token push anónimo que puedes borrar cuando quieras desde Borrar datos en la nube.'),
         ],
     },
 ]

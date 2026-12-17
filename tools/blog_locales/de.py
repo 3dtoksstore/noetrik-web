@@ -61,8 +61,7 @@ ARTICLES = [
                 '<ul>'
                 '<li>Täglicher 5-Runden-Test über Rechnen, Gedächtnis, Logik, 3D-Raum und Impulskontrolle.</li>'
                 '<li>60-Sekunden-Schnellkalibrierung und das geführte 3-Minuten-Tagesritual.</li>'
-                '<li>Stufen <code>#1–#30</code> der 3.000-Stufen-Reise sowie jede Woche ein wechselndes Gratis-Gastspiel.</li>'
-                '<li>Fünf Basis-Spiele dauerhaft im Brain Lab: <a href="../../games.html?lang=de#calculate">Gewichtswaage</a>, <a href="../../games.html?lang=de#memory">Funken-Raster</a>, <a href="../../games.html?lang=de#logic">Ausreißer-Regel</a>, <a href="../../games.html?lang=de#visual">Würfel-Turm</a> und <a href="../../games.html?lang=de#focus">Impuls-Bremse</a>.</li>'
+                '<li>Stufen <code>#1–#20</code> der 3.000-Stufen-Reise sowie 1 täglich wechselndes Gratis-Lab-Spiel.</li>'
                 '</ul>',
             ),
             (
@@ -180,7 +179,7 @@ ARTICLES = [
         ],
         'faqs': [
             ('Haben alle 40 Spiele eine animierte Coach-Vorschau?', 'Ja. Jedes der 40 Spiele besitzt eine individuell gestaltete 3-Schritte-Vektoranimation für Einstieg und Tipps.'),
-            ('Lassen sich die v1.1-Spiele kostenlos testen?', 'Ja. Neben dem täglichen 5-Runden-Test wird jede Woche ein Pro-Spiel im Brain Lab als freies Gastspiel geöffnet.'),
+            ('Lassen sich die v1.1-Spiele kostenlos testen?', 'Ja. Neben dem täglichen 5-Runden-Test wird jeden Tag ein Spiel im Brain Lab als Gratis-Rotation geöffnet und Stufen #1–#20 sind frei.'),
         ],
     },
     {
@@ -207,7 +206,7 @@ ARTICLES = [
         ],
         'faqs': [
             ('Wie lange dauert das geführte Tagesritual genau?', 'Drei fokussierte 50-Sekunden-Runden aus sich ergänzenden Bereichen — insgesamt knapp 3 Minuten bis zur Tagesübersicht.'),
-            ('Sendet Noetrik Push-Benachrichtigungen von externen Servern?', 'Nein. Optionale Erinnerungen werden lokal auf deinem Gerät zu deiner gewählten Uhrzeit geplant, ohne Push-Token.'),
+            ('Sendet Noetrik Push-Benachrichtigungen von externen Servern?', 'Nein. Tägliche Erinnerungen werden rein lokal auf deinem Gerät geplant. Ein anonymer Push-Token wird nur gespeichert, wenn du optionale Live-Duell-Einladungen mit Freunden oder Familie nutzt und die Systemfreigabe erteilst – jederzeit löschbar über Cloud-Daten löschen.'),
         ],
     },
 ]

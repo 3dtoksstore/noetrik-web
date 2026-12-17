@@ -61,8 +61,7 @@ ARTICLES = [
                 '<ul>'
                 '<li>Teste diário de 5 rodadas cobrindo Cálculo, Memória, Lógica, Espacial 3D e Foco.</li>'
                 '<li>Calibração rápida de 60 segundos e Ritual Diário Guiado de 3 minutos.</li>'
-                '<li>Fases <code>#1–#30</code> da jornada de 3.000 estágios mais um jogo Pro convidado liberado por semana.</li>'
-                '<li>Cinco jogos centrais grátis para sempre no Lab: <a href="../../games.html?lang=pt#calculate">Balança</a>, <a href="../../games.html?lang=pt#memory">Grade Faísca</a>, <a href="../../games.html?lang=pt#logic">Regra Intrusa</a>, <a href="../../games.html?lang=pt#visual">Torre de Cubos</a> e <a href="../../games.html?lang=pt#focus">Freio de Impulso</a>.</li>'
+                '<li>Fases <code>#1–#20</code> da jornada de 3.000 estágios mais 1 jogo gratuito em rotação diária no Lab.</li>'
                 '</ul>',
             ),
             (
@@ -180,7 +179,7 @@ ARTICLES = [
         ],
         'faqs': [
             ('Todos os 40 jogos têm demonstração animada do Coach?', 'Sim. Cada um dos 40 jogos inclui uma sequência vetorial própria em 3 passos para guiar sem excesso de texto.'),
-            ('Posso experimentar os jogos v1.1 gratuitamente?', 'Sim. Além dos testes diários, toda semana um jogo Pro é liberado grátis como convidado no Lab.'),
+            ('Posso experimentar os jogos v1.1 gratuitamente?', 'Sim. Além dos testes diários e das fases #1–#20, todo dia 1 jogo diferente fica livre na rotação do Lab.'),
         ],
     },
     {
@@ -207,7 +206,7 @@ ARTICLES = [
         ],
         'faqs': [
             ('Quanto tempo dura exatamente o Ritual Diário Guiado?', 'Três rodadas focadas de 50 segundos em domínios complementares — pouco menos de 3 minutos até o resumo.'),
-            ('O Noetrik envia notificações push de servidores remotos?', 'Não. Lembretes opcionais são agendados apenas localmente no celular, sem envio de tokens externos.'),
+            ('O Noetrik envia notificações push de servidores remotos?', 'Não. Os lembretes diários são agendados apenas localmente no dispositivo, sem servidor remoto. Um token push anônimo só é salvo se você usar convites de Duelo ao Vivo com Amigos/Família e conceder permissão no sistema — removível a qualquer momento em Apagar dados na nuvem.'),
         ],
     },
 ]

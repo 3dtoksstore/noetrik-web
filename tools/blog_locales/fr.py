@@ -61,8 +61,7 @@ ARTICLES = [
                 '<ul>'
                 '<li>Test cognitif quotidien en 5 manches à travers Calcul, Mémoire, Logique, Visuel 3D et Attention.</li>'
                 '<li>Calibration rapide de 60 secondes et Rituel Quotidien Guidé de 3 minutes.</li>'
-                '<li>Étapes <code>#1–#30</code> du parcours Monument de 3 000 étapes plus un jeu invité gratuit chaque semaine.</li>'
-                '<li>Cinq mécaniques Lab gratuites pour toujours : <a href="../../games.html?lang=fr#calculate">Balance</a>, <a href="../../games.html?lang=fr#memory">Grille Étincelle</a>, <a href="../../games.html?lang=fr#logic">Règle Intruse</a>, <a href="../../games.html?lang=fr#visual">Empilement 3D</a> et <a href="../../games.html?lang=fr#focus">Frein d’Impulsion</a>.</li>'
+                '<li>Étapes <code>#1–#20</code> du parcours Monument de 3 000 étapes plus 1 jeu Lab gratuit en rotation quotidienne.</li>'
                 '</ul>',
             ),
             (
@@ -180,7 +179,7 @@ ARTICLES = [
         ],
         'faqs': [
             ('Les 40 jeux ont-ils tous un Coach Animé ?', 'Oui. Chacun des 40 jeux dispose d’une séquence vectorielle dédiée en 3 étapes dans les tutoriels et fiches d’aide.'),
-            ('Peut-on essayer gratuitement les jeux v1.1 ?', 'Oui. En plus des tests quotidiens, un jeu Pro différent est offert chaque semaine comme invité dans Brain Lab.'),
+            ('Peut-on essayer gratuitement les jeux v1.1 ?', 'Oui. En plus des tests quotidiens et des étapes #1–#20, 1 jeu différent est offert chaque jour en rotation dans Brain Lab.'),
         ],
     },
     {
@@ -207,7 +206,7 @@ ARTICLES = [
         ],
         'faqs': [
             ('Combien de temps dure exactement le Rituel Quotidien Guidé ?', 'Trois manches ciblées de 50 secondes dans des domaines complémentaires — un peu moins de 3 minutes au total.'),
-            ('Noetrik envoie-t-il des notifications push depuis un serveur distant ?', 'Non. Les rappels optionnels sont planifiés localement sur votre téléphone sans aucun jeton push distant.'),
+            ('Noetrik envoie-t-il des notifications push depuis un serveur distant ?', 'Non. Les rappels quotidiens sont planifiés localement sur votre appareil sans serveur distant. Un jeton push anonyme n’est enregistré que si vous utilisez les invitations Duel en Direct Amis/Famille avec autorisation système, et vous pouvez l’effacer à tout moment via Supprimer les données cloud.'),
         ],
     },
 ]

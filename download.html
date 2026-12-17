@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6842422548" />
+  <title>Noetrik — Download for iOS &amp; Android</title>
+  <meta name="description" content="Download Noetrik: 40 handcrafted cognitive games across 3,000 stages with zero ads and zero mandatory accounts." />
+  <link rel="canonical" href="https://noetrik.com/download.html" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-512.png" />
+  <meta property="og:title" content="Noetrik — Calm Cognitive Training" />
+  <meta property="og:description" content="40 cognitive games, 3,000 stages, zero ads, and zero mandatory accounts on iOS and Android." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://noetrik.com/download.html" />
+  <meta property="og:image" content="https://noetrik.com/assets/icon-512.png" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F2ECE0;
+      --card: #F8F4EA;
+      --card-border: rgba(47, 53, 75, 0.12);
+      --ink: #2F354B;
+      --muted: #7B756A;
+      --terracotta: #DC7657;
+      --terracotta-dark: #B3573B;
+      --sage: #658872;
+      --recessed: #E6DEC9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #F9F6EE 0%, var(--bg) 72%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 44px rgba(158, 146, 123, 0.22);
+      text-align: center;
+    }
+    .logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(47, 53, 75, 0.14);
+      margin-bottom: 14px;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--recessed);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .status {
+      margin: 0 0 18px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(101, 136, 114, 0.12);
+      color: var(--sage);
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn-primary {
+      background: var(--terracotta);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(220, 118, 87, 0.28);
+    }
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid var(--card-border);
+    }
+    .footer-link {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="./assets/icon-192.png" alt="Noetrik" class="logo" width="72" height="72" />
+    <div id="eyebrow" class="eyebrow">iOS &amp; Android · Zero Ads</div>
+    <h1 id="headline">Download Noetrik</h1>
+    <p id="subtitle" class="subtitle">
+      40 cognitive games, 3,000 stages, and a calm 3-minute daily ritual — no ads, no forced sign-up.
+    </p>
+    <p id="status" class="status" role="status"></p>
+    <div class="actions">
+      <a id="ios-btn" class="btn btn-primary" href="https://apps.apple.com/app/id6842422548" rel="noopener">
+        App Store (iPhone &amp; iPad)
+      </a>
+      <a id="android-btn" class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.noetrik.app" rel="noopener">
+        Google Play (Android)
+      </a>
+    </div>
+    <a id="home-link" class="footer-link" href="https://noetrik.com/">Explore noetrik.com →</a>
+  </main>
+
+  <script>
+    (function () {
+      var BASE_IOS = 'https://apps.apple.com/app/id6842422548';
+      var BASE_ANDROID = 'https://play.google.com/store/apps/details?id=com.noetrik.app';
+
+      function cleanTag(raw) {
+        if (!raw) return '';
+        return String(raw).trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48);
+      }
+
+      var params = new URLSearchParams(window.location.search || '');
+      var src = cleanTag(params.get('src'));
+      var utmSource = cleanTag(params.get('utm_source')) || src;
+      var utmMedium = cleanTag(params.get('utm_medium'));
+      var utmCampaign = cleanTag(params.get('utm_campaign'));
+
+      var iosUrl = BASE_IOS;
+      var ct = utmCampaign || utmSource;
+      if (ct) {
+        iosUrl += '?mt=8&ct=' + encodeURIComponent(ct);
+      }
+
+      var androidUrl = BASE_ANDROID;
+      var refParts = [];
+      if (utmSource) refParts.push('utm_source=' + encodeURIComponent(utmSource));
+      if (utmMedium) refParts.push('utm_medium=' + encodeURIComponent(utmMedium));
+      if (utmCampaign) refParts.push('utm_campaign=' + encodeURIComponent(utmCampaign));
+      if (refParts.length > 0) {
+        androidUrl += '&referrer=' + encodeURIComponent(refParts.join('&'));
+      }
+
+      var iosBtn = document.getElementById('ios-btn');
+      var androidBtn = document.getElementById('android-btn');
+      iosBtn.href = iosUrl;
+      androidBtn.href = androidUrl;
+
+      var lang = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      var isTr = lang.indexOf('tr') === 0;
+      if (isTr) {
+        document.documentElement.lang = 'tr';
+        document.getElementById('eyebrow').textContent = 'iOS & Android · Sıfır Reklam';
+        document.getElementById('headline').textContent = 'Noetrik’i İndir';
+        document.getElementById('subtitle').textContent =
+          '40 bilişsel oyun, 3.000 bölüm ve günde 3 dakikalık sakin odak rutini — reklamsız, üyeliksiz.';
+        iosBtn.textContent = 'App Store (iPhone & iPad)';
+        androidBtn.textContent = 'Google Play (Android)';
+        document.getElementById('home-link').textContent = 'noetrik.com sitesini incele →';
+      }
+
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
+      var statusEl = document.getElementById('status');
+
+      if (isIOS) {
+        statusEl.style.display = 'block';
+        statusEl.textContent = isTr ? 'App Store’a yönlendiriliyorsun...' : 'Opening the App Store...';
+        window.setTimeout(function () { window.location.replace(iosUrl); }, 300);
+      } else if (isAndroid) {
+        statusEl.style.display = 'block';
+        statusEl.textContent = isTr ? 'Google Play’e yönlendiriliyorsun...' : 'Opening Google Play...';
+        window.setTimeout(function () { window.location.replace(androidUrl); }, 300);
+      }
+    })();
+  </script>
+</body>
+</html>
