@@ -22,6 +22,58 @@ export interface KokpitPost {
 // Anchored array for tok.kokpit git_file target (new posts prepend right after this line)
 export const NOETRIK_POSTS: KokpitPost[] = [
   {
+    slug: "older-adults-fewer-go-no-go-errors-speed-accuracy",
+    title: "Why Older Adults Make Fewer Go/No-Go Errors: Speed vs. Accuracy",
+    description: "A 2025 Communications Medicine study found older adults made fewer Go/No-Go errors while responding more slowly. Here is what that means for calm, accurate play.",
+    date: "Aralık 2026",
+    keywords: ["Go/No-Go task", "speed-accuracy tradeoff", "commission errors", "response inhibition", "flanker task", "interference control", "cognitive control and age"],
+    intro: "A 2025 study in Communications Medicine, covering 75 young adults and 231 older adults, found that older adults responded more slowly and more cautiously, and made fewer commission errors, which are errors of pressing when you should not. The authors summarize it this way: results show improved response inhibition and interference control in older compared to young adults. The takeaway is that in inhibition tasks, a calmer pace can buy accuracy. This article explains that tradeoff in plain terms and how it connects to the Focus & Impulse practice in Noetrik, a puzzle app that is educational and recreational, not a medical tool.",
+    sections: [
+      {
+        h: "What the 2025 Communications Medicine study compared",
+        p: [
+          "The study compared 75 young adults with 231 older adults on tasks that tap cognitive control, including response inhibition (Go/No-Go style braking) and interference control (flanker style filtering). The published paper is available through PMC and Nature Communications Medicine.",
+          "One line from the PMC version frames the whole finding: not all cognitive control subcomponents declined with age. Older adults did not simply look worse across the board. On the inhibition and interference measures, the reported pattern favored them.",
+        ],
+      },
+      {
+        h: "Fewer commission errors, slower and more cautious responding",
+        p: [
+          "In a Go/No-Go task you respond quickly to most signals and must hold back on a rare No-Go signal. A commission error is a press that should not have happened. According to the study, older adults showed slower, more cautious responding together with fewer of these errors.",
+          "That is a classic speed-accuracy tradeoff. Responding more slowly gives more time to check the signal before acting, so fewer wrong presses slip through. The data describe a pattern of responding, not a verdict on anyone's ability, and this article does not go beyond what the study reports.",
+        ],
+      },
+      {
+        h: "A reminder that commission errors are not one thing",
+        p: [
+          "Commission errors can rise for very different reasons. A separate study in Addiction, available through PMC, reported that a smoking group showed significantly higher commission error rates than a control group (P < 0.001, medium effect, BF10 = 9.06).",
+          "The point of citing it here is context only. Error counts depend on the group, the task and the pacing, so a single number should be read carefully rather than as a simple score of self-control.",
+        ],
+      },
+      {
+        h: "What this means for Impulse Brake and Signal Filter",
+        p: [
+          "Noetrik's Focus & Impulse domain (Gs / ACC) includes Impulse Brake, Signal Filter, Split Focus, Inner Clock, Color Trap, Crowd Scan, Rhythm Gate and Rule Shift. Impulse Brake is built around holding back on cue, and Signal Filter around ignoring distracting information, so both reward the same calm pacing the study describes.",
+          "In practice, a useful habit is to take a half-beat longer before acting and watch how your errors change. Noetrik's adaptive ELO corridor of 78%–88% keeps stages challenging but achievable, and Rest Stones give you a natural place to pause. This is recreational puzzle practice, and it makes no claim about treating or preventing any condition.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Why do older adults make fewer Go/No-Go errors than young adults?",
+        a: "In the 2025 Communications Medicine study of 75 young and 231 older adults, older adults responded more slowly and cautiously and made fewer commission errors. A slower pace leaves more time to check the signal, which is a speed-accuracy tradeoff.",
+      },
+      {
+        q: "Does this mean cognitive control improves with age?",
+        a: "Not necessarily. The paper notes that not all cognitive control subcomponents declined with age, and it reports better response inhibition and interference control in the older group. It does not say every ability improves.",
+      },
+      {
+        q: "Does Noetrik treat or prevent cognitive decline?",
+        a: "No. Noetrik is educational and recreational puzzle practice. It does not diagnose, treat or prevent any medical condition, and it makes no promises about IQ.",
+      },
+    ],
+  },
+  {
     slug: "why-reaction-time-slows-when-you-sleep-too-little",
     title: "Why Your Reaction Time Slows When You Sleep Too Little",
     description: "Sleep loss is linked to attentional lapses and slower reaction time in recent research. Here is what that means for short, rested puzzle practice.",
