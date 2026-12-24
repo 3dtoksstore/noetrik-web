@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.noetrik.app",
+      "sha256_cert_fingerprints": [
+        "1D:88:6C:BA:59:6B:D2:3A:3B:DE:4A:D0:D3:E0:10:E9:CB:72:FF:DB:5D:C0:15:C2:8B:AD:DE:FE:49:21:90:6A",
+        "82:B5:C4:C2:90:01:C4:F5:8C:17:26:94:C9:52:8D:39:7B:CF:76:B1:1F:13:95:1E:B8:0E:C2:D7:C3:B3:7C:13",
+        "CB:B4:0D:83:83:BC:78:93:9B:DC:97:DA:2F:91:DF:C1:F3:74:90:35:85:A8:5B:F6:75:E8:4B:2B:6D:F8:6D:2E"
+      ]
+    }
+  }
+]
