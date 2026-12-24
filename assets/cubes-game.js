@@ -627,9 +627,23 @@
     }, 420);
   }
 
+  var METRICS_URL = 'https://api.noetrik.com/v1/metrics/event';
+  function sendMetric(eventName) {
+    try {
+      if (typeof fetch !== 'function') return;
+      fetch(METRICS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ event: eventName, platform: 'web' }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (_) {}
+  }
+
   function showResult() {
     state.finished = true;
     stopLoop();
+    sendMetric('first_game_completed');
     var sec = Math.max(0.1, Math.round((state.totalMs / 1000) * 10) / 10);
     state.finalSec = sec;
 
@@ -670,6 +684,7 @@
   }
 
   elShareBtn.addEventListener('click', function () {
+    sendMetric('link_created');
     var url = buildShareUrl();
     var from = cleanName(elNameInput.value);
     var text = COPY.shareMsg(state.score, state.finalSec, from);
@@ -703,6 +718,9 @@
   });
 
   var ch = parseChallenge();
+  if (ch.seed) {
+    sendMetric('link_opened');
+  }
   var initialSeed = ch.seed || randomCode();
   startGame(initialSeed, ch.seed ? ch : null);
 })(typeof window !== 'undefined' ? window : globalThis);
