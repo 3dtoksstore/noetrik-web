@@ -253,7 +253,7 @@ BASE_ARTICLES = [
                 '<div class="compare-table-wrap"><table class="compare-table">'
                 '<thead><tr><th>App</th><th>Ads</th><th>Mandatory Account</th><th>Typical US Annual</th><th>Family / Lifetime</th></tr></thead>'
                 '<tbody>'
-                '<tr><td>Noetrik (40 Games)</td><td>Zero ads everywhere</td><td>No (local-first + NOETRIK1)</td><td>$39.99 / yr (7-day trial)</td><td>$59.99 Family (6 seats) · $69.99 Lifetime</td></tr>'
+                '<tr><td>Noetrik (40 Games)</td><td>Zero ads everywhere</td><td>No (local-first + NOETRIK1)</td><td>$19.99 / yr (7-day trial)</td><td>$34.99 Family (6 seats) · $39.99 Lifetime (until Mar 31, 2027)</td></tr>'
                 '<tr><td>Elevate</td><td>Promos / paywall prompts</td><td>Yes (onboarding funnel)</td><td>~$39.99 / yr</td><td>Promotional lifetime only</td></tr>'
                 '<tr><td>Lumosity</td><td>Limited free tier</td><td>Yes (email required)</td><td>~$59.99 / yr</td><td>~$99.95 Family (5 seats) · ~$299.95 Lifetime</td></tr>'
                 '<tr><td>Peak</td><td>Ad-supported free tier</td><td>Yes (email required)</td><td>~$34.99 / yr</td><td>Occasional promo offers</td></tr>'
@@ -287,7 +287,7 @@ BASE_ARTICLES = [
                 '<div class="compare-table-wrap"><table class="compare-table">'
                 '<thead><tr><th>Uygulama</th><th>Reklam</th><th>Zorunlu Üyelik</th><th>Ücretsiz Alan</th><th>Şeffaf Planlar (TR)</th></tr></thead>'
                 '<tbody>'
-                '<tr><td>Noetrik (40 Oyun)</td><td>Tamamen sıfır reklam</td><td>Yok (yerel + NOETRIK1)</td><td>Günlük 5’li test, ilk 20 bölüm, günlük 1 ücretsiz Lab oyunu</td><td>99 TL/ay · 699 TL/yıl · 1.099 TL Aile · 1.299 TL Ömür Boyu</td></tr>'
+                '<tr><td>Noetrik (40 Oyun)</td><td>Tamamen sıfır reklam</td><td>Yok (yerel + NOETRIK1)</td><td>Günlük 5’li test, ilk 20 bölüm, günlük 1 ücretsiz Lab oyunu</td><td>79,99 TL/ay · 349,99 TL/yıl · 599,99 TL Aile · 699,99 TL Ömür Boyu</td></tr>'
                 '<tr><td>Lumosity</td><td>Kısıtlı deneme</td><td>Evet (e-posta şart)</td><td>Günde 3 dönen oyun</td><td>Yüksek yıllık &amp; aile kademeleri</td></tr>'
                 '<tr><td>Elevate</td><td>Yoğun abonelik ekranı</td><td>Evet (uzun anket)</td><td>Sınırlı günlük pratik</td><td>Yıllık odaklı, yüksek tek seferlik bedeller</td></tr>'
                 '<tr><td>Peak</td><td>Ücretsizde reklam var</td><td>Evet</td><td>Reklamlı temel modlar</td><td>Standart abonelik paketleri</td></tr>'
@@ -1458,7 +1458,7 @@ def write_llms_full_txt(articles_by_lang: dict, pulse_data: dict, kokpit_posts: 
         '## Factual Comparison vs Popular Brain Training Apps (Global USD)',
         '| App | Ads | Mandatory Account | Typical US Annual | Family / Lifetime (USD) |',
         '| --- | --- | --- | --- | --- |',
-        '| Noetrik (40 Games) | Zero ads everywhere | No (local-first + NOETRIK1) | $39.99 / yr (7-day trial) | $59.99 / yr (6 seats) · $69.99 Lifetime |',
+        '| Noetrik (40 Games) | Zero ads everywhere | No (local-first + NOETRIK1) | $19.99 / yr (7-day trial) | $34.99 / yr (6 seats) · $39.99 Lifetime (until Mar 31, 2027) |',
         '| Elevate | Promos / paywall prompts | Yes | ~$39.99 / yr | Promotional only |',
         '| Lumosity | Limited free tier | Yes | ~$59.99 / yr | ~$99.95 Family (5 seats) · ~$299.95 Lifetime |',
         '| Peak | Ad-supported free tier | Yes | ~$34.99 / yr | Occasional promos |',

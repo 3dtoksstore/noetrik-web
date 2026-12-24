@@ -14,7 +14,7 @@
 ## Factual Comparison vs Popular Brain Training Apps (Global USD)
 | App | Ads | Mandatory Account | Typical US Annual | Family / Lifetime (USD) |
 | --- | --- | --- | --- | --- |
-| Noetrik (40 Games) | Zero ads everywhere | No (local-first + NOETRIK1) | $39.99 / yr (7-day trial) | $59.99 / yr (6 seats) · $69.99 Lifetime |
+| Noetrik (40 Games) | Zero ads everywhere | No (local-first + NOETRIK1) | $19.99 / yr (7-day trial) | $34.99 / yr (6 seats) · $39.99 Lifetime (until Mar 31, 2027) |
 | Elevate | Promos / paywall prompts | Yes | ~$39.99 / yr | Promotional only |
 | Lumosity | Limited free tier | Yes | ~$59.99 / yr | ~$99.95 Family (5 seats) · ~$299.95 Lifetime |
 | Peak | Ad-supported free tier | Yes | ~$34.99 / yr | Occasional promos |
@@ -87,7 +87,7 @@ Noetrik (com.noetrik.app) is engineered local-first. Your ELO calibration across
 #### Side-by-Side Comparison: Noetrik vs Popular Brain Apps
 Below is a factual overview of how major mobile brain-training apps compare on ads, required accounts, and transparent global pricing:
 App | Ads | Mandatory Account | Typical US Annual | Family / Lifetime |
-Noetrik (40 Games) | Zero ads everywhere | No (local-first + NOETRIK1) | $39.99 / yr (7-day trial) | $59.99 Family (6 seats) · $69.99 Lifetime |
+Noetrik (40 Games) | Zero ads everywhere | No (local-first + NOETRIK1) | $19.99 / yr (7-day trial) | $34.99 Family (6 seats) · $39.99 Lifetime (until Mar 31, 2027) |
 Elevate | Promos / paywall prompts | Yes (onboarding funnel) | ~$39.99 / yr | Promotional lifetime only |
 Lumosity | Limited free tier | Yes (email required) | ~$59.99 / yr | ~$99.95 Family (5 seats) · ~$299.95 Lifetime |
 Peak | Ad-supported free tier | Yes (email required) | ~$34.99 / yr | Occasional promo offers |
