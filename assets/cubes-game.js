@@ -640,10 +640,27 @@
     } catch (_) {}
   }
 
+  var FIRST_GAME_KEY = 'noetrik_first_game_sent';
+  var firstGameSentMem = false;
+  function sendFirstGameCompletedOnce() {
+    if (firstGameSentMem) return;
+    try {
+      if (typeof localStorage !== 'undefined' && localStorage.getItem(FIRST_GAME_KEY) === '1') {
+        firstGameSentMem = true;
+        return;
+      }
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(FIRST_GAME_KEY, '1');
+      }
+    } catch (_) {}
+    firstGameSentMem = true;
+    sendMetric('first_game_completed');
+  }
+
   function showResult() {
     state.finished = true;
     stopLoop();
-    sendMetric('first_game_completed');
+    sendFirstGameCompletedOnce();
     var sec = Math.max(0.1, Math.round((state.totalMs / 1000) * 10) / 10);
     state.finalSec = sec;
 
@@ -680,7 +697,8 @@
     params.set('t', state.finalSec.toFixed(1));
     var from = cleanName(elNameInput.value);
     if (from) params.set('from', from);
-    return 'https://noetrik.com/k/?' + params.toString();
+    var sharePath = IS_TR ? 'kup' : 'cubes';
+    return 'https://noetrik.com/' + sharePath + '/?' + params.toString();
   }
 
   elShareBtn.addEventListener('click', function () {
