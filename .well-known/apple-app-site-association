@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["P62JFFUZHL.com.noetrik.app"],
+        "components": [
+          { "/": "/d/*", "comment": "Noetrik live & async duel invites" },
+          { "/": "/k/*", "comment": "Noetrik cube challenge links" }
+        ]
+      }
+    ]
+  }
+}

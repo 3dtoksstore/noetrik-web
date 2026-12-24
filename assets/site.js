@@ -216,6 +216,10 @@
     for (const gLink of guideLinks) {
       gLink.setAttribute('href', lang === 'en' ? 'guide/' : 'guide/' + lang + '/');
     }
+    const heroPlayCta = document.getElementById('hero-play-cta');
+    if (heroPlayCta) {
+      heroPlayCta.setAttribute('href', lang === 'tr' ? './kup/' : './cubes/');
+    }
 
     if (langMenuEl) {
       langMenuEl.setAttribute('aria-label', meta.switchLabel);

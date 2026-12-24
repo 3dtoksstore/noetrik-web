@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How many cubes? — Noetrik</title>
+  <meta name="description" content="5 rounds, same 5 towers. Challenge a friend — no ads, no account." />
+  <link rel="canonical" href="https://noetrik.com/cubes/" />
+  <link rel="alternate" hreflang="en" href="https://noetrik.com/cubes/" />
+  <link rel="alternate" hreflang="tr" href="https://noetrik.com/kup/" />
+  <link rel="alternate" hreflang="x-default" href="https://noetrik.com/cubes/" />
+  <meta property="og:title" content="How many cubes? — Noetrik" />
+  <meta property="og:description" content="5 rounds, same 5 towers. Challenge a friend — no ads, no account." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://noetrik.com/cubes/" />
+  <meta property="og:image" content="https://noetrik.com/assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="../assets/icon-512.png" />
+  <link rel="stylesheet" href="../assets/cubes-game.css" />
+</head>
+<body>
+  <main class="app">
+    <div class="top-bar">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icon-192.png" alt="Noetrik" width="24" height="24" />
+        <span>NOETRIK</span>
+      </a>
+      <div class="meta-right">
+        <span id="round-badge" class="round-badge">1 / 5</span>
+        <span id="timer-badge" class="timer-badge">0.0 s</span>
+        <a class="lang-link" href="../kup/" lang="tr">TR</a>
+      </div>
+    </div>
+
+    <div id="challenge-strip" class="challenge-strip" hidden></div>
+
+    <section id="play-card" class="card" aria-live="polite">
+      <h1 id="prompt-title" class="prompt-title">How many cubes?</h1>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="cube-canvas" aria-label="Isometric ceramic cube tower"></canvas>
+        <div id="curtain" class="curtain" hidden>
+          <strong id="curtain-title">Time’s up</strong>
+          <span id="curtain-sub">How many cubes were there?</span>
+        </div>
+      </div>
+      <div id="choices" class="choices"></div>
+      <div id="reveal-note" class="reveal-note"></div>
+    </section>
+
+    <section id="result-card" class="card result-card" hidden>
+      <div id="result-outcome" class="result-outcome"></div>
+      <p id="result-score" class="result-score">0/5 · 0.0 s</p>
+      <p id="result-sub" class="result-sub"></p>
+
+      <input id="player-name" class="name-field" type="text" maxlength="18" autocomplete="given-name" />
+      <button id="share-btn" class="btn btn-primary" type="button">Send the same 5 towers to a friend</button>
+      <button id="replay-btn" class="btn btn-secondary" type="button">Play 5 new towers</button>
+      <div id="share-toast" class="share-toast" role="status"></div>
+
+      <div id="live-store-box" class="notify-box" hidden>
+        <p id="live-title" class="notify-title"></p>
+        <p id="live-desc" class="notify-desc"></p>
+        <div class="store-row">
+          <a id="live-ios" class="btn btn-primary" href="#" rel="noopener">App Store</a>
+          <a id="live-android" class="btn btn-secondary" href="#" rel="noopener" style="margin-top:0">Google Play</a>
+        </div>
+      </div>
+
+      <div id="notify-box" class="notify-box" hidden>
+        <p id="notify-title" class="notify-title"></p>
+        <p id="notify-desc" class="notify-desc"></p>
+        <input id="notify-email" class="name-field" type="email" autocomplete="email" />
+        <label class="consent-row">
+          <input id="notify-consent" type="checkbox" />
+          <span id="notify-consent-label"></span>
+        </label>
+        <button id="notify-btn" class="btn btn-secondary" type="button" disabled style="margin-top:0"></button>
+        <div id="notify-err" class="reveal-note bad" style="text-align:left;min-height:18px;margin-top:6px"></div>
+      </div>
+    </section>
+
+    <div class="footer-links">
+      <a href="../stroop-test/">Stroop Test</a>
+      <a href="../mental-rotation-test/">Mental Rotation</a>
+      <a href="../compare/">Compare Apps</a>
+      <a href="../index.html">noetrik.com</a>
+    </div>
+  </main>
+
+  <script src="../assets/cubes-game.js" data-lang="en"></script>
+</body>
+</html>

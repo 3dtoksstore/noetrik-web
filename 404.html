@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noetrik — Page Not Found</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
+  <link rel="stylesheet" href="/assets/cubes-game.css" />
+  <script>
+    (function () {
+      var path = window.location.pathname || '';
+      var search = window.location.search || '';
+      var dm = path.match(/^\/d\/([A-Za-z0-9_-]{3,24})\/?$/);
+      if (dm) {
+        window.location.replace('/d/?c=' + encodeURIComponent(dm[1]) + (search ? '&' + search.slice(1) : ''));
+        return;
+      }
+      var km = path.match(/^\/k\/([A-Za-z0-9_-]{3,24})\/?$/);
+      if (km) {
+        var isTr = /^tr/i.test(((navigator.languages && navigator.languages[0]) || navigator.language || ''));
+        var base = isTr ? '/kup/' : '/cubes/';
+        window.location.replace(base + '?s=' + encodeURIComponent(km[1]) + (search ? '&' + search.slice(1) : ''));
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main class="app">
+    <section class="card result-card">
+      <div class="result-outcome">404</div>
+      <h1 id="nf-title" class="prompt-title" style="font-size:1.5rem">Page not found</h1>
+      <p id="nf-sub" class="result-sub">That link moved or doesn’t exist. Try a quick 5-round cube challenge instead.</p>
+      <a id="nf-play" class="btn btn-primary" href="/cubes/">Play “How Many Cubes?” →</a>
+      <a id="nf-home" class="btn btn-secondary" href="/">Back to noetrik.com</a>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var isTr = /^tr/i.test(((navigator.languages && navigator.languages[0]) || navigator.language || ''));
+      if (isTr) {
+        document.documentElement.lang = 'tr';
+        document.getElementById('nf-title').textContent = 'Sayfa bulunamadı';
+        document.getElementById('nf-sub').textContent = 'Bu bağlantı taşınmış olabilir. Onun yerine 5 turluk “Kaç Küp?” mücadelesini dene.';
+        var play = document.getElementById('nf-play');
+        play.href = '/kup/';
+        play.textContent = '“Kaç Küp?” Oyna →';
+        document.getElementById('nf-home').textContent = 'noetrik.com ana sayfaya dön';
+      }
+    })();
+  </script>
+</body>
+</html>

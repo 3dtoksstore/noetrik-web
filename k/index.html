@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noetrik — Cube Challenge</title>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search || '');
+      var raw = params.get('s') || params.get('c') || '';
+      if (!raw) {
+        var m = window.location.pathname.match(/^\/k\/([A-Za-z0-9_-]{3,24})\/?$/);
+        if (m) raw = m[1];
+      }
+      var code = String(raw || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
+      var out = new URLSearchParams();
+      if (code) out.set('s', code);
+      ['sc', 't', 'from'].forEach(function (key) {
+        var val = params.get(key);
+        if (val !== null && val !== '') out.set(key, val);
+      });
+      var isTr = /^tr/i.test(((navigator.languages && navigator.languages[0]) || navigator.language || ''));
+      var dest = isTr ? '/kup/' : '/cubes/';
+      var qs = out.toString();
+      window.location.replace(dest + (qs ? '?' + qs : ''));
+    })();
+  </script>
+</head>
+<body style="font-family:-apple-system,sans-serif;text-align:center;padding:48px 16px;background:#F2ECE0;color:#2F354B">
+  <p>Redirecting to the cube challenge...</p>
+  <p><a href="../cubes/">Open “How Many Cubes?” →</a> · <a href="../kup/">“Kaç Küp?” (TR) →</a></p>
+</body>
+</html>

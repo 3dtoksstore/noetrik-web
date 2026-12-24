@@ -128,6 +128,7 @@ Key insight: Most mistakes in fast cognitive games are not failures of intellige
 #### Why Automatic Reading Hijacks Color Naming
 When you see the word BLUE printed in terracotta red ink, reading the word is near-automatic, whereas naming the ink color requires deliberate top-down inhibition. That latency gap is the classic Stroop interference effect.
 In Noetrik’s Color Trap, rounds alternate between ink-color prompts and word-meaning prompts, forcing your attention system to re-verify the rule header before committing a tap.
+Try it live: Play the 10-round Stroop Effect Test in your browser → (no ads, no account required).
 #### Go/No-Go Braking & Flanker Suppression
 Two other classic experimental paradigms anchor Noetrik’s Focus domain:
 - Impulse Brake (Go/No-Go): Builds a rapid rhythm across consecutive green GO tokens, then drops a red STOP trap that tests whether you can withhold a prepared motor tap.

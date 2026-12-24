@@ -6,6 +6,31 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://noetrik.com/kup/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://noetrik.com/cubes/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://noetrik.com/stroop-test/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://noetrik.com/mental-rotation-test/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://noetrik.com/compare/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://noetrik.com/download.html</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.95</priority>

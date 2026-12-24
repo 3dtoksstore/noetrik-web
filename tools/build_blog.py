@@ -392,7 +392,7 @@ BASE_ARTICLES = [
         'tag_tr': 'ODAK · Gs / ACC',
         'read_en': '5 min read',
         'read_tr': '5 dk okuma',
-        'en_title': 'The Stroop Effect, Flanker Filtering & Impulse Braking — Noetrik Journal',
+        'en_title': 'Stroop Effect Test: Play It in Your Browser & Science Guide — Noetrik',
         'tr_title': 'Stroop Etkisi, Dikkat Filtreleme ve Dürtü Freni — Noetrik Blog',
         'en_h1': 'The Stroop Effect, Flanker Filtering & Impulse Braking',
         'tr_h1': 'Stroop Etkisi, Çeldirici Filtreleme ve Dürtü Freni',
@@ -405,6 +405,7 @@ BASE_ARTICLES = [
                 'Why Automatic Reading Hijacks Color Naming',
                 '<p>When you see the word <strong>BLUE</strong> printed in terracotta red ink, reading the word is near-automatic, whereas naming the ink color requires deliberate top-down inhibition. That latency gap is the classic <strong>Stroop interference effect</strong>.</p>'
                 '<p>In Noetrik’s <a href="../games.html#focus">Color Trap</a>, rounds alternate between ink-color prompts and word-meaning prompts, forcing your attention system to re-verify the rule header before committing a tap.</p>'
+                '<p><strong>Try it live:</strong> <a href="https://noetrik.com/stroop-test/">Play the 10-round Stroop Effect Test in your browser →</a> (no ads, no account required).</p>'
             ),
             (
                 'Go/No-Go Braking & Flanker Suppression',
@@ -1574,6 +1575,11 @@ def write_rss_feed(articles_by_lang: dict, pulse_data: dict, kokpit_posts: list)
 def write_sitemap(articles_by_lang: dict, kokpit_posts: list) -> None:
     core_entries = [
         ('https://noetrik.com/', '1.0'),
+        ('https://noetrik.com/kup/', '0.95'),
+        ('https://noetrik.com/cubes/', '0.95'),
+        ('https://noetrik.com/stroop-test/', '0.9'),
+        ('https://noetrik.com/mental-rotation-test/', '0.9'),
+        ('https://noetrik.com/compare/', '0.85'),
         ('https://noetrik.com/download.html', '0.95'),
         ('https://noetrik.com/games.html', '0.9'),
         ('https://noetrik.com/science.html', '0.8'),

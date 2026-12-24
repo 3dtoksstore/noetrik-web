@@ -46,10 +46,10 @@
   --bg-elevated: #FFFDF9;
   --bg-recessed: #EAE3D6;
   --ink: #1F2432;
-  --muted: #586075;
+  --muted: #5C574D;
   --border: rgba(31, 36, 50, 0.11);
   --border-strong: rgba(31, 36, 50, 0.18);
-  --terracotta: #D66B4B;
+  --terracotta: #B3573B;
   --terracotta-soft: rgba(214, 107, 75, 0.13);
   --sage: #5E8B6E;
   --sage-soft: rgba(108, 152, 125, 0.15);
@@ -399,7 +399,7 @@ main {
 .btn-primary {
   background: var(--terracotta);
   color: #FFFFFF;
-  box-shadow: 0 12px 28px -12px rgba(214, 107, 75, 0.72);
+  box-shadow: 0 12px 28px -12px rgba(179, 87, 59, 0.58);
 }
 
 .btn-secondary {

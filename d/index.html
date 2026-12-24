@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6842422548" />
+  <title>Noetrik Duel Invite</title>
+  <meta name="description" content="Same puzzle. Two people. One winner. Open this duel invite in Noetrik." />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="../assets/icon-512.png" />
+  <link rel="stylesheet" href="../assets/cubes-game.css" />
+  <style>
+    .code-box {
+      margin: 14px 0 12px;
+      padding: 18px 14px;
+      border-radius: 18px;
+      background: var(--recessed);
+      border: 1.5px solid var(--border);
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: clamp(1.75rem, 8vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      user-select: all;
+    }
+    .note-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="top-bar">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icon-192.png" alt="Noetrik" width="24" height="24" />
+        <span>NOETRIK</span>
+      </a>
+    </div>
+
+    <section class="card result-card">
+      <div id="badge" class="result-outcome win">1v1 Duel Invite</div>
+      <h1 id="headline" class="prompt-title" style="font-size:1.4rem;margin-top:4px">Same puzzle. Two people. One winner.</h1>
+      <p id="sub" class="result-sub" style="margin-bottom:8px">Copy this code and open it in Noetrik.</p>
+
+      <div id="code-box" class="code-box">—</div>
+      <button id="copy-btn" class="btn btn-primary" type="button">Copy Code</button>
+      <div id="copy-toast" class="share-toast" role="status"></div>
+
+      <div id="live-stores" hidden>
+        <div class="store-row" style="margin-top:12px">
+          <a class="btn btn-secondary" style="margin-top:0" href="https://apps.apple.com/app/id6842422548" rel="noopener">App Store</a>
+          <a class="btn btn-secondary" style="margin-top:0" href="https://play.google.com/store/apps/details?id=com.noetrik.app" rel="noopener">Google Play</a>
+        </div>
+        <p id="hint" class="note-box">If the app didn’t open automatically, copy the code above and paste it into the Duel tab.</p>
+      </div>
+
+      <div id="prelaunch-box" hidden>
+        <a id="browser-play" class="btn btn-secondary" href="../cubes/">Play “How Many Cubes?” in Browser →</a>
+        <p id="prelaunch-note" class="note-box">App Store &amp; Google Play launch is coming soon. Play the 5-round browser challenge now — no ads, no account.</p>
+      </div>
+    </section>
+
+    <div class="footer-links">
+      <a href="../index.html">noetrik.com</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var LIVE_STORES = false;
+      var lang = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      var isTr = lang.indexOf('tr') === 0;
+
+      function sanitizeCode(raw) {
+        return String(raw || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
+      }
+
+      var params = new URLSearchParams(window.location.search || '');
+      var code = sanitizeCode(params.get('c') || params.get('code'));
+      if (!code) {
+        var m = window.location.pathname.match(/^\/d\/([A-Za-z0-9_-]{3,24})\/?$/);
+        if (m) code = sanitizeCode(m[1]);
+      }
+
+      var codeEl = document.getElementById('code-box');
+      var copyBtn = document.getElementById('copy-btn');
+      var toastEl = document.getElementById('copy-toast');
+      var liveEl = document.getElementById('live-stores');
+      var preEl = document.getElementById('prelaunch-box');
+
+      if (isTr) {
+        document.documentElement.lang = 'tr';
+        document.title = 'Noetrik Düello Daveti';
+        document.getElementById('badge').textContent = '1v1 Düello Daveti';
+        document.getElementById('headline').textContent = 'Aynı bulmaca, iki kişi, tek kazanan.';
+        document.getElementById('sub').textContent = code
+          ? 'Bu kodu kopyala ve Noetrik uygulamasında aç.'
+          : 'Geçerli bir düello kodu bulunamadı.';
+        copyBtn.textContent = 'Kodu Kopyala';
+        document.getElementById('hint').textContent =
+          'Uygulama otomatik açılmadıysa kodu kopyalayıp Düello sekmesine yapıştır.';
+        var bPlay = document.getElementById('browser-play');
+        bPlay.href = '../kup/';
+        bPlay.textContent = 'Tarayıcıda “Kaç Küp?” Oyna →';
+        document.getElementById('prelaunch-note').textContent =
+          'App Store ve Google Play sürümü çok yakında açılıyor. Beklerken tarayıcıda 5 turluk mücadeleyi oyna — reklamsız, üyeliksiz.';
+      } else if (!code) {
+        document.getElementById('sub').textContent = 'No valid duel code was provided in this link.';
+      }
+
+      if (code) {
+        codeEl.textContent = code;
+      } else {
+        copyBtn.disabled = true;
+      }
+
+      if (LIVE_STORES) {
+        liveEl.hidden = false;
+        preEl.hidden = true;
+      } else {
+        liveEl.hidden = true;
+        preEl.hidden = false;
+      }
+
+      copyBtn.addEventListener('click', function () {
+        if (!code) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function () {
+            toastEl.textContent = isTr ? 'Kod kopyalandı!' : 'Code copied!';
+          }).catch(function () {
+            toastEl.textContent = code;
+          });
+        } else {
+          toastEl.textContent = code;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

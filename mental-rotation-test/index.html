@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mental Rotation Test: Play It in Your Browser — Noetrik</title>
+  <meta name="description" content="Play a free 8-round 2D Mental Rotation Test in your browser. Spot the rotated shape vs its mirror image — no ads, no account." />
+  <link rel="canonical" href="https://noetrik.com/mental-rotation-test/" />
+  <meta property="og:title" content="Mental Rotation Test: Play It in Your Browser — Noetrik" />
+  <meta property="og:description" content="Which shape is a true rotation (not a mirror flip)? 8 rounds with reaction-time tracking." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://noetrik.com/mental-rotation-test/" />
+  <meta property="og:image" content="https://noetrik.com/assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="../assets/icon-512.png" />
+  <link rel="stylesheet" href="../assets/cubes-game.css" />
+  <style>
+    .target-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      margin-bottom: 14px;
+      border-radius: 18px;
+      background: #F4EFE4;
+      border: 1px solid rgba(47, 53, 75, 0.1);
+    }
+    .target-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .pair-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .shape-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 150px;
+      padding: 12px;
+      border-radius: 18px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .shape-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+    .shape-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .shape-btn.is-correct {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+    }
+    .shape-btn.is-wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .shape-btn span {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .info-note {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+      text-align: center;
+    }
+    .info-note a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .info-note a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="top-bar">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icon-192.png" alt="Noetrik" width="24" height="24" />
+        <span>NOETRIK</span>
+      </a>
+      <div class="meta-right">
+        <span id="round-badge" class="round-badge">1 / 8</span>
+        <span id="rt-badge" class="timer-badge">— ms</span>
+      </div>
+    </div>
+
+    <section id="play-card" class="card" aria-live="polite">
+      <h1 class="prompt-title">Which shape is a rotation (not a flip)?</h1>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill" style="transform:scaleX(0)"></div>
+      </div>
+
+      <div class="target-box">
+        <span class="target-label">Target</span>
+        <canvas id="target-canvas" width="140" height="140" aria-label="Target polyomino shape"></canvas>
+      </div>
+
+      <div class="pair-grid">
+        <button id="opt-a" class="shape-btn" type="button" aria-label="Option A">
+          <canvas id="canvas-a" width="128" height="128"></canvas>
+          <span>A</span>
+        </button>
+        <button id="opt-b" class="shape-btn" type="button" aria-label="Option B">
+          <canvas id="canvas-b" width="128" height="128"></canvas>
+          <span>B</span>
+        </button>
+      </div>
+
+      <div id="feedback" class="reveal-note"></div>
+    </section>
+
+    <section id="result-card" class="card result-card" hidden>
+      <div class="result-outcome win">8 rounds complete</div>
+      <p id="result-score" class="result-score">0/8</p>
+      <p id="result-sub" class="result-sub"></p>
+      <button id="replay-btn" class="btn btn-primary" type="button">Play Again</button>
+      <a class="btn btn-secondary" href="../cubes/">Try “How Many Cubes?” Challenge →</a>
+      <a class="btn btn-secondary" href="../compare/">Compare Brain Training Apps</a>
+    </section>
+
+    <p class="info-note">
+      Chiral 2D shapes rotated by 90°, 180°, or 270° vs their mirror reflection. No ads, no accounts.
+      Read our <a href="../blog/mental-rotation-practice-lasting-spatial-gains/">mental rotation research note</a>.
+    </p>
+
+    <div class="footer-links">
+      <a href="../cubes/">How Many Cubes?</a>
+      <a href="../stroop-test/">Stroop Test</a>
+      <a href="../compare/">Compare Apps</a>
+      <a href="../index.html">noetrik.com</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var TOTAL_ROUNDS = 8;
+
+      // Chiral polyominoes (none equals its own mirror under 2D rotation)
+      var SHAPES = [
+        { name: 'L4', cells: [[0,0],[0,1],[0,2],[1,2]], color: '#B3573B' },
+        { name: 'Z4', cells: [[0,0],[1,0],[1,1],[2,1]], color: '#2E6F4E' },
+        { name: 'F5', cells: [[1,0],[2,0],[0,1],[1,1],[1,2]], color: '#2F354B' },
+        { name: 'P5', cells: [[0,0],[1,0],[0,1],[1,1],[0,2]], color: '#A6631B' },
+        { name: 'L5', cells: [[0,0],[0,1],[0,2],[0,3],[1,3]], color: '#B3573B' },
+        { name: 'N5', cells: [[1,0],[0,1],[1,1],[0,2],[0,3]], color: '#2E6F4E' },
+        { name: 'Y5', cells: [[0,1],[1,0],[1,1],[1,2],[1,3]], color: '#2F354B' },
+        { name: 'Z5', cells: [[0,0],[1,0],[1,1],[1,2],[2,2]], color: '#A6631B' }
+      ];
+
+      function normalize(cells) {
+        var minX = Infinity, minY = Infinity;
+        for (var i = 0; i < cells.length; i++) {
+          if (cells[i][0] < minX) minX = cells[i][0];
+          if (cells[i][1] < minY) minY = cells[i][1];
+        }
+        return cells.map(function (c) { return [c[0] - minX, c[1] - minY]; });
+      }
+
+      function rotate90(cells) {
+        return normalize(cells.map(function (c) { return [-c[1], c[0]]; }));
+      }
+
+      function rotateTimes(cells, times) {
+        var out = cells.slice();
+        for (var i = 0; i < times; i++) out = rotate90(out);
+        return normalize(out);
+      }
+
+      function mirrorX(cells) {
+        return normalize(cells.map(function (c) { return [-c[0], c[1]]; }));
+      }
+
+      function drawShape(canvas, cells, fill) {
+        var size = canvas.width;
+        var ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, size, size);
+
+        var norm = normalize(cells);
+        var maxX = 0, maxY = 0;
+        for (var i = 0; i < norm.length; i++) {
+          if (norm[i][0] > maxX) maxX = norm[i][0];
+          if (norm[i][1] > maxY) maxY = norm[i][1];
+        }
+        var cols = maxX + 1;
+        var rows = maxY + 1;
+        var maxDim = Math.max(cols, rows, 3);
+        var cellPx = Math.floor((size * 0.72) / maxDim);
+        var gap = 2;
+        var totalW = cols * cellPx;
+        var totalH = rows * cellPx;
+        var ox = Math.floor((size - totalW) / 2);
+        var oy = Math.floor((size - totalH) / 2);
+
+        for (var j = 0; j < norm.length; j++) {
+          var x = ox + norm[j][0] * cellPx + gap;
+          var y = oy + norm[j][1] * cellPx + gap;
+          var w = cellPx - gap * 2;
+          var r = 5;
+          ctx.beginPath();
+          ctx.roundRect(x, y, w, w, r);
+          ctx.fillStyle = fill;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+      }
+
+      var elPlay = document.getElementById('play-card');
+      var elResult = document.getElementById('result-card');
+      var elRound = document.getElementById('round-badge');
+      var elRt = document.getElementById('rt-badge');
+      var elFill = document.getElementById('progress-fill');
+      var elTarget = document.getElementById('target-canvas');
+      var btnA = document.getElementById('opt-a');
+      var btnB = document.getElementById('opt-b');
+      var canA = document.getElementById('canvas-a');
+      var canB = document.getElementById('canvas-b');
+      var elFeedback = document.getElementById('feedback');
+      var elScore = document.getElementById('result-score');
+      var elSub = document.getElementById('result-sub');
+      var elReplay = document.getElementById('replay-btn');
+
+      var deck = [];
+      var idx = 0;
+      var correct = 0;
+      var rts = [];
+      var correctSide = 'A';
+      var startMs = 0;
+      var locked = false;
+
+      function shuffle(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function nextRound() {
+        locked = false;
+        btnA.disabled = false;
+        btnB.disabled = false;
+        btnA.className = 'shape-btn';
+        btnB.className = 'shape-btn';
+        elRound.textContent = (idx + 1) + ' / ' + TOTAL_ROUNDS;
+        elFill.style.transform = 'scaleX(' + (idx / TOTAL_ROUNDS).toFixed(3) + ')';
+        elFeedback.textContent = '';
+        elFeedback.className = 'reveal-note';
+
+        var shape = deck[idx];
+        var baseRot = Math.floor(Math.random() * 4);
+        var targetCells = rotateTimes(shape.cells, baseRot);
+        var matchDelta = 1 + Math.floor(Math.random() * 3); // 90, 180, or 270
+        var matchCells = rotateTimes(targetCells, matchDelta);
+        var mirrorCells = rotateTimes(mirrorX(targetCells), Math.floor(Math.random() * 4));
+
+        drawShape(elTarget, targetCells, shape.color);
+        if (Math.random() < 0.5) {
+          correctSide = 'A';
+          drawShape(canA, matchCells, shape.color);
+          drawShape(canB, mirrorCells, shape.color);
+        } else {
+          correctSide = 'B';
+          drawShape(canA, mirrorCells, shape.color);
+          drawShape(canB, matchCells, shape.color);
+        }
+        startMs = performance.now();
+      }
+
+      function handlePick(side) {
+        if (locked) return;
+        locked = true;
+        btnA.disabled = true;
+        btnB.disabled = true;
+        var rt = Math.round(performance.now() - startMs);
+        rts.push(rt);
+        elRt.textContent = rt + ' ms';
+
+        var ok = side === correctSide;
+        if (ok) {
+          correct += 1;
+          (side === 'A' ? btnA : btnB).classList.add('is-correct');
+          elFeedback.textContent = 'Correct · ' + rt + ' ms';
+          elFeedback.className = 'reveal-note good';
+        } else {
+          (side === 'A' ? btnA : btnB).classList.add('is-wrong');
+          (correctSide === 'A' ? btnA : btnB).classList.add('is-correct');
+          elFeedback.textContent = 'Correct answer was ' + correctSide;
+          elFeedback.className = 'reveal-note bad';
+        }
+
+        window.setTimeout(function () {
+          idx += 1;
+          if (idx >= TOTAL_ROUNDS) {
+            showResult();
+          } else {
+            nextRound();
+          }
+        }, 420);
+      }
+
+      function showResult() {
+        elPlay.hidden = true;
+        elResult.hidden = false;
+        elRound.textContent = TOTAL_ROUNDS + ' / ' + TOTAL_ROUNDS;
+        elFill.style.transform = 'scaleX(1)';
+        var avg = rts.length ? Math.round(rts.reduce(function (a, b) { return a + b; }, 0) / rts.length) : 0;
+        elScore.textContent = correct + '/' + TOTAL_ROUNDS + ' · ' + avg + ' ms';
+        elSub.textContent = 'Average response time across ' + TOTAL_ROUNDS + ' mental rotation pairs.';
+      }
+
+      function restart() {
+        deck = shuffle(SHAPES).slice(0, TOTAL_ROUNDS);
+        idx = 0;
+        correct = 0;
+        rts = [];
+        elRt.textContent = '— ms';
+        elPlay.hidden = false;
+        elResult.hidden = true;
+        nextRound();
+      }
+
+      btnA.addEventListener('click', function () { handlePick('A'); });
+      btnB.addEventListener('click', function () { handlePick('B'); });
+      elReplay.addEventListener('click', restart);
+      restart();
+    })();
+  </script>
+</body>
+</html>

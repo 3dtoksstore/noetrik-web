@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stroop Effect Test: Play It in Your Browser — Noetrik</title>
+  <meta name="description" content="Play a free 10-round Color-Word Stroop Effect Test in your browser. Measure accuracy and reaction time — no ads, no account." />
+  <link rel="canonical" href="https://noetrik.com/stroop-test/" />
+  <meta property="og:title" content="Stroop Effect Test: Play It in Your Browser — Noetrik" />
+  <meta property="og:description" content="Tap the ink color, not the word. 10 quick rounds with reaction-time scoring — no ads, no account." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://noetrik.com/stroop-test/" />
+  <meta property="og:image" content="https://noetrik.com/assets/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="../assets/icon-512.png" />
+  <link rel="stylesheet" href="../assets/cubes-game.css" />
+  <style>
+    .stroop-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      margin: 6px 0 16px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 1px solid rgba(47, 53, 75, 0.1);
+    }
+    .stroop-word {
+      font-size: clamp(2.6rem, 11vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      user-select: none;
+    }
+    .stroop-btn {
+      color: #FFFFFF;
+      border: none;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .stroop-btn:hover:not(:disabled) {
+      filter: brightness(0.94);
+    }
+    .info-note {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+      text-align: center;
+    }
+    .info-note a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .info-note a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="top-bar">
+      <a class="brand" href="../index.html">
+        <img src="../assets/icon-192.png" alt="Noetrik" width="24" height="24" />
+        <span>NOETRIK</span>
+      </a>
+      <div class="meta-right">
+        <span id="round-badge" class="round-badge">1 / 10</span>
+        <span id="rt-badge" class="timer-badge">— ms</span>
+      </div>
+    </div>
+
+    <section id="play-card" class="card" aria-live="polite">
+      <h1 class="prompt-title">Tap the INK COLOR, not the word</h1>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill" style="transform:scaleX(0)"></div>
+      </div>
+      <div class="stroop-stage">
+        <span id="stroop-word" class="stroop-word">BLUE</span>
+      </div>
+      <div id="choices" class="choices"></div>
+      <div id="feedback" class="reveal-note"></div>
+    </section>
+
+    <section id="result-card" class="card result-card" hidden>
+      <div class="result-outcome win">10 rounds complete</div>
+      <p id="result-score" class="result-score">0/10</p>
+      <p id="result-sub" class="result-sub"></p>
+      <button id="replay-btn" class="btn btn-primary" type="button">Play Again</button>
+      <a class="btn btn-secondary" href="../cubes/">Try “How Many Cubes?” Challenge →</a>
+      <a class="btn btn-secondary" href="../compare/">Compare Brain Training Apps</a>
+    </section>
+
+    <p class="info-note">
+      Based on the classic 1935 Stroop color-word interference task. No ads, no accounts.
+      Read the science behind it in our <a href="../blog/stroop-impulse-control-focus.html">Stroop Effect guide</a>.
+    </p>
+
+    <div class="footer-links">
+      <a href="../cubes/">How Many Cubes?</a>
+      <a href="../mental-rotation-test/">Mental Rotation</a>
+      <a href="../compare/">Compare Apps</a>
+      <a href="../index.html">noetrik.com</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var TOTAL_ROUNDS = 10;
+      var COLORS = [
+        { id: 'red',   label: 'RED',   hex: '#B42D2A' },
+        { id: 'blue',  label: 'BLUE',  hex: '#1F4E8C' },
+        { id: 'green', label: 'GREEN', hex: '#2E6F4E' },
+        { id: 'amber', label: 'AMBER', hex: '#A6631B' }
+      ];
+
+      var elPlay = document.getElementById('play-card');
+      var elResult = document.getElementById('result-card');
+      var elRound = document.getElementById('round-badge');
+      var elRt = document.getElementById('rt-badge');
+      var elFill = document.getElementById('progress-fill');
+      var elWord = document.getElementById('stroop-word');
+      var elChoices = document.getElementById('choices');
+      var elFeedback = document.getElementById('feedback');
+      var elScore = document.getElementById('result-score');
+      var elSub = document.getElementById('result-sub');
+      var elReplay = document.getElementById('replay-btn');
+
+      var idx = 0;
+      var correct = 0;
+      var rts = [];
+      var activeInk = null;
+      var startMs = 0;
+      var locked = false;
+      var prevPair = '';
+
+      function renderButtons() {
+        elChoices.innerHTML = '';
+        COLORS.forEach(function (c) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn stroop-btn';
+          btn.style.backgroundColor = c.hex;
+          btn.textContent = c.label;
+          btn.addEventListener('click', function () { handlePick(c); });
+          elChoices.appendChild(btn);
+        });
+      }
+
+      function nextRound() {
+        locked = false;
+        elRound.textContent = (idx + 1) + ' / ' + TOTAL_ROUNDS;
+        elFill.style.transform = 'scaleX(' + (idx / TOTAL_ROUNDS).toFixed(3) + ')';
+        elFeedback.textContent = '';
+        elFeedback.className = 'reveal-note';
+
+        var wordObj, inkObj, pair;
+        do {
+          wordObj = COLORS[Math.floor(Math.random() * COLORS.length)];
+          var inkPool = COLORS.filter(function (c) { return c.id !== wordObj.id; });
+          inkObj = inkPool[Math.floor(Math.random() * inkPool.length)];
+          pair = wordObj.id + ':' + inkObj.id;
+        } while (pair === prevPair);
+        prevPair = pair;
+
+        activeInk = inkObj;
+        elWord.textContent = wordObj.label;
+        elWord.style.color = inkObj.hex;
+        startMs = performance.now();
+      }
+
+      function handlePick(picked) {
+        if (locked) return;
+        locked = true;
+        var rt = Math.round(performance.now() - startMs);
+        rts.push(rt);
+        elRt.textContent = rt + ' ms';
+
+        var ok = picked.id === activeInk.id;
+        if (ok) {
+          correct += 1;
+          elFeedback.textContent = 'Correct · ' + rt + ' ms';
+          elFeedback.className = 'reveal-note good';
+        } else {
+          elFeedback.textContent = 'Ink color was ' + activeInk.label;
+          elFeedback.className = 'reveal-note bad';
+        }
+
+        window.setTimeout(function () {
+          idx += 1;
+          if (idx >= TOTAL_ROUNDS) {
+            showResult();
+          } else {
+            nextRound();
+          }
+        }, 320);
+      }
+
+      function showResult() {
+        elPlay.hidden = true;
+        elResult.hidden = false;
+        elRound.textContent = TOTAL_ROUNDS + ' / ' + TOTAL_ROUNDS;
+        elFill.style.transform = 'scaleX(1)';
+        var avg = rts.length ? Math.round(rts.reduce(function (a, b) { return a + b; }, 0) / rts.length) : 0;
+        elScore.textContent = correct + '/' + TOTAL_ROUNDS + ' · ' + avg + ' ms';
+        elSub.textContent = 'Average response time across ' + TOTAL_ROUNDS + ' incongruent trials.';
+      }
+
+      function restart() {
+        idx = 0;
+        correct = 0;
+        rts = [];
+        prevPair = '';
+        elRt.textContent = '— ms';
+        elPlay.hidden = false;
+        elResult.hidden = true;
+        nextRound();
+      }
+
+      renderButtons();
+      elReplay.addEventListener('click', restart);
+      restart();
+    })();
+  </script>
+</body>
+</html>
