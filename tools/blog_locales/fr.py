@@ -48,11 +48,11 @@ ARTICLES = [
                 '<div class="compare-table-wrap"><table class="compare-table">'
                 '<thead><tr><th>App</th><th>Publicité</th><th>Compte obligatoire</th><th>Tarif annuel US typique</th><th>Famille / À vie</th></tr></thead>'
                 '<tbody>'
-                '<tr><td>Noetrik (40 Jeux)</td><td>Zéro pub partout</td><td>Non (local + NOETRIK1)</td><td>$39.99 / an (7 jours d’essai)</td><td>$59.99 Famille (6 places) · $69.99 À vie</td></tr>'
+                '<tr><td>Noetrik (40 Jeux)</td><td>Zéro pub partout</td><td>Non (local + NOETRIK1)</td><td>$19.99 / an (7 jours d’essai)</td><td>$34.99 Famille (6 places) · $39.99 À vie (jusqu’au 31 mars 2027)</td></tr>'
                 '<tr><td>Elevate</td><td>Écrans promo fréquents</td><td>Oui (tunnel initial)</td><td>~$39.99 / an</td><td>Offres ponctuelles uniquement</td></tr>'
                 '<tr><td>Lumosity</td><td>Accès gratuit limité</td><td>Oui (e-mail requis)</td><td>~$59.99 / an</td><td>~$99.95 Famille (5 places) · ~$299.95 À vie</td></tr>'
                 '<tr><td>Peak</td><td>Gratuit financé par la pub</td><td>Oui (e-mail requis)</td><td>~$34.99 / an</td><td>Promotions occasionnelles</td></tr>'
-                '<tr><td>Impulse</td><td>Paywalls récurrents</td><td>Questionnaire initial</td><td>~$28.99–$39.99 / an</td><td>Pièges hebdomadaires (~$6.99+/sem.)</td></tr>'
+                '<tr><td>Impulse</td><td>Invitations d’abonnement fréquentes</td><td>Questionnaire initial</td><td>~$28.99–$39.99 / an</td><td>Option hebdomadaire (~$6.99+/sem.)</td></tr>'
                 '</tbody></table></div>',
             ),
             (
@@ -61,7 +61,7 @@ ARTICLES = [
                 '<ul>'
                 '<li>Test cognitif quotidien en 5 manches à travers Calcul, Mémoire, Logique, Visuel 3D et Attention.</li>'
                 '<li>Calibration rapide de 60 secondes et Rituel Quotidien Guidé de 3 minutes.</li>'
-                '<li>Étapes <code>#1–#20</code> du parcours Monument de 3 000 étapes plus 1 jeu Lab gratuit en rotation quotidienne.</li>'
+                '<li>Étapes <code>#1–#100</code> du parcours Monument de 3 000 étapes plus 1 jeu Lab gratuit en rotation quotidienne.</li>'
                 '</ul>',
             ),
             (
@@ -179,7 +179,7 @@ ARTICLES = [
         ],
         'faqs': [
             ('Les 40 jeux ont-ils tous un Coach Animé ?', 'Oui. Chacun des 40 jeux dispose d’une séquence vectorielle dédiée en 3 étapes dans les tutoriels et fiches d’aide.'),
-            ('Peut-on essayer gratuitement les jeux v1.1 ?', 'Oui. En plus des tests quotidiens et des étapes #1–#20, 1 jeu différent est offert chaque jour en rotation dans Brain Lab.'),
+            ('Peut-on essayer gratuitement les jeux v1.1 ?', 'Oui. En plus des tests quotidiens et des étapes #1–#100, 1 jeu différent est offert chaque jour en rotation dans Brain Lab.'),
         ],
     },
     {

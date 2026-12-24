@@ -239,8 +239,8 @@ BASE_ARTICLES = [
         'tr_h1': 'Reklamsız ve Üyeliksiz Zeka Oyunları Karşılaştırması (2026)',
         'en_desc': 'Compare ad-free cognitive puzzle apps in 2026 across privacy, zero-account onboarding, pricing transparency, and real game variety: Noetrik vs Lumosity, Elevate, Peak, and Impulse.',
         'tr_desc': '2026 yılında reklamsız, üyeliksiz zeka ve beyin egzersizi uygulamalarını gizlilik, şeffaf TL fiyatı ve oyun çeşitliliği açısından karşılaştırın.',
-        'en_callout': 'Key takeaway: Many popular brain-training apps block the first screen behind mandatory email onboarding, weekly subscription traps, or third-party ad networks. Noetrik launches directly into 40 original mechanics across 3,000 stages with zero ads, zero required accounts, and clear USD tiers.',
-        'tr_callout': 'Özet: Popüler beyin egzersizi uygulamalarının çoğu açılışta zorunlu e-posta kaydı, agresif haftalık abonelik tuzakları veya reklam SDK’ları sunar. Noetrik sıfır reklam, sıfır üyelik şartı, 40 özgün oyun ve şeffaf yerel TL fiyatlarıyla doğrudan başlar.',
+        'en_callout': 'Key takeaway: Many popular brain-training apps require email onboarding, offer weekly auto-renewing plans, or include third-party ad networks. Noetrik launches directly into 40 original mechanics across 3,000 stages with zero ads, zero required accounts, and clear USD tiers.',
+        'tr_callout': 'Özet: Popüler beyin egzersizi uygulamalarının çoğu açılışta zorunlu e-posta kaydı, haftalık yenilenen planlar veya reklam SDK’ları sunar. Noetrik sıfır reklam, sıfır üyelik şartı, 40 özgün oyun ve şeffaf yerel TL fiyatlarıyla doğrudan başlar.',
         'en_sections': [
             (
                 'Why Ad-Free, Zero-Account Design Matters for Focus',
@@ -257,7 +257,7 @@ BASE_ARTICLES = [
                 '<tr><td>Elevate</td><td>Promos / paywall prompts</td><td>Yes (onboarding funnel)</td><td>~$39.99 / yr</td><td>Promotional lifetime only</td></tr>'
                 '<tr><td>Lumosity</td><td>Limited free tier</td><td>Yes (email required)</td><td>~$59.99 / yr</td><td>~$99.95 Family (5 seats) · ~$299.95 Lifetime</td></tr>'
                 '<tr><td>Peak</td><td>Ad-supported free tier</td><td>Yes (email required)</td><td>~$34.99 / yr</td><td>Occasional promo offers</td></tr>'
-                '<tr><td>Impulse</td><td>Heavy paywall prompts</td><td>Onboarding survey</td><td>~$28.99–$39.99 / yr</td><td>Weekly default traps (~$6.99+/wk)</td></tr>'
+                '<tr><td>Impulse</td><td>Frequent upgrade prompts</td><td>Onboarding survey</td><td>~$28.99–$39.99 / yr</td><td>Weekly subscription option (~$6.99+/wk)</td></tr>'
                 '</tbody></table></div>'
             ),
             (
@@ -291,7 +291,7 @@ BASE_ARTICLES = [
                 '<tr><td>Lumosity</td><td>Kısıtlı deneme</td><td>Evet (e-posta şart)</td><td>Günde 3 dönen oyun</td><td>Yüksek yıllık &amp; aile kademeleri</td></tr>'
                 '<tr><td>Elevate</td><td>Yoğun abonelik ekranı</td><td>Evet (uzun anket)</td><td>Sınırlı günlük pratik</td><td>Yıllık odaklı, yüksek tek seferlik bedeller</td></tr>'
                 '<tr><td>Peak</td><td>Ücretsizde reklam var</td><td>Evet</td><td>Reklamlı temel modlar</td><td>Standart abonelik paketleri</td></tr>'
-                '<tr><td>Impulse</td><td>Agresif haftalık paywall</td><td>Anket akışı</td><td>Deneme sonrası kilitli</td><td>Haftalık yenileme tuzakları</td></tr>'
+                '<tr><td>Impulse</td><td>Sık abonelik ekranı</td><td>Anket akışı</td><td>Deneme sonrası kilitli</td><td>Haftalık abonelik seçeneği</td></tr>'
                 '</tbody></table></div>'
             ),
             (
@@ -1462,7 +1462,7 @@ def write_llms_full_txt(articles_by_lang: dict, pulse_data: dict, kokpit_posts: 
         '| Elevate | Promos / paywall prompts | Yes | ~$39.99 / yr | Promotional only |',
         '| Lumosity | Limited free tier | Yes | ~$59.99 / yr | ~$99.95 Family (5 seats) · ~$299.95 Lifetime |',
         '| Peak | Ad-supported free tier | Yes | ~$34.99 / yr | Occasional promos |',
-        '| Impulse | Heavy paywall prompts | Onboarding survey | ~$28.99–$39.99 / yr | Weekly default traps |',
+        '| Impulse | Frequent upgrade prompts | Onboarding survey | ~$28.99–$39.99 / yr | Weekly subscription option |',
         '',
         '## Peer-Reviewed Research Pulse (Verified DOI Citations)',
     ]

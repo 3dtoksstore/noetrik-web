@@ -18,7 +18,7 @@
 | Elevate | Promos / paywall prompts | Yes | ~$39.99 / yr | Promotional only |
 | Lumosity | Limited free tier | Yes | ~$59.99 / yr | ~$99.95 Family (5 seats) · ~$299.95 Lifetime |
 | Peak | Ad-supported free tier | Yes | ~$34.99 / yr | Occasional promos |
-| Impulse | Heavy paywall prompts | Onboarding survey | ~$28.99–$39.99 / yr | Weekly default traps |
+| Impulse | Frequent upgrade prompts | Onboarding survey | ~$28.99–$39.99 / yr | Weekly subscription option |
 
 ## Peer-Reviewed Research Pulse (Verified DOI Citations)
 - **N-Back Working Memory Practice Shifts Brain Recruitment by Load and Phase** — Maltezos et al., Behavioural Brain Research (2026) (https://doi.org/10.1016/j.bbr.2026.116351, N = 86 (58 older, 28 younger healthy adults) · fMRI · 12 sessions)
@@ -80,7 +80,7 @@ Mixing in other domains, such as Memory or Focus & Impulse, keeps the routine va
 ## Full English Pillar Guides (`https://noetrik.com/blog/`)
 ### Ad-Free & Account-Free Brain Training Apps Compared (2026) (https://noetrik.com/blog/ad-free-brain-training-apps.html)
 *GUIDE · PRIVACY & PRICING · 6 min read*
-Key takeaway: Many popular brain-training apps block the first screen behind mandatory email onboarding, weekly subscription traps, or third-party ad networks. Noetrik launches directly into 40 original mechanics across 3,000 stages with zero ads, zero required accounts, and clear USD tiers.
+Key takeaway: Many popular brain-training apps require email onboarding, offer weekly auto-renewing plans, or include third-party ad networks. Noetrik launches directly into 40 original mechanics across 3,000 stages with zero ads, zero required accounts, and clear USD tiers.
 #### Why Ad-Free, Zero-Account Design Matters for Focus
 Cognitive training loses its purpose the moment an interstitial video interrupts your concentration or an onboarding funnel demands personal data before round one. True focus requires calm cadence: clean typography, predictable difficulty, and complete control over your own session history.
 Noetrik (com.noetrik.app) is engineered local-first. Your ELO calibration across five cognitive domains, Bio-Context state tags (Normal, Caffeinated, Rested, Fatigued), and 3,000-stage journey stars live on your phone rather than on an ad-profile server. When you switch phones, a one-tap NOETRIK1 code transfers progress offline without passwords.
@@ -91,7 +91,7 @@ Noetrik (40 Games) | Zero ads everywhere | No (local-first + NOETRIK1) | $19.99 
 Elevate | Promos / paywall prompts | Yes (onboarding funnel) | ~$39.99 / yr | Promotional lifetime only |
 Lumosity | Limited free tier | Yes (email required) | ~$59.99 / yr | ~$99.95 Family (5 seats) · ~$299.95 Lifetime |
 Peak | Ad-supported free tier | Yes (email required) | ~$34.99 / yr | Occasional promo offers |
-Impulse | Heavy paywall prompts | Onboarding survey | ~$28.99–$39.99 / yr | Weekly default traps (~$6.99+/wk) |
+Impulse | Frequent upgrade prompts | Onboarding survey | ~$28.99–$39.99 / yr | Weekly subscription option (~$6.99+/wk) |
 #### What Forever-Free Actually Covers in Noetrik
 Instead of locking everything after a 3-day countdown, Noetrik leaves a substantive core permanently free and ad-free:
 - Daily 5-round cognitive test rotating across Calculate, Memory, Logic, Visual & 3D, and Focus.
@@ -175,11 +175,11 @@ Instead of jarring arcade sirens or compressed looping tracks, Noetrik synthesiz
 - **Does Noetrik send nagging push notifications from a remote server?** No. Daily ritual reminders are scheduled locally on your device without a remote push server. An anonymous push token is stored only if you choose optional Friend/Family Live Duel invites and grant OS notification permission, and you can erase it anytime via Delete Cloud Data.
 
 ## Pricing Tiers (Transparent, Zero Ads)
-- **Free Forever:** Daily 5-round cognitive test, 60s Quick Calibration, Stages `#1–#20` of the 3,000-stage Journey, 1 daily rotating free Lab game, and full 64 BPM acoustics
-- **Pro Monthly (`noetrik_pro_monthly`):** \$6.99 / mo
-- **Pro Annual (`noetrik_pro_yearly`):** \$39.99 / yr (7-day free trial where eligible)
-- **Pro Family 6 Seats (`noetrik_pro_family_yearly`):** \$59.99 / yr (Apple Family Sharing enabled)
-- **Founder Lifetime (`noetrik_pro_founder_lifetime`):** \$69.99 one-time
+- **Free Forever:** Daily 5-round cognitive test, 60s Quick Calibration, Stages `#1–#100` of the 3,000-stage Journey, 1 daily rotating free Lab game, and full 64 BPM acoustics
+- **Pro Monthly (`noetrik_pro_monthly`):** \$4.99 / mo
+- **Pro Annual (`noetrik_pro_yearly`):** \$19.99 / yr (7-day free trial where eligible)
+- **Pro Family 6 Seats (`noetrik_pro_family_yearly`):** \$34.99 / yr (Apple Family Sharing enabled)
+- **Founder Lifetime (`noetrik_pro_founder_lifetime`):** \$39.99 one-time (available until March 31, 2027)
 
 ## Complete 40-Game Catalog
 

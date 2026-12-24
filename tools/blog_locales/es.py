@@ -48,11 +48,11 @@ ARTICLES = [
                 '<div class="compare-table-wrap"><table class="compare-table">'
                 '<thead><tr><th>App</th><th>Anuncios</th><th>Cuenta obligatoria</th><th>Plan anual habitual</th><th>Familia / Vitalicio</th></tr></thead>'
                 '<tbody>'
-                '<tr><td>Noetrik (40 Juegos)</td><td>Cero anuncios en toda la app</td><td>No (local + NOETRIK1)</td><td>$39.99 / año (7 días gratis)</td><td>$59.99 Familiar (6 plazas) · $69.99 Vitalicio</td></tr>'
+                '<tr><td>Noetrik (40 Juegos)</td><td>Cero anuncios en toda la app</td><td>No (local + NOETRIK1)</td><td>$19.99 / año (7 días gratis)</td><td>$34.99 Familiar (6 plazas) · $39.99 Vitalicio (hasta el 31 de marzo de 2027)</td></tr>'
                 '<tr><td>Elevate</td><td>Avisos promocionales</td><td>Sí (embudo inicial)</td><td>~$39.99 / año</td><td>Ofertas puntuales</td></tr>'
                 '<tr><td>Lumosity</td><td>Nivel gratuito limitado</td><td>Sí (correo obligatorio)</td><td>~$59.99 / año</td><td>~$99.95 Familiar (5 plazas) · ~$299.95 Vitalicio</td></tr>'
                 '<tr><td>Peak</td><td>Anuncios en plan gratis</td><td>Sí (correo obligatorio)</td><td>~$34.99 / año</td><td>Promociones ocasionales</td></tr>'
-                '<tr><td>Impulse</td><td>Pantallas de pago frecuentes</td><td>Cuestionario inicial</td><td>~$28.99–$39.99 / año</td><td>Suscripción semanal (~$6.99+/semana)</td></tr>'
+                '<tr><td>Impulse</td><td>Avisos de mejora frecuentes</td><td>Cuestionario inicial</td><td>~$28.99–$39.99 / año</td><td>Opción de suscripción semanal (~$6.99+/semana)</td></tr>'
                 '</tbody></table></div>',
             ),
             (
@@ -61,7 +61,7 @@ ARTICLES = [
                 '<ul>'
                 '<li>Prueba diaria de 5 rondas entre Cálculo, Memoria, Lógica, Visual 3D y Enfoque.</li>'
                 '<li>Calibración rápida de 60 segundos y el Ritual Diario Guiado de 3 minutos.</li>'
-                '<li>Niveles <code>#1–#20</code> del recorrido de 3.000 etapas más 1 juego gratuito rotativo cada día en el Laboratorio.</li>'
+                '<li>Niveles <code>#1–#100</code> del recorrido de 3.000 etapas más 1 juego gratuito rotativo cada día en el Laboratorio.</li>'
                 '</ul>',
             ),
             (
@@ -179,7 +179,7 @@ ARTICLES = [
         ],
         'faqs': [
             ('¿Todos los 40 juegos incluyen demostración animada del Coach?', 'Sí. Cada mecánica cuenta con su propia animación paso a paso de 3 claves en tutoriales y tarjetas de ayuda.'),
-            ('¿Se pueden probar gratis las novedades v1.1?', 'Sí. Además de las pruebas diarias, cada día se desbloquea 1 juego rotativo gratis dentro del Laboratorio junto con los niveles #1–#20.'),
+            ('¿Se pueden probar gratis las novedades v1.1?', 'Sí. Además de las pruebas diarias, cada día se desbloquea 1 juego rotativo gratis dentro del Laboratorio junto con los niveles #1–#100.'),
         ],
     },
     {

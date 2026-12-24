@@ -48,11 +48,11 @@ ARTICLES = [
                 '<div class="compare-table-wrap"><table class="compare-table">'
                 '<thead><tr><th>App</th><th>Werbung</th><th>Konto erforderlich</th><th>Üblicher Jahrespreis</th><th>Familie / Lifetime</th></tr></thead>'
                 '<tbody>'
-                '<tr><td>Noetrik (40 Spiele)</td><td>Komplett werbefrei</td><td>Nein (lokal + NOETRIK1)</td><td>$39.99 / Jahr (7 Tage gratis)</td><td>$59.99 Familie (6 Plätze) · $69.99 Lifetime</td></tr>'
+                '<tr><td>Noetrik (40 Spiele)</td><td>Komplett werbefrei</td><td>Nein (lokal + NOETRIK1)</td><td>$19.99 / Jahr (7 Tage gratis)</td><td>$34.99 Familie (6 Plätze) · $39.99 Lifetime (bis 31. März 2027)</td></tr>'
                 '<tr><td>Elevate</td><td>Abo-Einblendungen</td><td>Ja (Onboarding-Pflicht)</td><td>ca. $39.99 / Jahr</td><td>Nur zeitlich begrenzte Aktionen</td></tr>'
                 '<tr><td>Lumosity</td><td>Eingeschränkte Gratis-Stufe</td><td>Ja (E-Mail nötig)</td><td>ca. $59.99 / Jahr</td><td>ca. $99.95 Familie (5 Plätze) · ca. $299.95 Lifetime</td></tr>'
                 '<tr><td>Peak</td><td>Gratis-Modus mit Werbung</td><td>Ja (E-Mail nötig)</td><td>ca. $34.99 / Jahr</td><td>Gelegentliche Angebote</td></tr>'
-                '<tr><td>Impulse</td><td>Häufige Paywall-Prompts</td><td>Pflicht-Fragebogen</td><td>ca. $28.99–$39.99 / Jahr</td><td>Wochenabo-Fallen (ca. $6.99+/Woche)</td></tr>'
+                '<tr><td>Impulse</td><td>Häufige Upgrade-Hinweise</td><td>Pflicht-Fragebogen</td><td>ca. $28.99–$39.99 / Jahr</td><td>Wöchentliche Abo-Option (ca. $6.99+/Woche)</td></tr>'
                 '</tbody></table></div>',
             ),
             (
@@ -61,7 +61,7 @@ ARTICLES = [
                 '<ul>'
                 '<li>Täglicher 5-Runden-Test über Rechnen, Gedächtnis, Logik, 3D-Raum und Impulskontrolle.</li>'
                 '<li>60-Sekunden-Schnellkalibrierung und das geführte 3-Minuten-Tagesritual.</li>'
-                '<li>Stufen <code>#1–#20</code> der 3.000-Stufen-Reise sowie 1 täglich wechselndes Gratis-Lab-Spiel.</li>'
+                '<li>Stufen <code>#1–#100</code> der 3.000-Stufen-Reise sowie 1 täglich wechselndes Gratis-Lab-Spiel.</li>'
                 '</ul>',
             ),
             (
@@ -179,7 +179,7 @@ ARTICLES = [
         ],
         'faqs': [
             ('Haben alle 40 Spiele eine animierte Coach-Vorschau?', 'Ja. Jedes der 40 Spiele besitzt eine individuell gestaltete 3-Schritte-Vektoranimation für Einstieg und Tipps.'),
-            ('Lassen sich die v1.1-Spiele kostenlos testen?', 'Ja. Neben dem täglichen 5-Runden-Test wird jeden Tag ein Spiel im Brain Lab als Gratis-Rotation geöffnet und Stufen #1–#20 sind frei.'),
+            ('Lassen sich die v1.1-Spiele kostenlos testen?', 'Ja. Neben dem täglichen 5-Runden-Test wird jeden Tag ein Spiel im Brain Lab als Gratis-Rotation geöffnet und Stufen #1–#100 sind frei.'),
         ],
     },
     {

@@ -12,11 +12,11 @@ Currently in final App Store & Google Play release review (**Coming Soon**).
 - **Educational & Non-Medical Boundary:** Designed strictly for recreational cognitive exercise, not clinical diagnosis or medical treatment.
 
 ## Transparent Global Pricing (USD)
-- **Forever Free:** `$0` — Daily 5-round cognitive test, 60s Quick Test, Stages `#1–#20`, 1 daily rotating free Lab game, and full acoustics.
-- **Pro Monthly:** `$6.99 / mo`
-- **Pro Annual:** `$39.99 / yr` (7-day free trial where eligible)
-- **Pro Family (6 Seats):** `$59.99 / yr`
-- **Founder Lifetime:** `$69.99` one-time
+- **Forever Free:** `$0` — Daily 5-round cognitive test, 60s Quick Test, Stages `#1–#100`, 1 daily rotating free Lab game, and full acoustics.
+- **Pro Monthly:** `$4.99 / mo`
+- **Pro Annual:** `$19.99 / yr` (7-day free trial where eligible)
+- **Pro Family (6 Seats):** `$34.99 / yr`
+- **Founder Lifetime:** `$39.99` one-time (available until March 31, 2027)
 
 ## Canonical Links & AI Discovery Feeds
 - Website: https://noetrik.com/

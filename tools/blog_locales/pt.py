@@ -48,11 +48,11 @@ ARTICLES = [
                 '<div class="compare-table-wrap"><table class="compare-table">'
                 '<thead><tr><th>App</th><th>Anúncios</th><th>Conta obrigatória</th><th>Plano anual típico</th><th>Família / Vitalício</th></tr></thead>'
                 '<tbody>'
-                '<tr><td>Noetrik (40 Jogos)</td><td>Zero anúncios em tudo</td><td>Não (local + NOETRIK1)</td><td>$39.99 / ano (7 dias grátis)</td><td>$59.99 Família (6 vagas) · $69.99 Vitalício</td></tr>'
+                '<tr><td>Noetrik (40 Jogos)</td><td>Zero anúncios em tudo</td><td>Não (local + NOETRIK1)</td><td>$19.99 / ano (7 dias grátis)</td><td>$34.99 Família (6 vagas) · $39.99 Vitalício (até 31 de março de 2027)</td></tr>'
                 '<tr><td>Elevate</td><td>Telas promocionais</td><td>Sim (funil inicial)</td><td>~$39.99 / ano</td><td>Apenas ofertas sazonais</td></tr>'
                 '<tr><td>Lumosity</td><td>Plano gratuito restrito</td><td>Sim (e-mail exigido)</td><td>~$59.99 / ano</td><td>~$99.95 Família (5 vagas) · ~$299.95 Vitalício</td></tr>'
                 '<tr><td>Peak</td><td>Anúncios no plano grátis</td><td>Sim (e-mail exigido)</td><td>~$34.99 / ano</td><td>Promoções pontuais</td></tr>'
-                '<tr><td>Impulse</td><td>Paywalls frequentes</td><td>Questionário inicial</td><td>~$28.99–$39.99 / ano</td><td>Assinaturas semanais (~$6.99+/sem.)</td></tr>'
+                '<tr><td>Impulse</td><td>Avisos de upgrade frequentes</td><td>Questionário inicial</td><td>~$28.99–$39.99 / ano</td><td>Opção semanal (~$6.99+/sem.)</td></tr>'
                 '</tbody></table></div>',
             ),
             (
@@ -61,7 +61,7 @@ ARTICLES = [
                 '<ul>'
                 '<li>Teste diário de 5 rodadas cobrindo Cálculo, Memória, Lógica, Espacial 3D e Foco.</li>'
                 '<li>Calibração rápida de 60 segundos e Ritual Diário Guiado de 3 minutos.</li>'
-                '<li>Fases <code>#1–#20</code> da jornada de 3.000 estágios mais 1 jogo gratuito em rotação diária no Lab.</li>'
+                '<li>Fases <code>#1–#100</code> da jornada de 3.000 estágios mais 1 jogo gratuito em rotação diária no Lab.</li>'
                 '</ul>',
             ),
             (
@@ -179,7 +179,7 @@ ARTICLES = [
         ],
         'faqs': [
             ('Todos os 40 jogos têm demonstração animada do Coach?', 'Sim. Cada um dos 40 jogos inclui uma sequência vetorial própria em 3 passos para guiar sem excesso de texto.'),
-            ('Posso experimentar os jogos v1.1 gratuitamente?', 'Sim. Além dos testes diários e das fases #1–#20, todo dia 1 jogo diferente fica livre na rotação do Lab.'),
+            ('Posso experimentar os jogos v1.1 gratuitamente?', 'Sim. Além dos testes diários e das fases #1–#100, todo dia 1 jogo diferente fica livre na rotação do Lab.'),
         ],
     },
     {
