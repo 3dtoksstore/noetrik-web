@@ -22,6 +22,118 @@ export interface KokpitPost {
 // Anchored array for tok.kokpit git_file target (new posts prepend right after this line)
 export const NOETRIK_POSTS: KokpitPost[] = [
   {
+    slug: "wisconsin-card-sorting-vs-task-switching-cognitive-flexibility",
+    title: "Is the Wisconsin Card Sorting Test the Same as Task Switching?",
+    description: "Set-shifting and task switching both sound like cognitive flexibility. A 2026 BMC Psychology study examined flexibility and divergent thinking in 344 adolescents.",
+    date: "Aralık 2026",
+    keywords: ["Wisconsin Card Sorting Test", "task switching", "set-shifting", "cognitive flexibility", "divergent thinking", "Rule Shift", "cognitive puzzles"],
+    intro: "Short answer: they are different kinds of task, even though both are filed under cognitive flexibility. A 2026 study in BMC Psychology examined cognitive flexibility and divergent thinking in a large sample of 344 adolescents. This article explains the difference between Wisconsin-style set-shifting and cued task switching in plain terms, and where Noetrik's Rule Shift fits. Noetrik is educational and recreational puzzle practice, not a medical tool.",
+    sections: [
+      {
+        h: "Two tasks, one label",
+        p: [
+          "Researchers often group two kinds of tasks under the name cognitive flexibility. In a Wisconsin-style set-shifting task, you are not told the rule. You discover it from feedback, then notice when it has changed and look for a new one. In cued task switching, a cue announces the rule on every trial, and the challenge is to follow it quickly as it alternates.",
+          "Both involve changing course, which is why they share a label. The mental demands as described here differ. One is mostly about discovering and updating a hidden rule. The other is mostly about following a visible instruction without delay.",
+        ],
+      },
+      {
+        h: "What the 2026 adolescent study examined",
+        p: [
+          "The BMC Psychology paper (2026, available through PubMed Central) states that the authors examined cognitive flexibility and divergent thinking in a large sample of adolescents (N = 344). Divergent thinking means producing many varied or original ideas.",
+          "That is all we verified for this article. We do not report the study's specific results, effect sizes or limitations, so please read the full paper for those. Because the sample was adolescents, nothing here should be assumed to apply to other age groups.",
+        ],
+      },
+      {
+        h: "Why the distinction is worth keeping in mind",
+        p: [
+          "This section is our own interpretation, not a finding of the study. If flexibility were one single ability, one task could stand in for all the others. Describing the two task types separately is a reminder that finding a rule from feedback and obeying a cue ask for different things from a player.",
+          "A separate synthesis in Behavioral and Brain Functions covered 85 articles comprising 118 experiments with 2,246 participants across young, middle-age and older adult groups. We cite it only for the scale of research in this area and draw no conclusions from it about the Wisconsin-versus-task-switching question.",
+        ],
+      },
+      {
+        h: "Where Rule Shift fits in Noetrik",
+        p: [
+          "Rule Shift is one of the eight mechanics in Noetrik's Focus & Impulse domain. It asks you to work out the current rule from feedback and adapt when it changes, which is closer to rule discovery than to following a cue. It is a puzzle inspired by this idea, not a replica or a measure of any research task.",
+          "The other Focus & Impulse mechanics are Impulse Brake, Signal Filter, Split Focus, Inner Clock, Color Trap, Crowd Scan and Rhythm Gate. Each stresses a different part of attention and control.",
+          "Noetrik offers 40 handcrafted mechanics across 3,000 stages, with an adaptive ELO corridor of 78% to 88%, no ads and no required account. The app is Coming Soon to the App Store and Google Play.",
+        ],
+      },
+      {
+        h: "How to read this as a puzzle player",
+        p: [
+          "Variety is a reasonable approach. If you only practice quick cue-following, you are exercising one kind of demand. Mixing in puzzles where you must infer a rule, such as Odd Rule in the Logic domain alongside Rule Shift, adds range.",
+          "Keep expectations modest. Puzzle practice is enjoyable and can build familiarity with a task type. It is not a measure of, or a guaranteed change in, any broader ability.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Is the Wisconsin Card Sorting Test the same as task switching?",
+        a: "No. Wisconsin-style set-shifting asks you to discover a hidden rule from feedback and notice when it changes. Cued task switching announces the rule on each trial. The 2026 BMC Psychology study examined cognitive flexibility and divergent thinking in 344 adolescents.",
+      },
+      {
+        q: "Does Rule Shift in Noetrik measure my cognitive flexibility?",
+        a: "No. Noetrik is educational and recreational puzzle practice. It does not diagnose, treat or measure any condition, and it does not promise changes in IQ or other abilities.",
+      },
+      {
+        q: "Can I play Noetrik now?",
+        a: "Noetrik is Coming Soon to the App Store and Google Play. It has no ads and does not require an account.",
+      },
+    ],
+  },
+  {
+    slug: "older-adults-fewer-go-no-go-errors-speed-accuracy",
+    title: "Why Older Adults Make Fewer Go/No-Go Errors: Speed vs. Accuracy",
+    description: "A 2025 Communications Medicine study found older adults made fewer Go/No-Go errors while responding more slowly. Here is what that means for calm, accurate play.",
+    date: "Aralık 2026",
+    keywords: ["Go/No-Go task", "speed-accuracy tradeoff", "commission errors", "response inhibition", "flanker task", "interference control", "cognitive control and age"],
+    intro: "A 2025 study in Communications Medicine, covering 75 young adults and 231 older adults, found that older adults responded more slowly and more cautiously, and made fewer commission errors, which are errors of pressing when you should not. The authors summarize it this way: results show improved response inhibition and interference control in older compared to young adults. The takeaway is that in inhibition tasks, a calmer pace can buy accuracy. This article explains that tradeoff in plain terms and how it connects to the Focus & Impulse practice in Noetrik, a puzzle app that is educational and recreational, not a medical tool.",
+    sections: [
+      {
+        h: "What the 2025 Communications Medicine study compared",
+        p: [
+          "The study compared 75 young adults with 231 older adults on tasks that tap cognitive control, including response inhibition (Go/No-Go style braking) and interference control (flanker style filtering). The published paper is available through PMC and Nature Communications Medicine.",
+          "One line from the PMC version frames the whole finding: not all cognitive control subcomponents declined with age. Older adults did not simply look worse across the board. On the inhibition and interference measures, the reported pattern favored them.",
+        ],
+      },
+      {
+        h: "Fewer commission errors, slower and more cautious responding",
+        p: [
+          "In a Go/No-Go task you respond quickly to most signals and must hold back on a rare No-Go signal. A commission error is a press that should not have happened. According to the study, older adults showed slower, more cautious responding together with fewer of these errors.",
+          "That is a classic speed-accuracy tradeoff. Responding more slowly gives more time to check the signal before acting, so fewer wrong presses slip through. The data describe a pattern of responding, not a verdict on anyone's ability, and this article does not go beyond what the study reports.",
+        ],
+      },
+      {
+        h: "A reminder that commission errors are not one thing",
+        p: [
+          "Commission errors can rise for very different reasons. A separate study in Addiction, available through PMC, reported that a smoking group showed significantly higher commission error rates than a control group (P < 0.001, medium effect, BF10 = 9.06).",
+          "The point of citing it here is context only. Error counts depend on the group, the task and the pacing, so a single number should be read carefully rather than as a simple score of self-control.",
+        ],
+      },
+      {
+        h: "What this means for Impulse Brake and Signal Filter",
+        p: [
+          "Noetrik's Focus & Impulse domain (Gs / ACC) includes Impulse Brake, Signal Filter, Split Focus, Inner Clock, Color Trap, Crowd Scan, Rhythm Gate and Rule Shift. Impulse Brake is built around holding back on cue, and Signal Filter around ignoring distracting information, so both reward the same calm pacing the study describes.",
+          "In practice, a useful habit is to take a half-beat longer before acting and watch how your errors change. Noetrik's adaptive ELO corridor of 78%–88% keeps stages challenging but achievable, and Rest Stones give you a natural place to pause. This is recreational puzzle practice, and it makes no claim about treating or preventing any condition.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Why do older adults make fewer Go/No-Go errors than young adults?",
+        a: "In the 2025 Communications Medicine study of 75 young and 231 older adults, older adults responded more slowly and cautiously and made fewer commission errors. A slower pace leaves more time to check the signal, which is a speed-accuracy tradeoff.",
+      },
+      {
+        q: "Does this mean cognitive control improves with age?",
+        a: "Not necessarily. The paper notes that not all cognitive control subcomponents declined with age, and it reports better response inhibition and interference control in the older group. It does not say every ability improves.",
+      },
+      {
+        q: "Does Noetrik treat or prevent cognitive decline?",
+        a: "No. Noetrik is educational and recreational puzzle practice. It does not diagnose, treat or prevent any medical condition, and it makes no promises about IQ.",
+      },
+    ],
+  },
+  {
     slug: "why-reaction-time-slows-when-you-sleep-too-little",
     title: "Why Your Reaction Time Slows When You Sleep Too Little",
     description: "Sleep loss is linked to attentional lapses and slower reaction time in recent research. Here is what that means for short, rested puzzle practice.",
