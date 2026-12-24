@@ -1,175 +1,55 @@
-(function () {
+(function (root) {
   'use strict';
 
-  var LIVE_STORES = false;
-  var BASE_IOS = 'https://apps.apple.com/app/id6842422548';
-  var BASE_ANDROID = 'https://play.google.com/store/apps/details?id=com.noetrik.app';
   var ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-
   var ROUND_CONFIGS = [
-    { grid: 2, maxH: 2, showMs: 3000 },
+    { grid: 2, maxH: 2, showMs: 3200 },
     { grid: 2, maxH: 3, showMs: 2600 },
-    { grid: 3, maxH: 2, showMs: 2200 },
-    { grid: 3, maxH: 3, showMs: 1800 },
-    { grid: 3, maxH: 3, showMs: 1500 }
+    { grid: 3, maxH: 2, showMs: 2200 }
   ];
-
-  var MATERIALS = {
-    terracotta: { top: '#EC967B', left: '#DC7657', right: '#B3573B', hi: 'rgba(255,255,255,0.45)' },
-    sage:       { top: '#A7C8B3', left: '#8BB099', right: '#658872', hi: 'rgba(255,255,255,0.45)' },
-    limestone:  { top: '#FAF6EC', left: '#E9E0CF', right: '#CCC0AA', hi: 'rgba(255,255,255,0.65)' }
-  };
   var MAT_KEYS = ['terracotta', 'sage', 'limestone'];
 
-  var scriptEl = document.currentScript || document.querySelector('script[data-lang]');
-  var LANG = (scriptEl && scriptEl.getAttribute('data-lang')) === 'tr' ? 'tr' : 'en';
-  var IS_TR = LANG === 'tr';
-
-  var COPY = IS_TR ? {
-    prompt: 'Kaç küp var?',
-    hiddenTitle: 'Süre doldu',
-    hiddenSub: 'Kaç küp vardı? Seçimini yap.',
-    unitSec: 'sn',
-    challengeFmt: function (from, score, sec) {
-      return (from || 'Arkadaşın') + ' ' + formatSec(sec) + ' saniyede ' + score + '/5 yaptı. Aynı 5 kule.';
-    },
-    exactNote: function (ok, total) {
-      return ok ? ('Doğru! ' + total + ' küp.') : ('Doğrusu ' + total + ' küptü.');
-    },
-    win: 'Kazandın!',
-    tie: 'Berabere!',
-    lose: 'Arkadaşın önde',
-    soloTag: '5 tur tamamlandı',
-    resultSub: function (score, sec) {
-      return score + ' doğru · toplam ' + formatSec(sec) + ' saniye';
-    },
-    vsSub: function (myScore, mySec, chScore, chSec, from) {
-      return (from || 'Arkadaşın') + ': ' + chScore + '/5 · ' + formatSec(chSec) + ' sn  |  Sen: ' + myScore + '/5 · ' + formatSec(mySec) + ' sn';
-    },
-    namePlaceholder: 'İsteğe bağlı adın (yalnız linkte görünür)',
-    shareBtn: 'Aynı kuleleri arkadaşına gönder',
-    replayBtn: 'Yeni 5 kule oyna',
-    copied: 'Bağlantı kopyalandı! WhatsApp’ta paylaşabilirsin.',
-    copyFailed: 'Bağlantı kopyalanamadı, adresi elle paylaş:',
-    shareMsg: function (score, sec, from) {
-      var who = from ? (from + ' ') : '';
-      return who + formatSec(sec) + ' saniyede ' + score + '/5 yaptı. Aynı 5 kuleyi kaç saniyede çözersin?';
-    },
-    notifyTitle: 'Uygulama çıkınca haber ver',
-    notifyDesc: 'App Store ve Google Play sürümü çok yakında açılıyor. Haber almak istersen rızanı işaretle.',
-    emailPlaceholder: 'E-posta adresin',
-    consentLabel: 'Noetrik yayınlandığında tek seferlik haber verme e-postası gönderilmesine izin veriyorum.',
-    notifyBtn: 'Çıkınca haber ver',
-    notifyInvalidEmail: 'Geçerli bir e-posta adresi gir.',
-    liveTitle: 'Noetrik uygulamasında 40 oyun ve canlı düello',
-    liveDesc: 'Reklamsız, üyeliksiz. Aynı bulmacayı iki kişi aynı anda çöz.',
-    iosBtn: 'App Store',
-    androidBtn: 'Google Play',
-    otherLangPath: '../cubes/',
-    homePath: '../index.html'
-  } : {
-    prompt: 'How many cubes?',
-    hiddenTitle: 'Time’s up',
-    hiddenSub: 'How many cubes were there?',
-    unitSec: 's',
-    challengeFmt: function (from, score, sec) {
-      return (from || 'Your friend') + ' scored ' + score + '/5 in ' + formatSec(sec) + 's. Same 5 towers.';
-    },
-    exactNote: function (ok, total) {
-      return ok ? ('Correct! ' + total + ' cubes.') : ('It was ' + total + ' cubes.');
-    },
-    win: 'You win!',
-    tie: 'It’s a tie!',
-    lose: 'Friend leads',
-    soloTag: '5 rounds complete',
-    resultSub: function (score, sec) {
-      return score + ' correct · ' + formatSec(sec) + 's total';
-    },
-    vsSub: function (myScore, mySec, chScore, chSec, from) {
-      return (from || 'Friend') + ': ' + chScore + '/5 · ' + formatSec(chSec) + 's  |  You: ' + myScore + '/5 · ' + formatSec(mySec) + 's';
-    },
-    namePlaceholder: 'Optional first name (only in link)',
-    shareBtn: 'Send the same 5 towers to a friend',
-    replayBtn: 'Play 5 new towers',
-    copied: 'Link copied! Share it with a friend.',
-    copyFailed: 'Could not copy automatically:',
-    shareMsg: function (score, sec, from) {
-      var who = from ? (from + ' ') : 'I ';
-      return who + 'scored ' + score + '/5 in ' + formatSec(sec) + 's. Can you beat the same 5 towers?';
-    },
-    notifyTitle: 'Notify me on launch',
-    notifyDesc: 'Coming soon to the App Store and Google Play. Check consent to open an opt-in email.',
-    emailPlaceholder: 'Your email address',
-    consentLabel: 'I agree to receive a single email when Noetrik launches.',
-    notifyBtn: 'Notify me at launch',
-    notifyInvalidEmail: 'Please enter a valid email address.',
-    liveTitle: '40 games & live 1v1 duels in the app',
-    liveDesc: 'No ads, no account required. Same puzzle, two people, one winner.',
-    iosBtn: 'App Store',
-    androidBtn: 'Google Play',
-    otherLangPath: '../kup/',
-    homePath: '../index.html'
-  };
-
-  function formatSec(secNum) {
-    var fixed = Number(secNum).toFixed(1);
-    return IS_TR ? fixed.replace('.', ',') : fixed;
-  }
-
-  function cleanCode(raw) {
-    var s = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (s.length >= 4 && s.length <= 12) return s;
-    return '';
-  }
-
-  function cleanName(raw) {
-    return String(raw || '').replace(/[<>"'&]/g, '').trim().slice(0, 18);
-  }
-
-  function randomCode() {
-    var out = '';
-    for (var i = 0; i < 6; i++) {
-      out += ALPHABET.charAt(Math.floor(Math.random() * ALPHABET.length));
+  function hashSeed(rawCode) {
+    var code = String(rawCode || '').trim().toUpperCase();
+    var h = 0x811c9dc5 >>> 0;
+    for (var i = 0; i < code.length; i++) {
+      h ^= code.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
     }
-    return out;
+    return h === 0 ? 1 : h >>> 0;
   }
 
-  function hashSeed(str) {
-    var h = 2166136261 >>> 0;
-    for (var i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619) >>> 0;
-    }
-    return h >>> 0;
-  }
-
-  function mulberry32(a) {
-    return function () {
-      a |= 0;
-      a = (a + 0x6D2B79F5) | 0;
-      var t = Math.imul(a ^ (a >>> 15), 1 | a);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  function createMulberry32(seed) {
+    var state = seed >>> 0;
+    return {
+      nextUint32: function () {
+        state = (state + 0x6D2B79F5) >>> 0;
+        var t = state;
+        t = Math.imul(t ^ (t >>> 15), t | 1) >>> 0;
+        t = (t ^ ((t + Math.imul(t ^ (t >>> 7), t | 61)) >>> 0)) >>> 0;
+        return (t ^ (t >>> 14)) >>> 0;
+      },
+      nextInt: function (max) {
+        return this.nextUint32() % max;
+      }
     };
   }
 
-  function randInt(rng, max) {
-    return Math.floor(rng() * max);
-  }
-
-  function shuffle(rng, arr) {
-    for (var i = arr.length - 1; i > 0; i--) {
-      var j = randInt(rng, i + 1);
-      var tmp = arr[i];
-      arr[i] = arr[j];
-      arr[j] = tmp;
+  function sumHeights(heights) {
+    var s = 0;
+    for (var r = 0; r < heights.length; r++) {
+      for (var c = 0; c < heights[r].length; c++) {
+        s += heights[r][c];
+      }
     }
-    return arr;
+    return s;
   }
 
-  function buildRounds(code) {
-    var rng = mulberry32(hashSeed('NOETRIK-CUBES-' + code));
+  function generateRounds(rawSeedCode) {
+    var seed = hashSeed(rawSeedCode);
+    var rng = createMulberry32(seed);
     var rounds = [];
+
     for (var idx = 0; idx < ROUND_CONFIGS.length; idx++) {
       var cfg = ROUND_CONFIGS[idx];
       var g = cfg.grid;
@@ -182,9 +62,9 @@
         mats.push([]);
         for (var c = 0; c < g; c++) {
           var minBase = (r === 0 && c === 0) ? 1 : 0;
-          var h = minBase + randInt(rng, maxH - minBase + 1);
+          var h = minBase + rng.nextInt(maxH - minBase + 1);
           heights[r].push(h);
-          mats[r].push(MAT_KEYS[(r + c + randInt(rng, 3)) % MAT_KEYS.length]);
+          mats[r].push((r + c + rng.nextInt(3)) % 3);
         }
       }
 
@@ -202,55 +82,202 @@
       var total = sumHeights(heights);
       if (total < g + 2) {
         heights[0][0] = maxH;
-        heights[0][1] = Math.max(heights[0][1], Math.min(maxH, 2));
-        heights[1][0] = Math.max(heights[1][0], Math.min(maxH, 2));
-        if (g >= 3) {
-          heights[0][2] = Math.max(heights[0][2], Math.min(heights[0][1], 1));
-        }
+        var lift = Math.min(maxH, 2);
+        if (heights[0][1] < lift) heights[0][1] = lift;
+        if (heights[1][0] < lift) heights[1][0] = lift;
         total = sumHeights(heights);
       }
 
-      var optionSet = [total];
-      var offsets = shuffle(rng, [-3, -2, -1, 1, 2, 3, 4]);
-      for (var k = 0; k < offsets.length && optionSet.length < 4; k++) {
-        var cand = total + offsets[k];
-        if (cand >= 2 && optionSet.indexOf(cand) === -1) {
-          optionSet.push(cand);
+      var deltas = [-2, -1, 1, 2, 3];
+      for (var i = deltas.length - 1; i > 0; i--) {
+        var j = rng.nextInt(i + 1);
+        var tmp = deltas[i];
+        deltas[i] = deltas[j];
+        deltas[j] = tmp;
+      }
+
+      var opts = [total];
+      for (var k = 0; k < deltas.length && opts.length < 4; k++) {
+        var cand = total + deltas[k];
+        if (cand >= 2 && opts.indexOf(cand) === -1) {
+          opts.push(cand);
         }
       }
-      var extra = 1;
-      while (optionSet.length < 4) {
-        var fallback = total + optionSet.length + extra;
-        if (optionSet.indexOf(fallback) === -1) optionSet.push(fallback);
-        extra++;
+      while (opts.length < 4) {
+        var extra = total + opts.length;
+        if (opts.indexOf(extra) === -1) {
+          opts.push(extra);
+        } else {
+          opts.push(total + opts.length + 1);
+        }
       }
-      optionSet.sort(function (a, b) { return a - b; });
+      opts.sort(function (a, b) { return a - b; });
 
       rounds.push({
         grid: g,
         maxH: maxH,
         showMs: cfg.showMs,
         heights: heights,
-        mats: mats,
+        materials: mats,
+        mats: mats.map(function (row) {
+          return row.map(function (mIdx) { return MAT_KEYS[mIdx]; });
+        }),
         total: total,
-        options: optionSet
+        choices: opts
       });
     }
+
     return rounds;
   }
 
-  function sumHeights(heights) {
-    var s = 0;
-    for (var r = 0; r < heights.length; r++) {
-      for (var c = 0; c < heights[r].length; c++) {
-        s += heights[r][c];
-      }
-    }
-    return s;
+  var api = {
+    ALPHABET: ALPHABET,
+    ROUND_COUNT: 3,
+    ROUND_CONFIGS: ROUND_CONFIGS,
+    hashSeed: hashSeed,
+    generateRounds: generateRounds
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  }
+  if (!root || !root.document) {
+    return;
+  }
+  root.NoetrikCubeGenerator = api;
+
+  var LIVE_STORES = false;
+  var BASE_IOS = 'https://apps.apple.com/app/id6842422548';
+  var BASE_ANDROID = 'https://play.google.com/store/apps/details?id=com.noetrik.app';
+
+  var MATERIALS = {
+    terracotta: { top: '#EC967B', left: '#DC7657', right: '#B3573B', hi: 'rgba(255,255,255,0.45)' },
+    sage:       { top: '#A7C8B3', left: '#8BB099', right: '#658872', hi: 'rgba(255,255,255,0.45)' },
+    limestone:  { top: '#FAF6EC', left: '#E9E0CF', right: '#CCC0AA', hi: 'rgba(255,255,255,0.65)' }
+  };
+
+  var scriptEl = document.currentScript || document.querySelector('script[data-lang]');
+  var rawLang = scriptEl ? scriptEl.getAttribute('data-lang') : 'auto';
+  var LANG = rawLang === 'tr'
+    ? 'tr'
+    : (rawLang === 'en'
+      ? 'en'
+      : (/^tr/i.test(((navigator.languages && navigator.languages[0]) || navigator.language || '')) ? 'tr' : 'en'));
+  var IS_TR = LANG === 'tr';
+  document.documentElement.lang = LANG;
+
+  var COPY = IS_TR ? {
+    prompt: 'Kaç küp var?',
+    hiddenTitle: 'Süre doldu',
+    hiddenSub: 'Kaç küp vardı? Seçimini yap.',
+    unitSec: 'sn',
+    challengeFmt: function (from, score, sec) {
+      return (from || 'Arkadaşın') + ' ' + formatSec(sec) + ' saniyede ' + score + '/3 yaptı. Aynı 3 kule.';
+    },
+    exactNote: function (ok, total) {
+      return ok ? ('Doğru! ' + total + ' küp.') : ('Doğrusu ' + total + ' küptü.');
+    },
+    win: 'Kazandın!',
+    tie: 'Berabere!',
+    lose: 'Arkadaşın önde',
+    soloTag: '3 tur tamamlandı',
+    resultSub: function (score, sec) {
+      return score + ' doğru · toplam ' + formatSec(sec) + ' saniye';
+    },
+    vsSub: function (myScore, mySec, chScore, chSec, from) {
+      return 'Sen ' + myScore + '/3 · ' + formatSec(mySec) + ' sn, ' + (from || 'arkadaşın') + ' ' + chScore + '/3 · ' + formatSec(chSec) + ' sn';
+    },
+    namePlaceholder: 'İsteğe bağlı adın (yalnız linkte görünür)',
+    shareBtn: 'Aynı 3 kuleyi arkadaşına gönder',
+    replayBtn: 'Yeni 3 kule oyna',
+    copied: 'Bağlantı kopyalandı! WhatsApp’ta paylaşabilirsin.',
+    copyFailed: 'Bağlantı kopyalanamadı, adresi elle paylaş:',
+    shareMsg: function (score, sec, from) {
+      var who = from ? (from + ' ') : '';
+      return who + formatSec(sec) + ' saniyede ' + score + '/3 yaptı. Aynı 3 kuleyi kaç saniyede çözersin?';
+    },
+    notifyTitle: 'Rövanş için indir — 26 Ocak’ta yayında',
+    notifyDesc: 'Noetrik 26 Ocak’ta App Store ve Google Play’de. Yayınlanınca haber almak istersen rızanı işaretle.',
+    iosPreBtn: 'App Store · 26 Ocak’ta',
+    androidPreBtn: 'Google Play · 26 Ocak’ta',
+    emailPlaceholder: 'E-posta adresin',
+    consentLabel: 'Noetrik yayınlandığında tek seferlik haber verme e-postası gönderilmesine izin veriyorum.',
+    notifyBtn: 'Çıkınca haber ver',
+    notifyInvalidEmail: 'Geçerli bir e-posta adresi gir.',
+    liveTitle: 'Rövanş için indir',
+    liveDesc: 'Reklamsız, üyeliksiz. Aynı bulmaca, iki kişi, tek kazanan.',
+    iosBtn: 'App Store',
+    androidBtn: 'Google Play'
+  } : {
+    prompt: 'How many cubes?',
+    hiddenTitle: 'Time’s up',
+    hiddenSub: 'How many cubes were there?',
+    unitSec: 's',
+    challengeFmt: function (from, score, sec) {
+      return (from || 'Your friend') + ' scored ' + score + '/3 in ' + formatSec(sec) + 's. Same 3 towers.';
+    },
+    exactNote: function (ok, total) {
+      return ok ? ('Correct! ' + total + ' cubes.') : ('It was ' + total + ' cubes.');
+    },
+    win: 'You win!',
+    tie: 'It’s a tie!',
+    lose: 'Friend leads',
+    soloTag: '3 rounds complete',
+    resultSub: function (score, sec) {
+      return score + ' correct · ' + formatSec(sec) + 's total';
+    },
+    vsSub: function (myScore, mySec, chScore, chSec, from) {
+      return 'You ' + myScore + '/3 · ' + formatSec(mySec) + 's, ' + (from || 'your friend') + ' ' + chScore + '/3 · ' + formatSec(chSec) + 's';
+    },
+    namePlaceholder: 'Optional first name (only in link)',
+    shareBtn: 'Send the same 3 towers to a friend',
+    replayBtn: 'Play 3 new towers',
+    copied: 'Link copied! Share it with a friend.',
+    copyFailed: 'Could not copy automatically:',
+    shareMsg: function (score, sec, from) {
+      var who = from ? (from + ' ') : 'I ';
+      return who + 'scored ' + score + '/3 in ' + formatSec(sec) + 's. Can you beat the same 3 towers?';
+    },
+    notifyTitle: 'Download for rematch — Launching Jan 26',
+    notifyDesc: 'Noetrik launches Jan 26 on the App Store and Google Play. Check consent for a single launch email.',
+    iosPreBtn: 'App Store · Jan 26',
+    androidPreBtn: 'Google Play · Jan 26',
+    emailPlaceholder: 'Your email address',
+    consentLabel: 'I agree to receive a single email when Noetrik launches.',
+    notifyBtn: 'Notify me at launch',
+    notifyInvalidEmail: 'Please enter a valid email address.',
+    liveTitle: 'Download for rematch',
+    liveDesc: 'No ads, no account required. Same puzzle, two people, one winner.',
+    iosBtn: 'App Store',
+    androidBtn: 'Google Play'
+  };
+
+  function formatSec(secNum) {
+    var fixed = Number(secNum).toFixed(1);
+    return IS_TR ? fixed.replace('.', ',') : fixed;
   }
 
+  function cleanCode(raw) {
+    var s = String(raw || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    if (s.length >= 3 && s.length <= 24) return s;
+    return '';
+  }
+
+  function cleanName(raw) {
+    return String(raw || '').replace(/[<>"'&]/g, '').trim().slice(0, 18);
+  }
+
+  function randomCode() {
+    var out = '';
+    for (var i = 0; i < 6; i++) {
+      out += ALPHABET.charAt(Math.floor(Math.random() * ALPHABET.length));
+    }
+    return out;
+  }
+
+  // Geometric isometric cube helper aligned with assets/guide-demos.js cubeStack()
   function drawIsoCube(ctx, cx, cy, halfW, halfH, hPx, mat) {
-    // Top face
+    ctx.save();
     ctx.beginPath();
     ctx.moveTo(cx, cy - halfH);
     ctx.lineTo(cx + halfW, cy);
@@ -259,8 +286,10 @@
     ctx.closePath();
     ctx.fillStyle = mat.top;
     ctx.fill();
+    ctx.strokeStyle = 'rgba(47, 53, 75, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
 
-    // Left face
     ctx.beginPath();
     ctx.moveTo(cx - halfW, cy);
     ctx.lineTo(cx, cy + halfH);
@@ -269,31 +298,18 @@
     ctx.closePath();
     ctx.fillStyle = mat.left;
     ctx.fill();
+    ctx.stroke();
 
-    // Right face
     ctx.beginPath();
-    ctx.moveTo(cx + halfW, cy);
-    ctx.lineTo(cx, cy + halfH);
-    ctx.lineTo(cx, cy + halfH + hPx);
-    ctx.lineTo(cx + halfW, cy + hPx);
-    ctx.closePath();
-    ctx.fillStyle = mat.right;
-    ctx.fill();
-
-    // Crisp ceramic outline
-    ctx.strokeStyle = 'rgba(47, 53, 75, 0.14)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy - halfH);
+    ctx.moveTo(cx, cy + halfH);
     ctx.lineTo(cx + halfW, cy);
     ctx.lineTo(cx + halfW, cy + hPx);
     ctx.lineTo(cx, cy + halfH + hPx);
-    ctx.lineTo(cx - halfW, cy + hPx);
-    ctx.lineTo(cx - halfW, cy);
     ctx.closePath();
+    ctx.fillStyle = mat.right;
+    ctx.fill();
     ctx.stroke();
 
-    // Subtle specular highlight on front-top bevel
     ctx.strokeStyle = mat.hi;
     ctx.lineWidth = 1.2;
     ctx.beginPath();
@@ -301,6 +317,7 @@
     ctx.lineTo(cx, cy + halfH - 0.8);
     ctx.lineTo(cx + halfW - 1.5, cy);
     ctx.stroke();
+    ctx.restore();
   }
 
   function renderTower(canvas, round) {
@@ -331,7 +348,6 @@
     var totalSpanY = (g - 1) * 2 * halfH + 2 * halfH + maxH * cubeH;
     var originY = (h - totalSpanY) / 2 + maxH * cubeH + halfH * 0.7;
 
-    // Ground shadow ellipse
     ctx.save();
     ctx.fillStyle = 'rgba(47, 53, 75, 0.10)';
     ctx.beginPath();
@@ -339,7 +355,6 @@
     ctx.fill();
     ctx.restore();
 
-    // Base ceramic plate outline
     ctx.save();
     ctx.strokeStyle = 'rgba(47, 53, 75, 0.10)';
     ctx.lineWidth = 1;
@@ -360,16 +375,18 @@
     }
     ctx.restore();
 
-    // Back-to-front painter's order
-    for (var r = 0; r < g; r++) {
-      for (var c = 0; c < g; c++) {
+    for (var sum = 0; sum <= (g - 1) * 2; sum++) {
+      for (var r = 0; r < g; r++) {
+        var c = sum - r;
+        if (c < 0 || c >= g) continue;
         var stackH = round.heights[r][c];
         if (stackH <= 0) continue;
-        var mat = MATERIALS[round.mats[r][c]] || MATERIALS.limestone;
+        var baseIdx = round.materials[r][c];
         var cx = baseCenterX + (c - r) * halfW;
         var groundY = originY + (c + r) * halfH;
         for (var z = 0; z < stackH; z++) {
-          drawIsoCube(ctx, cx, groundY - z * cubeH, halfW, halfH, cubeH, mat);
+          var matKey = MAT_KEYS[(baseIdx + z) % MAT_KEYS.length];
+          drawIsoCube(ctx, cx, groundY - z * cubeH, halfW, halfH, cubeH, MATERIALS[matKey]);
         }
       }
     }
@@ -377,12 +394,17 @@
 
   function parseChallenge() {
     var params = new URLSearchParams(window.location.search || '');
-    var seed = cleanCode(params.get('s') || params.get('c'));
+    var rawSeed = params.get('s') || params.get('c') || '';
+    if (!rawSeed) {
+      var m = window.location.pathname.match(/^\/k\/([A-Za-z0-9_-]{3,24})\/?$/);
+      if (m) rawSeed = m[1];
+    }
+    var seed = cleanCode(rawSeed);
     var scRaw = params.get('sc');
     var tRaw = params.get('t');
     var from = cleanName(params.get('from'));
     var hasScore = scRaw !== null && tRaw !== null && !isNaN(Number(scRaw)) && !isNaN(Number(tRaw));
-    var sc = hasScore ? Math.max(0, Math.min(5, Math.round(Number(scRaw)))) : null;
+    var sc = hasScore ? Math.max(0, Math.min(3, Math.round(Number(scRaw)))) : null;
     var sec = hasScore ? Math.max(0.1, Math.min(999, Number(tRaw))) : null;
     return { seed: seed, score: sc, sec: sec, from: from };
   }
@@ -412,7 +434,6 @@
   var elNotifyBox = document.getElementById('notify-box');
   var elLiveBox = document.getElementById('live-store-box');
 
-  // Set static localized labels
   elPromptTitle.textContent = COPY.prompt;
   elCurtainTitle.textContent = COPY.hiddenTitle;
   elCurtainSub.textContent = COPY.hiddenSub;
@@ -420,7 +441,6 @@
   elShareBtn.textContent = COPY.shareBtn;
   elReplayBtn.textContent = COPY.replayBtn;
 
-  // Store vs Pre-launch block
   if (LIVE_STORES) {
     elNotifyBox.hidden = true;
     elLiveBox.hidden = false;
@@ -437,6 +457,13 @@
     elNotifyBox.hidden = false;
     document.getElementById('notify-title').textContent = COPY.notifyTitle;
     document.getElementById('notify-desc').textContent = COPY.notifyDesc;
+    var preRow = document.getElementById('prelaunch-store-row');
+    if (preRow) {
+      var preIos = document.getElementById('pre-ios');
+      var preAnd = document.getElementById('pre-android');
+      if (preIos) preIos.textContent = COPY.iosPreBtn;
+      if (preAnd) preAnd.textContent = COPY.androidPreBtn;
+    }
     var emailEl = document.getElementById('notify-email');
     var consentEl = document.getElementById('notify-consent');
     var notifyBtn = document.getElementById('notify-btn');
@@ -475,7 +502,8 @@
     hidden: false,
     challenge: null,
     rafId: null,
-    finished: false
+    finished: false,
+    finalSec: 0
   };
 
   function stopLoop() {
@@ -497,7 +525,7 @@
   function startGame(seed, challengeObj) {
     stopLoop();
     state.seed = seed;
-    state.rounds = buildRounds(seed);
+    state.rounds = generateRounds(seed);
     state.idx = 0;
     state.score = 0;
     state.totalMs = 0;
@@ -520,11 +548,11 @@
     elCurtain.hidden = true;
     elRevealNote.textContent = '';
     elRevealNote.className = 'reveal-note';
-    elRoundBadge.textContent = (state.idx + 1) + ' / 5';
+    elRoundBadge.textContent = (state.idx + 1) + ' / 3';
     elProgressFill.style.transform = 'scaleX(1)';
     elChoices.innerHTML = '';
 
-    for (var i = 0; i < r.options.length; i++) {
+    for (var i = 0; i < r.choices.length; i++) {
       (function (val) {
         var btn = document.createElement('button');
         btn.type = 'button';
@@ -534,7 +562,7 @@
           handleAnswer(val, btn);
         });
         elChoices.appendChild(btn);
-      })(r.options[i]);
+      })(r.choices[i]);
     }
 
     renderTower(elCanvas, r);
@@ -607,9 +635,9 @@
 
     elPlayCard.hidden = true;
     elResultCard.hidden = false;
-    elRoundBadge.textContent = '5 / 5';
+    elRoundBadge.textContent = '3 / 3';
     elTimerBadge.textContent = formatSec(sec) + ' ' + COPY.unitSec;
-    elResultScore.textContent = state.score + '/5 · ' + formatSec(sec) + ' ' + COPY.unitSec;
+    elResultScore.textContent = state.score + '/3 · ' + formatSec(sec) + ' ' + COPY.unitSec;
 
     var ch = state.challenge;
     if (ch && ch.score !== null && ch.sec !== null) {
@@ -632,14 +660,13 @@
   }
 
   function buildShareUrl() {
-    var basePath = IS_TR ? 'https://noetrik.com/kup/' : 'https://noetrik.com/cubes/';
     var params = new URLSearchParams();
     params.set('s', state.seed);
     params.set('sc', String(state.score));
     params.set('t', state.finalSec.toFixed(1));
     var from = cleanName(elNameInput.value);
     if (from) params.set('from', from);
-    return basePath + '?' + params.toString();
+    return 'https://noetrik.com/k/?' + params.toString();
   }
 
   elShareBtn.addEventListener('click', function () {
@@ -664,8 +691,7 @@
   elReplayBtn.addEventListener('click', function () {
     var nextSeed = randomCode();
     try {
-      var cleanUrl = window.location.pathname;
-      window.history.replaceState(null, '', cleanUrl);
+      window.history.replaceState(null, '', window.location.pathname);
     } catch (_) {}
     startGame(nextSeed, null);
   });
@@ -676,8 +702,7 @@
     }
   });
 
-  // Boot immediately on Round 1
   var ch = parseChallenge();
   var initialSeed = ch.seed || randomCode();
   startGame(initialSeed, ch.seed ? ch : null);
-})();
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-itunes-app" content="app-id=6842422548" />
   <title>Noetrik Duel Invite</title>
-  <meta name="description" content="Same puzzle. Two people. One winner. Open this duel invite in Noetrik." />
+  <meta name="description" content="Same puzzle. Two people. One winner. Open this invite in Noetrik." />
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png" />
   <link rel="apple-touch-icon" href="../assets/icon-512.png" />
   <link rel="stylesheet" href="../assets/cubes-game.css" />
@@ -18,11 +18,20 @@
       border: 1.5px solid var(--border);
       text-align: center;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: clamp(1.75rem, 8vw, 2.3rem);
+      font-size: clamp(1.6rem, 7vw, 2.2rem);
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       color: var(--ink);
       user-select: all;
+      word-break: break-word;
+    }
+    .code-box.is-long {
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+      word-break: break-all;
+      line-height: 1.4;
+      max-height: 120px;
+      overflow: auto;
     }
     .note-box {
       margin-top: 14px;
@@ -64,8 +73,12 @@
       </div>
 
       <div id="prelaunch-box" hidden>
+        <div class="store-row" style="margin-top:12px">
+          <button id="pre-ios" class="btn btn-secondary" type="button" disabled style="margin-top:0">App Store · Jan 26</button>
+          <button id="pre-android" class="btn btn-secondary" type="button" disabled style="margin-top:0">Google Play · Jan 26</button>
+        </div>
         <a id="browser-play" class="btn btn-secondary" href="../cubes/">Play “How Many Cubes?” in Browser →</a>
-        <p id="prelaunch-note" class="note-box">App Store &amp; Google Play launch is coming soon. Play the 5-round browser challenge now — no ads, no account.</p>
+        <p id="prelaunch-note" class="note-box">Launching January 26 on App Store &amp; Google Play. Play the 3-round browser challenge now — no ads, no account.</p>
       </div>
     </section>
 
@@ -82,15 +95,23 @@
       var isTr = lang.indexOf('tr') === 0;
 
       function sanitizeCode(raw) {
-        return String(raw || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
+        var s = String(raw || '').trim();
+        if (/^NOETRIK-D1[-:][A-Za-z0-9+/=_-]{6,}$/.test(s)) {
+          return s.slice(0, 512);
+        }
+        return s.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
       }
 
       var params = new URLSearchParams(window.location.search || '');
       var code = sanitizeCode(params.get('c') || params.get('code'));
       if (!code) {
-        var m = window.location.pathname.match(/^\/d\/([A-Za-z0-9_-]{3,24})\/?$/);
+        var m = window.location.pathname.match(/^\/d\/([A-Za-z0-9_+:=/-]{3,512})\/?$/);
         if (m) code = sanitizeCode(m[1]);
       }
+
+      var isReferral = /^NTR-[A-Z0-9]{4,12}$/i.test(code);
+      var isRoom = /^RM-[A-Z0-9]{4,12}$/i.test(code);
+      var isAsyncDuel = /^NOETRIK-D1[-:]/i.test(code);
 
       var codeEl = document.getElementById('code-box');
       var copyBtn = document.getElementById('copy-btn');
@@ -100,26 +121,48 @@
 
       if (isTr) {
         document.documentElement.lang = 'tr';
-        document.title = 'Noetrik Düello Daveti';
-        document.getElementById('badge').textContent = '1v1 Düello Daveti';
-        document.getElementById('headline').textContent = 'Aynı bulmaca, iki kişi, tek kazanan.';
-        document.getElementById('sub').textContent = code
-          ? 'Bu kodu kopyala ve Noetrik uygulamasında aç.'
-          : 'Geçerli bir düello kodu bulunamadı.';
+        document.title = isReferral ? 'Noetrik Davet Ödülü' : 'Noetrik Düello Daveti';
+        document.getElementById('badge').textContent = isReferral
+          ? 'Davet Ödülü'
+          : (isRoom ? 'Canlı Düello Odası' : '1v1 Düello Daveti');
+        document.getElementById('headline').textContent = isReferral
+          ? '3 oyun oyna, ikinize +1 Hafta Pro!'
+          : 'Aynı bulmaca, iki kişi, tek kazanan.';
+        document.getElementById('sub').textContent = !code
+          ? 'Geçerli bir bağlantı kodu bulunamadı.'
+          : (isReferral
+              ? 'Bu kodu Noetrik’te girip 3 oyun tamamla — ikiniz de 1 hafta Pro kazanın.'
+              : (isAsyncDuel
+                  ? 'Bu düello kodunu kopyalayıp Noetrik’te yapıştırmadan veya Kodu Gir bölümünden aç.'
+                  : 'Bu kodu kopyala ve Noetrik uygulamasında aç.'));
         copyBtn.textContent = 'Kodu Kopyala';
         document.getElementById('hint').textContent =
-          'Uygulama otomatik açılmadıysa kodu kopyalayıp Düello sekmesine yapıştır.';
+          'Uygulama otomatik açılmadıysa kodu kopyalayıp Noetrik’te aç.';
+        document.getElementById('pre-ios').textContent = 'App Store · 26 Ocak’ta';
+        document.getElementById('pre-android').textContent = 'Google Play · 26 Ocak’ta';
         var bPlay = document.getElementById('browser-play');
         bPlay.href = '../kup/';
         bPlay.textContent = 'Tarayıcıda “Kaç Küp?” Oyna →';
         document.getElementById('prelaunch-note').textContent =
-          'App Store ve Google Play sürümü çok yakında açılıyor. Beklerken tarayıcıda 5 turluk mücadeleyi oyna — reklamsız, üyeliksiz.';
-      } else if (!code) {
-        document.getElementById('sub').textContent = 'No valid duel code was provided in this link.';
+          'App Store ve Google Play sürümü 26 Ocak’ta açılıyor. Beklerken tarayıcıda 3 turluk mücadeleyi oyna — reklamsız, üyeliksiz.';
+      } else {
+        if (isReferral) {
+          document.title = 'Noetrik Invite Reward';
+          document.getElementById('badge').textContent = 'Invite Reward';
+          document.getElementById('headline').textContent = 'Play 3 games — both get +1 Week Pro!';
+          document.getElementById('sub').textContent = 'Enter this invite code in Noetrik and finish 3 games — you both earn 1 week of Pro.';
+        } else if (!code) {
+          document.getElementById('sub').textContent = 'No valid duel code was provided in this link.';
+        } else if (isRoom) {
+          document.getElementById('badge').textContent = 'Live Duel Room';
+        }
       }
 
       if (code) {
         codeEl.textContent = code;
+        if (code.length > 24) {
+          codeEl.classList.add('is-long');
+        }
       } else {
         copyBtn.disabled = true;
       }

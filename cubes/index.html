@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>How many cubes? — Noetrik</title>
-  <meta name="description" content="5 rounds, same 5 towers. Challenge a friend — no ads, no account." />
+  <meta name="description" content="3 rounds, same 3 towers. Challenge a friend — no ads, no account." />
   <link rel="canonical" href="https://noetrik.com/cubes/" />
   <link rel="alternate" hreflang="en" href="https://noetrik.com/cubes/" />
   <link rel="alternate" hreflang="tr" href="https://noetrik.com/kup/" />
   <link rel="alternate" hreflang="x-default" href="https://noetrik.com/cubes/" />
   <meta property="og:title" content="How many cubes? — Noetrik" />
-  <meta property="og:description" content="5 rounds, same 5 towers. Challenge a friend — no ads, no account." />
+  <meta property="og:description" content="3 rounds, same 3 towers. Challenge a friend — no ads, no account." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://noetrik.com/cubes/" />
   <meta property="og:image" content="https://noetrik.com/assets/icon-512.png" />
@@ -26,7 +26,7 @@
         <span>NOETRIK</span>
       </a>
       <div class="meta-right">
-        <span id="round-badge" class="round-badge">1 / 5</span>
+        <span id="round-badge" class="round-badge">1 / 3</span>
         <span id="timer-badge" class="timer-badge">0.0 s</span>
         <a class="lang-link" href="../kup/" lang="tr">TR</a>
       </div>
@@ -52,12 +52,12 @@
 
     <section id="result-card" class="card result-card" hidden>
       <div id="result-outcome" class="result-outcome"></div>
-      <p id="result-score" class="result-score">0/5 · 0.0 s</p>
+      <p id="result-score" class="result-score">0/3 · 0.0 s</p>
       <p id="result-sub" class="result-sub"></p>
 
       <input id="player-name" class="name-field" type="text" maxlength="18" autocomplete="given-name" />
-      <button id="share-btn" class="btn btn-primary" type="button">Send the same 5 towers to a friend</button>
-      <button id="replay-btn" class="btn btn-secondary" type="button">Play 5 new towers</button>
+      <button id="share-btn" class="btn btn-primary" type="button">Send the same 3 towers to a friend</button>
+      <button id="replay-btn" class="btn btn-secondary" type="button">Play 3 new towers</button>
       <div id="share-toast" class="share-toast" role="status"></div>
 
       <div id="live-store-box" class="notify-box" hidden>
@@ -72,6 +72,10 @@
       <div id="notify-box" class="notify-box" hidden>
         <p id="notify-title" class="notify-title"></p>
         <p id="notify-desc" class="notify-desc"></p>
+        <div id="prelaunch-store-row" class="store-row" style="margin-bottom:10px">
+          <button id="pre-ios" class="btn btn-secondary" type="button" disabled style="margin-top:0">App Store · Jan 26</button>
+          <button id="pre-android" class="btn btn-secondary" type="button" disabled style="margin-top:0">Google Play · Jan 26</button>
+        </div>
         <input id="notify-email" class="name-field" type="email" autocomplete="email" />
         <label class="consent-row">
           <input id="notify-consent" type="checkbox" />
@@ -90,6 +94,7 @@
     </div>
   </main>
 
+  <script src="../assets/guide-demos.js"></script>
   <script src="../assets/cubes-game.js" data-lang="en"></script>
 </body>
 </html>
