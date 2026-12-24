@@ -52,7 +52,7 @@ ARTICLES = [
                 '<tr><td>Elevate</td><td>Abo-Einblendungen</td><td>Ja (Onboarding-Pflicht)</td><td>ca. $39.99 / Jahr</td><td>Nur zeitlich begrenzte Aktionen</td></tr>'
                 '<tr><td>Lumosity</td><td>Eingeschränkte Gratis-Stufe</td><td>Ja (E-Mail nötig)</td><td>ca. $59.99 / Jahr</td><td>ca. $99.95 Familie (5 Plätze) · ca. $299.95 Lifetime</td></tr>'
                 '<tr><td>Peak</td><td>Gratis-Modus mit Werbung</td><td>Ja (E-Mail nötig)</td><td>ca. $34.99 / Jahr</td><td>Gelegentliche Angebote</td></tr>'
-                '<tr><td>Impulse</td><td>Häufige Upgrade-Hinweise</td><td>Pflicht-Fragebogen</td><td>ca. $28.99–$39.99 / Jahr</td><td>Wöchentliche Abo-Option (ca. $6.99+/Woche)</td></tr>'
+                '<tr><td>Impulse</td><td>Abo-Paywall</td><td>Pflicht-Fragebogen</td><td>ca. $28.99–$39.99 / Jahr</td><td>Wöchentliche Abo-Option (ca. $6.99+/Woche)</td></tr>'
                 '</tbody></table></div>',
             ),
             (

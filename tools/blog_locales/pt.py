@@ -52,7 +52,7 @@ ARTICLES = [
                 '<tr><td>Elevate</td><td>Telas promocionais</td><td>Sim (funil inicial)</td><td>~$39.99 / ano</td><td>Apenas ofertas sazonais</td></tr>'
                 '<tr><td>Lumosity</td><td>Plano gratuito restrito</td><td>Sim (e-mail exigido)</td><td>~$59.99 / ano</td><td>~$99.95 Família (5 vagas) · ~$299.95 Vitalício</td></tr>'
                 '<tr><td>Peak</td><td>Anúncios no plano grátis</td><td>Sim (e-mail exigido)</td><td>~$34.99 / ano</td><td>Promoções pontuais</td></tr>'
-                '<tr><td>Impulse</td><td>Avisos de upgrade frequentes</td><td>Questionário inicial</td><td>~$28.99–$39.99 / ano</td><td>Opção semanal (~$6.99+/sem.)</td></tr>'
+                '<tr><td>Impulse</td><td>Assinatura paga</td><td>Questionário inicial</td><td>~$28.99–$39.99 / ano</td><td>Opção semanal (~$6.99+/sem.)</td></tr>'
                 '</tbody></table></div>',
             ),
             (

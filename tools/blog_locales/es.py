@@ -52,7 +52,7 @@ ARTICLES = [
                 '<tr><td>Elevate</td><td>Avisos promocionales</td><td>Sí (embudo inicial)</td><td>~$39.99 / año</td><td>Ofertas puntuales</td></tr>'
                 '<tr><td>Lumosity</td><td>Nivel gratuito limitado</td><td>Sí (correo obligatorio)</td><td>~$59.99 / año</td><td>~$99.95 Familiar (5 plazas) · ~$299.95 Vitalicio</td></tr>'
                 '<tr><td>Peak</td><td>Anuncios en plan gratis</td><td>Sí (correo obligatorio)</td><td>~$34.99 / año</td><td>Promociones ocasionales</td></tr>'
-                '<tr><td>Impulse</td><td>Avisos de mejora frecuentes</td><td>Cuestionario inicial</td><td>~$28.99–$39.99 / año</td><td>Opción de suscripción semanal (~$6.99+/semana)</td></tr>'
+                '<tr><td>Impulse</td><td>Suscripción de pago</td><td>Cuestionario inicial</td><td>~$28.99–$39.99 / año</td><td>Opción de suscripción semanal (~$6.99+/semana)</td></tr>'
                 '</tbody></table></div>',
             ),
             (

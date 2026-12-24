@@ -257,7 +257,7 @@ BASE_ARTICLES = [
                 '<tr><td>Elevate</td><td>Promos / paywall prompts</td><td>Yes (onboarding funnel)</td><td>~$39.99 / yr</td><td>Promotional lifetime only</td></tr>'
                 '<tr><td>Lumosity</td><td>Limited free tier</td><td>Yes (email required)</td><td>~$59.99 / yr</td><td>~$99.95 Family (5 seats) · ~$299.95 Lifetime</td></tr>'
                 '<tr><td>Peak</td><td>Ad-supported free tier</td><td>Yes (email required)</td><td>~$34.99 / yr</td><td>Occasional promo offers</td></tr>'
-                '<tr><td>Impulse</td><td>Frequent upgrade prompts</td><td>Onboarding survey</td><td>~$28.99–$39.99 / yr</td><td>Weekly subscription option (~$6.99+/wk)</td></tr>'
+                '<tr><td>Impulse</td><td>Subscription paywall</td><td>Onboarding survey</td><td>~$28.99–$39.99 / yr</td><td>Weekly subscription option (~$6.99+/wk)</td></tr>'
                 '</tbody></table></div>'
             ),
             (
@@ -291,7 +291,7 @@ BASE_ARTICLES = [
                 '<tr><td>Lumosity</td><td>Kısıtlı deneme</td><td>Evet (e-posta şart)</td><td>Günde 3 dönen oyun</td><td>Yüksek yıllık &amp; aile kademeleri</td></tr>'
                 '<tr><td>Elevate</td><td>Yoğun abonelik ekranı</td><td>Evet (uzun anket)</td><td>Sınırlı günlük pratik</td><td>Yıllık odaklı, yüksek tek seferlik bedeller</td></tr>'
                 '<tr><td>Peak</td><td>Ücretsizde reklam var</td><td>Evet</td><td>Reklamlı temel modlar</td><td>Standart abonelik paketleri</td></tr>'
-                '<tr><td>Impulse</td><td>Sık abonelik ekranı</td><td>Anket akışı</td><td>Deneme sonrası kilitli</td><td>Haftalık abonelik seçeneği</td></tr>'
+                '<tr><td>Impulse</td><td>Abonelik duvarı</td><td>Anket akışı</td><td>Deneme sonrası kilitli</td><td>Haftalık abonelik seçeneği</td></tr>'
                 '</tbody></table></div>'
             ),
             (
@@ -1462,7 +1462,7 @@ def write_llms_full_txt(articles_by_lang: dict, pulse_data: dict, kokpit_posts: 
         '| Elevate | Promos / paywall prompts | Yes | ~$39.99 / yr | Promotional only |',
         '| Lumosity | Limited free tier | Yes | ~$59.99 / yr | ~$99.95 Family (5 seats) · ~$299.95 Lifetime |',
         '| Peak | Ad-supported free tier | Yes | ~$34.99 / yr | Occasional promos |',
-        '| Impulse | Frequent upgrade prompts | Onboarding survey | ~$28.99–$39.99 / yr | Weekly subscription option |',
+        '| Impulse | Subscription paywall | Onboarding survey | ~$28.99–$39.99 / yr | Weekly subscription option |',
         '',
         '## Peer-Reviewed Research Pulse (Verified DOI Citations)',
     ]
