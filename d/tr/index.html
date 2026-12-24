@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6842422548" />
+  <title>Seni düelloya çağırıyor — Noetrik</title>
+  <meta name="description" content="Aynı bulmaca. İki kişi. Tek kazanan." />
+  <meta property="og:title" content="Seni düelloya çağırıyor" />
+  <meta property="og:description" content="Aynı bulmaca. İki kişi. Tek kazanan." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://noetrik.com/d/tr/" />
+  <meta property="og:image" content="https://noetrik.com/assets/og-duel-tr.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Seni düelloya çağırıyor" />
+  <meta name="twitter:description" content="Aynı bulmaca. İki kişi. Tek kazanan." />
+  <meta name="twitter:image" content="https://noetrik.com/assets/og-duel-tr.png" />
+  <link rel="alternate" hreflang="tr" href="https://noetrik.com/d/tr/" />
+  <link rel="alternate" hreflang="en" href="https://noetrik.com/d/" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="../../assets/icon-512.png" />
+  <link rel="stylesheet" href="../../assets/cubes-game.css" />
+  <style>
+    .code-box {
+      margin: 14px 0 12px;
+      padding: 18px 14px;
+      border-radius: 18px;
+      background: var(--recessed);
+      border: 1.5px solid var(--border);
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: clamp(1.6rem, 7vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      user-select: all;
+      word-break: break-word;
+    }
+    .code-box.is-long {
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+      word-break: break-all;
+      line-height: 1.4;
+      max-height: 120px;
+      overflow: auto;
+    }
+    .note-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="top-bar">
+      <a class="brand" href="../../index.html?lang=tr">
+        <img src="../../assets/icon-192.png" alt="Noetrik" width="24" height="24" />
+        <span>NOETRIK</span>
+      </a>
+    </div>
+
+    <section class="card result-card">
+      <div id="badge" class="result-outcome win">1v1 Düello Daveti</div>
+      <h1 id="headline" class="prompt-title" style="font-size:1.4rem;margin-top:4px">Aynı bulmaca. İki kişi. Tek kazanan.</h1>
+      <p id="sub" class="result-sub" style="margin-bottom:8px">Bu kodu kopyala ve Noetrik uygulamasında aç.</p>
+
+      <div id="code-box" class="code-box">—</div>
+      <button id="copy-btn" class="btn btn-primary" type="button">Kodu Kopyala</button>
+      <div id="copy-toast" class="share-toast" role="status"></div>
+
+      <div id="live-stores" hidden>
+        <div class="store-row" style="margin-top:12px">
+          <a class="btn btn-secondary" style="margin-top:0" href="https://apps.apple.com/app/id6842422548" rel="noopener">App Store</a>
+          <a class="btn btn-secondary" style="margin-top:0" href="https://play.google.com/store/apps/details?id=com.noetrik.app" rel="noopener">Google Play</a>
+        </div>
+        <p id="hint" class="note-box">Uygulama otomatik açılmadıysa kodu kopyalayıp Noetrik’te aç.</p>
+      </div>
+
+      <div id="prelaunch-box" hidden>
+        <div class="store-row" style="margin-top:12px">
+          <button id="pre-ios" class="btn btn-secondary" type="button" disabled style="margin-top:0">App Store · 26 Ocak’ta</button>
+          <button id="pre-android" class="btn btn-secondary" type="button" disabled style="margin-top:0">Google Play · 26 Ocak’ta</button>
+        </div>
+        <a id="browser-play" class="btn btn-secondary" href="../../kup/">Tarayıcıda “Kaç Küp?” Oyna →</a>
+        <p id="prelaunch-note" class="note-box">App Store ve Google Play sürümü 26 Ocak’ta açılıyor. Beklerken tarayıcıda 3 turluk mücadeleyi oyna — reklamsız, üyeliksiz.</p>
+      </div>
+    </section>
+
+    <div class="footer-links">
+      <a href="../../index.html?lang=tr">noetrik.com</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var LIVE_STORES = false;
+
+      function sanitizeCode(raw) {
+        var s = String(raw || '').trim();
+        if (/^NOETRIK-D1[-:][A-Za-z0-9+/=_-]{6,}$/.test(s)) {
+          return s.slice(0, 512);
+        }
+        return s.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
+      }
+
+      var params = new URLSearchParams(window.location.search || '');
+      var code = sanitizeCode(params.get('c') || params.get('code'));
+      if (!code) {
+        var m = window.location.pathname.match(/^\/d\/tr\/([A-Za-z0-9_+:=/-]{3,512})\/?$/);
+        if (m) code = sanitizeCode(m[1]);
+      }
+
+      var isReferral = /^NTR-[A-Z0-9]{4,12}$/i.test(code);
+      var isRoom = /^RM-[A-Z0-9]{4,12}$/i.test(code);
+      var isAsyncDuel = /^NOETRIK-D1[-:]/i.test(code);
+
+      var codeEl = document.getElementById('code-box');
+      var copyBtn = document.getElementById('copy-btn');
+      var toastEl = document.getElementById('copy-toast');
+      var liveEl = document.getElementById('live-stores');
+      var preEl = document.getElementById('prelaunch-box');
+
+      if (isReferral) {
+        document.title = 'Noetrik Davet Ödülü';
+        document.getElementById('badge').textContent = 'Davet Ödülü';
+        document.getElementById('headline').textContent = '3 oyun oyna, +1 Hafta Pro kazan!';
+        document.getElementById('sub').textContent = 'Bu kodu Noetrik’te girip 3 oyun tamamla — davet eden en fazla 4 hafta, sen her zaman +1 hafta Pro kazanırsın.';
+      } else if (!code) {
+        document.getElementById('sub').textContent = 'Geçerli bir bağlantı kodu bulunamadı.';
+      } else if (isRoom) {
+        document.getElementById('badge').textContent = 'Canlı Düello Odası';
+      } else if (isAsyncDuel) {
+        document.getElementById('sub').textContent = 'Bu düello kodunu kopyalayıp Noetrik’te Kodu Gir bölümünden aç.';
+      }
+
+      if (code) {
+        codeEl.textContent = code;
+        if (code.length > 24) {
+          codeEl.classList.add('is-long');
+        }
+      } else {
+        copyBtn.disabled = true;
+      }
+
+      if (LIVE_STORES) {
+        liveEl.hidden = false;
+        preEl.hidden = true;
+      } else {
+        liveEl.hidden = true;
+        preEl.hidden = false;
+      }
+
+      copyBtn.addEventListener('click', function () {
+        if (!code) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function () {
+            toastEl.textContent = 'Kod kopyalandı!';
+          }).catch(function () {
+            toastEl.textContent = code;
+          });
+        } else {
+          toastEl.textContent = code;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
